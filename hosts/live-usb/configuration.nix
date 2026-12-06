@@ -67,6 +67,8 @@ in
       set-face global violet "%opt{base0A}"
       set-face global row_color "%opt{base09}"
       set-face global nix_interp "%opt{base08}"
+      # modelinefmt uses this face for the count of 2 or more selections.
+      set-face global cursors_count_multi "%opt{base08}"
     '';
   environment.variables.KAKOUNE_CONFIG_DIR = "/etc/kak";
 

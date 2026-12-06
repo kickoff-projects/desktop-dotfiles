@@ -210,16 +210,29 @@ in
   # common/.claude into the ~/.claude directory of every account, and
   # users/<name>/.claude replaces files in it.
   # The common layer holds CLAUDE.md and the neon theme, so every account
-  # gets them. A settings.json line picks the theme, and not a layer.
-  # There is no host layer, because nothing here belongs to one machine.
+  # gets them. There is no host layer, because nothing here belongs to one
+  # machine.
   #
-  # Neither layer holds ~/.claude/settings.json. Claude writes that file
-  # itself, so it stays an ordinary file. Each machine therefore needs one
-  # manual line to pick a theme from this layer. Example:
-  #   "theme": "custom:neon-theme"
+  # settings.json is not part of that symlink tree; claudeFilesOf drops it.
+  # Claude rewrites this file itself on every /config change, /model
+  # change and theme change, and a read-only store symlink would make
+  # those writes fail without a message. The activation script below
+  # copies common/.claude/settings.json to ~/.claude/settings.json once,
+  # only when that file does not exist yet. After that first copy,
+  # claude-code owns the live file, so /model, /config and theme picks
+  # made from the CLI persist across later rebuilds. Editing
+  # common/.claude/settings.json after the first copy on a machine has no
+  # effect there until the live file is deleted.
   home.file =
        claudeFilesOf ./.claude
     // claudeFilesOf (../users + "/${config.home.username}/.claude");
+
+  home.activation.claudeSettings =
+    lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+      if [ ! -f "$HOME/.claude/settings.json" ]; then
+        run install -D -m644 ${./.claude/settings.json} "$HOME/.claude/settings.json"
+      fi
+    '';
 
   programs.direnv = {
     enable = true;

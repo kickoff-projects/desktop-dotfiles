@@ -4,12 +4,23 @@
 
   # pkgs imported from git and such
   inputs = {
-    # nix pkgs
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    # nix pkgs, every host and every account builds from this input
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
-    # Home-mnanger and it is set to follow same nixpkgs version
-    # as nixpkgs.url has been set to.
-    home-manager.url = "github:nix-community/home-manager/release-26.05";
+    # The release branch. No module pins a package here today. A package
+    # that breaks on unstable takes this set instead, one package at a
+    # time, in the module that holds it:
+    #   pkgs-stable = import inputs.nixpkgs-stable {
+    #     inherit (pkgs) system;
+    #     config.allowUnfree = true;     # legacyPackages refuses unfree
+    #   };
+    # A move to the next release is one URL edit here, because the name of
+    # this input holds no version.
+    nixpkgs-stable.url = "github:NixOS/nixpkgs/nixos-26.05";
+
+    # Home-manager on master, because a release branch of home-manager
+    # does not build against nixos-unstable. It follows nixpkgs above.
+    home-manager.url = "github:nix-community/home-manager/master";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
 
     # Most of my machines can be found on nixos-hardware
@@ -44,7 +55,7 @@
 
     # VSCode server for running e.g jupyter server for
     # machine learning purposes
-    vscode-server.url = "github:nix-community/nixos-vscode-server";
+    #vscode-server.url = "github:nix-community/nixos-vscode-server";
 
     # Zen browser
     zen-browser = {
@@ -60,10 +71,10 @@
 
       self,
       nixpkgs,
+      nixpkgs-stable,
       hyprland,
       home-manager,
       nixos-hardware,
-      vscode-server,
       rose-pine-hyprcursor,
       zen-browser
 
@@ -171,10 +182,10 @@
 
 	    # remember to run this on host machine:
 	    # systemctl --user enable auto-fix-vscode-server.service
-            vscode-server.nixosModules.default
-            ({ config, pkgs, ... }: {
-               services.vscode-server.enable = true;
-	    })
+            #vscode-server.nixosModules.default
+            #({ config, pkgs, ... }: {
+            #   services.vscode-server.enable = true;
+	    #})
           ];
           specialArgs = {
             inherit inputs;

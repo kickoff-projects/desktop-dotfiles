@@ -33,9 +33,9 @@ in
   xdg.configFile."kak/colors/account.kak".text =
     lib.mkForce (renderKak { p = palettes.neon_rainbow.kak; } + ''
       # Account override. Nix adds these lines after the rendered template.
-      # The last set-face line wins in Kakoune. The first 7 of these 11 lines
+      # The last set-face line wins in Kakoune. The first 7 of these 12 lines
       # therefore replace faces that render-kak-legacy.nix writes, and that
-      # template needs no change. The last 4 lines add new faces.
+      # template needs no change. The last 5 lines add new faces.
       #
       # The cursor is magenta and the selection is yellow. The template pairs
       # baseAD01 and baseAD02 the other way.
@@ -57,7 +57,7 @@ in
       # the yellow readable.
       set-face global PrimarySelection "%opt{base0A}"
       set-face global SecondarySelection "%opt{base0A},%opt{base02}"
-      # The shared file common/.config/kak/kakrc uses these 4 faces in
+      # The shared file common/.config/kak/kakrc uses these 5 faces in
       # modelinefmt and in its nix highlighter hook. The frozen body of
       # render-kak-legacy.nix does not hold them, so they live here.
       # These lines pick slots by role, and not by slot number. The live
@@ -70,5 +70,7 @@ in
       set-face global violet "%opt{base0E}"
       set-face global row_color "%opt{base09}"
       set-face global nix_interp "%opt{base08}"
+      # modelinefmt uses this face for the count of 2 or more selections.
+      set-face global cursors_count_multi "%opt{base08}"
     '');
 }

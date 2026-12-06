@@ -144,10 +144,11 @@ claude-code version, or when `CLAUDE_CODE_FORCE_FULL_LOGO` holds any value.
 The header writes that stored version itself on first render, so the full
 shape draws for one session after an upgrade and the small shape every
 session after it. To hold the full shape at every start, put
-`CLAUDE_CODE_FORCE_FULL_LOGO` in the `env` block of
-`~/.claude/settings.json`: one manual line per machine, for the same reason
-the `theme` line is manual. There is no inverse knob, so neither shape can
-be turned off.
+`CLAUDE_CODE_FORCE_FULL_LOGO` in the `env` block of `~/.claude/settings.json`,
+or add it to `common/.claude/settings.json` before a machine's first
+activation, since that file seeds `~/.claude/settings.json` once and
+claude-code owns the live copy after that. There is no inverse knob, so
+neither shape can be turned off.
 
 # The slots that stay bright on purpose
 

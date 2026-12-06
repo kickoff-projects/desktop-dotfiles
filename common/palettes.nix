@@ -31,7 +31,7 @@
       baseAD07 = "ffffff"; baseAD08 = "000000"; baseAD09 = "50c878";
       baseAD10 = "ff4a2e"; baseAD11 = "cb05c3"; baseAD12 = "26ff00";
       baseAD13 = "0c85ff"; baseAD14 = "00ffa5"; baseAD15 = "f800ee";
-      baseAD16 = "e91000";
+      baseAD16 = "e91000"; baseAD17 = "cc0000";
       # The "## Additional ##" comment of the hand written file names the
       # blue 3d85c6. baseAD01 declares the blue 5191cc. The two values do
       # not agree. This file keeps both values without a change.

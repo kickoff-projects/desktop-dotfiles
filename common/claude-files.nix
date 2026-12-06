@@ -14,10 +14,14 @@
 # settings.json, history.jsonl, projects/ and sessions/. It needs a normal
 # writable directory with one symlink per file.
 #
-# This file does not manage settings.json. Claude writes settings.json on
-# every /config change, /model change and theme change. A read-only store
-# symlink makes those writes fail without a message. See the README. Its
-# "theme" line is setup for one machine only.
+# This function drops any file named settings.json from the result. Claude
+# writes settings.json itself on every /config change, /model change and
+# theme change. A read-only store symlink would make those writes fail
+# without a message. common/home.nix seeds ~/.claude/settings.json through
+# a separate activation copy instead, so claude-code keeps a plain
+# writable file. See the README. That copy reads the common layer only, so
+# settings.json is the one file a users/<name>/.claude layer cannot
+# override.
 #
 # A missing layer gives {}. This is the same test as in config-files.nix.
 dir:
@@ -26,4 +30,6 @@ lib.listToAttrs (map
   (path: lib.nameValuePair
     ".claude/${lib.removePrefix "${toString dir}/" (toString path)}"
     { source = path; })
-  (lib.filesystem.listFilesRecursive dir))
+  (builtins.filter
+    (path: baseNameOf (toString path) != "settings.json")
+    (lib.filesystem.listFilesRecursive dir)))

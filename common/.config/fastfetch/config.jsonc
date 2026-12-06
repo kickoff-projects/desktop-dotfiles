@@ -4,37 +4,35 @@
 {
 "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
 "logo": {
-    /*"source": "~/.config/fastfetch/Mad_Hatter.txt",*/
-    "source": "~/.config/fastfetch/moved_chesire_cat_with_text",
-    /*Same cat, the row between the two sets of teeth stays clear.*/
-    /*"source": "~/.config/fastfetch/moved_chesire_cat_sharp_teeth_a",*/
-    /*"source": "~/.config/fastfetch/testing_no_room_v4",*/
+   /*"source": "~/.config/fastfetch/Succesfull-teeth-chesire-cat", */
+   "source": "~/.config/fastfetch/versions/Succesfull-teeth-chesire-cat-v1",
+    /*"source": "~/.config/fastfetch/moved_chesire_cat_with_text",*/
+    /*"source": "~/.config/fastfetch/versions/Sharp-teeth-chesire-cat-v5", */
 
   "color": {
-     /*"1": "green"*/
-     /*"1": "#CB039B",
-     "2": "#c4b400",
-     "3": "#ffffff",
-     "4": "#B95CAB",
-     "5": "#542DAE",
-     "6": "#87D7FF",
-     "7": "#875FFF",
-     "8": "#487EFF",
-     "9": "#87FF87"*/
+ 
+     /* original 1951 colors */
+     "1": "#300125",   
+     "2": "#fdee00",  
+     "3": "#ffffff",  
+     "4": "#B95CAB",  
+     "5": "#1c0a47",  
+     "6": "#fdee00",  
+     "7": "#875FFF",  
+     "8": "#487EFF",  
+     "9": "#87FF87"    
 
 
-     /*"1": "#7E0260",*/
-     /*"1": "#570142",*/
-     "1": "#300125",
-     "2": "#fdee00",
-     "3": "#ffffff",
-     "4": "#B95CAB",
-     /*"5": "#31127a",*/
-     "5": "#1c0a47",
-     "6": "#fdee00",
-     "7": "#875FFF",
-     "8": "#487EFF",
-     "9": "#87FF87"
+       /* modern blue-ish colors */
+   /*  "1": "#36C8CF",   */
+   /*  "2": "#13DDB7",   */
+   /*  "3": "#ffffff",   */
+   /*  "4": "#B95CAB",   */
+   /*  "5": "#9D9D9B",   */
+   /*  "6": "#fdee00",   */
+   /*  "7": "#875FFF",   */
+   /*  "8": "#487EFF",   */
+   /*  "9": "#87FF87"    */
 
   },
   "padding": {
@@ -70,92 +68,99 @@
 "modules": [
     "break",
     {
-    "type": "command",
-    "key": "DISTRO ",
-    "keyColor": "31",
-    "text": ". /etc/os-release; printf '%s %s' \"$PRETTY_NAME\" \"$(fastfetch -c none -l none -s cpu --format json | tr -d ' ,\"' | sed -n 's/^march://p')\""
+    "type": "custom",
+    "format": "{#31}╭─  DISTRO ──────────────────────────────────────────────────╮{#}"
     },
     {
-    "type": "bios",
-    "key": "/│/ ╠ ",
+    "type": "command",
+    "key": "\u001b[126G│\u001b[64G│╠ ",
     "keyColor": "31",
-    "format": "{5}"
+    "text": "echo '{\"modules\":[{\"type\":\"os\",\"format\":\"{pretty-name}\"},{\"type\":\"cpu\",\"format\":\" {march}\"}]}' | fastfetch -c - -l none --key-type none | tr -d '\\n'"
     },
     {
     "type": "kernel",
-    "key": "/│/ ╠ ",
-    "keyColor": "31"
-    },
-    {
-    "type": "shell",
-    "key": "/│/ ╠ ",
+    "key": "\u001b[126G│\u001b[64G│╠ ",
     "keyColor": "31"
     },
     {
     "type": "command",
-    "key": "/│/ ╠ ",
+    "key": "\u001b[126G│\u001b[64G│╠ ",
     "keyColor": "31",
-    "text": "fastfetch -c none -l none -s packages:processes --format json | tr -d ' ,\"' | awk -F: '/^nixSystem/{s=$2} /^nixUser/{u=$2} /^result:[0-9]/{p=$2} END{printf \"%s (system), %s (user) - %s Active\", s, u, p}'"
+    "text": "echo '{\"modules\":[{\"type\":\"packages\",\"format\":\"{nix-system} (system), {nix-user} (user)\"},{\"type\":\"processes\",\"format\":\" - {result} Active\"}]}' | fastfetch -c - -l none --key-type none | tr -d '\\n'"
+    },
+    {
+    /*Uptime after boot, then the login name and host with the login date and clock time.*/
+    "type": "command",
+    "key": "\u001b[126G│\u001b[64G│╠ ",
+    "keyColor": "31",
+    "text": "fastfetch -c none -l none -s uptime:users --format json | tr -d ' ,\"' | awk -F: '/^uptime:/{u=$2} /^name:/{n=$2} /^hostName:/{h=$2} /^loginTime:/{printf \"%dh %dmin  -  %s\", int(u/3600000), int(u%3600000/60000), n; if (h != \"\") printf \"@%s\", h; printf \" | %d/%d | %s:%s\", substr($2,9,2)+0, substr($2,6,2)+0, substr($2,12,2), $3; exit}'"
+    },
+    {
+    "type": "custom",
+    "format": "{#light_yellow}╭─  DE/WM ───────────────────────────────────────────────────╮{#}"
     },
     {
     "type": "wm",
-    "key": " DE/WM ",
+    "key": "\u001b[126G│\u001b[64G│╠ ",
     "keyColor": "light_yellow"
     },
     {
+    "type": "terminal",
+    "key": "\u001b[126G│\u001b[64G│╠ ",
+    "keyColor": "light_yellow"
+    },
+    {
+    "type": "shell",
+    "key": "\u001b[126G│\u001b[64G│╠ ",
+    "keyColor": "light_yellow"
+    },
+    {
+        "type": "terminalfont",
+        "key": "\u001b[126G│\u001b[64G│╠ ",
+        "keyColor": "light_yellow",
+    },
+    {
+        "type": "cursor",
+        "key": "\u001b[126G│\u001b[64G│╠ ",
+        "keyColor": "light_yellow",
+    },
+    {
     "type": "wmtheme",
-    "key": "/│/ ╠ ",
+    "key": "\u001b[126G│\u001b[64G│╠ ",
     "keyColor": "light_yellow"
     },
     {
     "type": "icons",
-    "key": "/│/ ╠ ",
+    "key": "\u001b[126G│\u001b[64G│╠ ",
     "keyColor": "light_yellow"
     },
     {
-        "type": "cursor",
-        "key": "/│/ ╠ ",
-        "keyColor": "light_yellow",
+    "type": "custom",
+    "format": "{#blue}╭─ 󰌢 SYSTEM ──────────────────────────────────────────────────╮{#}"
     },
     {
-        "type": "terminalfont",
-        "key": "/│/ ╠ ",
-        "keyColor": "light_yellow",
-    },
-    {
-    "type": "terminal",
-    "key": "/│/ ╠ ",
-    "keyColor": "light_yellow"
-    },
-    {
-    "type": "Board",
-    "key": "󰌢 SYSTEM ",
+    /*Board name and vendor, then the TPM description and the firmware type.*/
+    "type": "command",
+    "key": "\u001b[126G│\u001b[64G│╠ ",
     "keyColor": "blue",
-    "format": "{1} {2}"
+    "text": "echo '{\"modules\":[{\"type\":\"board\",\"format\":\"{name} {vendor}\"},{\"type\":\"tpm\",\"format\":\"{?description} | {description}{/description}\"},{\"type\":\"bios\",\"format\":\"{?type} | {type}{/type}\"}]}' | fastfetch -c - -l none --key-type none | tr -d '\\n'"
     },
     {
     "type": "cpu",
-    "key": "/│/ ╠ ",
+    "key": "\u001b[126G│\u001b[64G│╠ ",
     "keyColor": "blue",
     "format": "{1}:"
     },
     {
     "type": "cpu",
     "temp": true,
-    "key": "/│/ ╠    ╚ ",
+    "key": "\u001b[126G│\u001b[64G│╠    ╚ ",
     "keyColor": "blue",
     "format": "{3} Cores | {4} Logical Cores | {8}"
     },
     {
-    "type": "cpu",
-    "temp": true,
-    "key": "/│/ ╠    ╚ ",
-    "keyColor": "blue",
-    "format": "Max: {7} | Base: {6}"
-    },
-    {
     "type": "loadavg",
-    "key": "/│/ ╠    ╚ ",
+    "key": "\u001b[126G│\u001b[64G│╠    ╚ ",
     "keyColor": "blue",
     "format": "{1} (1m) | {2} (5m) | {3} (15m)"
     },
@@ -167,25 +172,25 @@
 	"yellow": 89,
 	"red": 94
     },
-    "key": "/│/ ╠    ╚ ",
+    "key": "\u001b[126G│\u001b[64G│╠    ╚ ",
     "keyColor": "blue",
     "format": "Max: {2} | Avg: {1}"
     },
     {
     "type": "gpu",
-    "key": "/│/ ╠ ",
+    "key": "\u001b[126G│\u001b[64G│╠ ",
     "format": "{1} {2}:",
     "keyColor": "blue"
     },
     {
     "type": "gpu",
-    "key": "/│/ ╠    ╚ ",
+    "key": "\u001b[126G│\u001b[64G│╠    ╚ ",
     "format": "{3}",
     "keyColor": "blue"
     },
     {
     "type": "display",
-    "key": "/│/ ╠ ",
+    "key": "\u001b[126G│\u001b[64G│╠ ",
     "keyColor": "blue",
     /*"compactType": "original-with-refresh-rate"*/
     "format": "{1} x {2} @ {3}Hz | {6}"
@@ -198,7 +203,7 @@
 	"yellow": 80,
 	"red": 93
     },
-    "key": "/│/ ╠ ",
+    "key": "\u001b[126G│\u001b[64G│╠ ",
     "keyColor": "blue",
     "format": "{1}/{2} ({3}) {4} {#1;34}󰘚{#}"
     },
@@ -210,7 +215,7 @@
 	"yellow": 80,
 	"red": 93
     },
-    "key": "/│/ ╠ ",
+    "key": "\u001b[126G│\u001b[64G│╠ ",
     "keyColor": "blue",
     "format": "{1}/{2} ({3}) {4} {#1;34}{#}"
     },
@@ -221,35 +226,22 @@
 	"green": 70,
 	"yellow": 85
     },
-    "key": "/│/ ╠ ",
+    "key": "\u001b[126G│\u001b[64G│╠ ",
     "keyColor": "blue",
     "format": "{size-used}/{size-total} ({size-percentage}) {size-percentage-bar} {#1;34}{filesystem} 󰋊{#}"
     },
     {
-    "type": "TPM",
-    "key": "/│/ ╠ ",
-    "keyColor": "blue",
-    "format": "{2}"
-    },
-    {
-    "type": "uptime",
-    "key": "/│/ ╠ ",
-    "keyColor": "blue"
-    },
-    {
-    "type": "users",
-    "key": "/│/ ╠ ",
-    "keyColor": "blue",
-    "format": "{1}@{2} - {5:16}"
+    "type": "custom",
+    "format": "{#light_green}╭─  ACCESSORIES ─────────────────────────────────────────────╮{#}"
     },
     {
     "type": "mouse",
-    "key": "ACCESSORIES ",
+    "key": "\u001b[126G│\u001b[64G│╠ ",
     "keyColor": "light_green"
     },
     {
     "type": "keyboard",
-    "key": "/│/ ╠    ╚ ",
+    "key": "\u001b[126G│\u001b[64G│╠ ",
     "keyColor": "light_green"
     },
     /*{
@@ -274,8 +266,12 @@
      "text": "cat /sys/devices/virtual/dmi/id/product_name 2>/dev/null || echo 'Cool build bro! 😎'"
     },*/
     {
+    "type": "custom",
+    "format": "{#38;5;99}╭─  AUDIO ───────────────────────────────────────────────────╮{#}"
+    },
+    {
     "type": "sound",
-    "key": " AUDIO ",
+    "key": "\u001b[126G│\u001b[64G│╠ ",
     "format": "{3:22} ({4}) {6} {#38;5;99}󰕾{#}",
     "keyColor": "38;5;99",
     "percent": {
@@ -285,13 +281,14 @@
     },
     {
     "type": "player",
-    "key": "/│/ ╠ ",
+    "key": "\u001b[126G│\u001b[64G│╠    ╚ ",
     "keyColor": "38;5;99"
     },
     {
     "type": "media",
-    "key": "/│/ ╠ ",
-    "keyColor": "38;5;99"
+    "key": "\u001b[126G│\u001b[64G│╠         ╚ ",
+    "keyColor": "38;5;99",
+    "format": "{artist} - {progress}"
     },
     /*{*/
     /*"type": "weather",*/
@@ -300,7 +297,10 @@
     /*"format": "  {1}",*/
     /*"timeout": 2000*/
     /*},*/
-    "break",
+    {
+    "type": "custom",
+    "format": "{#38;5;99}╰─────────────────────────────────────────────────────────────╯{#}"
+    },
     {
     "type": "custom",
     /*"format": "\u001b[90m  \u001b[31m  \u001b[32m  \u001b[33m  \u001b[34m  \u001b[35m  \u001b[36m  \u001b[37m  \u001b[38m  \u001b[39m  \u001b[39m    \u001b[38m  \u001b[37m  \u001b[36m  \u001b[35m  \u001b[34m  \u001b[33m  \u001b[32m  \u001b[31m  \u001b[90m "*/
@@ -312,7 +312,7 @@
     /*"format": "\u001b[38;5;117m  \u001b[38;5;120m  \u001b[38;5;212m  \u001b[38;5;207m  \u001b[38;5;117m  \u001b[38;5;120m  \u001b[38;5;212m  \u001b[38;5;207m  \u001b[38;5;117m  \u001b[38;5;120m  \u001b[38;5;212m  \u001b[38;5;207m  \u001b[38;5;117m  \u001b[38;5;120m  \u001b[38;5;212m  \u001b[38;5;207m  \u001b[38;5;117m  \u001b[38;5;120m  \u001b[38;5;212m  \u001b[38;5;207m  \u001b[0m"*/
     
     /*Best color so far and here one  */
-    "format": "\u001b[38;5;99m  \u001b[38;5;117m  \u001b[38;5;120m  \u001b[38;5;164m  \u001b[38;5;213m  \u001b[38;5;219m  \u001b[38;5;159m  \u001b[38;5;123m  \u001b[38;5;99m  \u001b[38;5;117m  \u001b[38;5;120m  \u001b[38;5;164m  \u001b[38;5;213m  \u001b[38;5;219m  \u001b[38;5;159m  \u001b[38;5;123m  \u001b[38;5;99m  \u001b[38;5;117m  \u001b[38;5;120m  \u001b[0m"
+    "format": " \u001b[38;5;99m  \u001b[38;5;117m  \u001b[38;5;120m  \u001b[38;5;164m  \u001b[38;5;219m  \u001b[38;5;159m  \u001b[38;5;123m  \u001b[38;5;99m  \u001b[38;5;117m  \u001b[38;5;120m  \u001b[38;5;164m  \u001b[38;5;219m  \u001b[38;5;159m  \u001b[38;5;123m  \u001b[38;5;99m  \u001b[38;5;117m  \u001b[38;5;120m  \u001b[38;5;164m  \u001b[38;5;219m  \u001b[38;5;159m  \u001b[38;5;123m  \u001b[0m"
     },
     "break",
     ]

@@ -10,7 +10,7 @@
     "output": "DP-3",
     "modules-left": ["clock", "hyprland/workspaces"],
     // No battery on a desktop
-      "modules-right": ["network", "custom/protonvpn", "group/cpu_info", "custom/nvidia", "memory" ,"disk", "group/system-info", "custom/microphone", "tray"],
+      "modules-right": ["network#wifi", "network#eth", "custom/protonvpn", "group/cpu_info", "custom/nvidia", "memory" ,"disk", "group/system-info", "custom/microphone", "tray"],
 
 
 
@@ -106,17 +106,43 @@
         }
     },
 
-    // pinned to the physical link: the Proton kill switch adds an IPv6 default
-    // route on the dummy device ipv6leakintrf0 with metric 95, which beats the
-    // metric 100 route on enp5s0, so route-based interface choice can track the
-    // dummy device instead of the real one.
-    "network": {
-	"interface": "enp5s0",
+    // Two instances, because one network module tracks one interface. Each
+    // physical link gets its own instance, pinned with "interface". A pinned
+    // instance never changes interface, and waybar hides a module whose text
+    // is empty, so each line shows only while that link is up.
+    //
+    // The pins also keep the Proton VPN devices out of these two lines.
+    // Without an "interface" key, interface choice follows the lowest-metric
+    // default route, and the kill switch adds an IPv6 default route on the
+    // dummy device ipv6leakintrf0 with metric 95, which beats the metric 100
+    // route of a real link.
+    //
+    // Both lines gone is the offline signal. There is no separate offline
+    // module, because an unpinned instance for it would track that same
+    // kill switch route, which stays up while every real link is down, so
+    // the instance would report a connected state and hide.
+    "network#wifi": {
+	"interface": "wlo1",
 	"format-wifi" : "󰕒 {bandwidthUpBytes} 󰇚 {bandwidthDownBytes} 󰖩 {signalStrength}% ",
-        "format-ethernet": "󰕒 {bandwidthUpBytes} 󰇚 {bandwidthDownBytes} 󰈀  ",
+	"format-linked": "󱘖 {ifname} 󰕒 {bandwidthUpBytes} 󰇚 {bandwidthDownBytes} ",
+	"format-disconnected": "",
+	// a blocked wlan card gives the disabled state, which has no format of
+	// its own here, so without this key the module draws the bare ifname
+	"format-disabled": "",
 	"tooltip-format": "{ifname} | 󰖩 {essid} ({signalStrength}%) ",
-        "format-linked": "󱘖 {ifname} 󰕒 {bandwidthUpBytes} 󰇚 {bandwidthDownBytes} ",
-	"format-disconnected" : "󰯡  no network ",
+        "interval": 1,
+        "tooltip": true,
+    },
+
+    "network#eth": {
+	"interface": "enp5s0",
+	"format-ethernet": "󰕒 {bandwidthUpBytes} 󰇚 {bandwidthDownBytes} 󰈀  ",
+	"format-linked": "󱘖 {ifname} 󰕒 {bandwidthUpBytes} 󰇚 {bandwidthDownBytes} ",
+	"format-disconnected": "",
+	// a blocked wlan card puts every instance in the disabled state, which
+	// this wired line has no reason to report
+	"rfkill": false,
+	"tooltip-format": "{ifname} ",
         "interval": 1,
         "tooltip": true,
     },

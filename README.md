@@ -54,10 +54,14 @@ account-specific (`prismlauncher`, today, under `nansus` only).
 `CLAUDE.md` and `themes/neon-theme.json` — and `users/<name>/.claude` on top of it for anything
 one account wants differently.
 
-`~/.claude/settings.json` is deliberately **not** managed. Claude rewrites it itself on every
-`/config`, `/model` or theme change, so a read-only store symlink would make those silently fail.
-Selecting the theme is therefore one manual line per machine — add
-`"theme": "custom:neon-theme"` to `~/.claude/settings.json`, or pick it in `/config`.
+`~/.claude/settings.json` is not part of that symlink tree; `claudeFilesOf` drops it. Claude
+rewrites this file itself on every `/config`, `/model` or theme change, so a read-only store
+symlink would make those silently fail. An activation script in `common/home.nix` copies
+`common/.claude/settings.json` to `~/.claude/settings.json` once, only if that file is not
+already there. After that first copy, claude-code owns the live file, so `/model`, `/config`
+and theme picks made from the CLI persist across later rebuilds. Editing
+`common/.claude/settings.json` after the first copy on a machine has no effect there until the
+live file is deleted.
 
 **The server runs sway, not hyprland** — see `hosts/server/.config/sway/`. Everything
 hyprland-specific (blur, shadows, animations, `hyprctl`) simply doesn't exist there. Its window

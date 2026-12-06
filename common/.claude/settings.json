@@ -1,0 +1,17 @@
+{
+  "attribution": { "commit": "", "pr": "" },
+  "model": "opusplan",
+  "enabledPlugins": {
+    "ponytail@ponytail": true
+  },
+  "extraKnownMarketplaces": {
+    "ponytail": {
+      "source": {
+        "source": "github",
+        "repo": "DietrichGebert/ponytail"
+      }
+    }
+  },
+  "advisorModel": "opus",
+  "theme": "custom:pastel-rainbow-theme"
+}

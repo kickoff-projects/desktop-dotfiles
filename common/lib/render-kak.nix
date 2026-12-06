@@ -63,7 +63,8 @@ declare-option str baseAD12 'rgb:${p.baseAD12}' # Brightest green
 declare-option str baseAD13 'rgb:${p.baseAD13}' # other shade of blue
 declare-option str baseAD14 'rgb:${p.baseAD14}' # complementary to orange(AD07)
 declare-option str baseAD15 'rgb:${p.baseAD15}' # more vibrant magenta
-declare-option str baseAD16 'rgb:${p.baseAD16}' # baseo8 complementary red
+declare-option str baseAD16 'rgb:${p.baseAD16}' # base8 complementary red
+declare-option str baseAD17 'rgb:${p.baseAD17}' # Cursor red indicator
 
 
 
@@ -146,6 +147,8 @@ set-face global Search "%opt{baseAD06}"
 set-face global kak_mode_info "%opt{base0A}+i"
 set-face global row_color "%opt{baseAD06}"
 set-face global violet "%opt{base0A}"
+# modelinefmt uses this face for the count of 2 or more selections.
+set-face global cursors_count_multi "%opt{baseAD10}"
 
 # LSP
 
