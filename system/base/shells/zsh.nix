@@ -19,7 +19,6 @@
         enable = true;
 	plugins = ["git"
 		 "gh"
-		 "github"
 		 "virtualenv" 
 		 "direnv"	
 		 "fastfile"

@@ -1,13 +1,14 @@
 /* Shared stylesheet for every host. Palette and animations are not here -
  * see colors.css and effects.css, which a host or user layer replaces to
- * switch the theme. No font-family on purpose - the default comes from
- * system/base/fonts.nix. */
+ * switch the theme. The font is set here, so waybar does not use the GTK
+ * default font. */
 
 @import url("colors.css");
 @import url("effects.css");
 
 window#waybar {
     background: transparent;
+    font-family: "Source Code Pro";
 }
 
 .modules-left, /*.modules-center,*/ .modules-right {

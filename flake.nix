@@ -7,16 +7,9 @@
     # nix pkgs, every host and every account builds from this input
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
-    # The release branch. No module pins a package here today. A package
-    # that breaks on unstable takes this set instead, one package at a
-    # time, in the module that holds it:
-    #   pkgs-stable = import inputs.nixpkgs-stable {
-    #     inherit (pkgs) system;
-    #     config.allowUnfree = true;     # legacyPackages refuses unfree
-    #   };
-    # A move to the next release is one URL edit here, because the name of
-    # this input holds no version.
-    nixpkgs-stable.url = "github:NixOS/nixpkgs/nixos-26.05";
+    # Breaking packages may be directed to stable branch if issues without
+    # added value from unstable.
+    nixpkgs-stable.url = "github:NixOS/nixpkgs/nixos-26.11";
 
     # Home-manager on master, because a release branch of home-manager
     # does not build against nixos-unstable. It follows nixpkgs above.
