@@ -1,3 +1,6 @@
+# NixOS module.
+# The Amsterdam time zone and Dutch regional formats.
+# hosts/desktop and hosts/laptop import this module as a commented line.
 {...}:
 
 {

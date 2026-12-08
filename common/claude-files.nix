@@ -17,7 +17,7 @@
 # This function drops any file named settings.json from the result. Claude
 # writes settings.json itself on every /config change, /model change and
 # theme change. A read-only store symlink would make those writes fail
-# without a message. common/home.nix seeds ~/.claude/settings.json through
+# without a message. system/dev/claude-code.nix seeds ~/.claude/settings.json through
 # a separate activation copy instead, so claude-code keeps a plain
 # writable file. See the README. That copy reads the common layer only, so
 # settings.json is the one file a users/<name>/.claude layer cannot

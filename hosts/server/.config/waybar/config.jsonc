@@ -1,4 +1,6 @@
 {
+    // A sway copy of hosts/desktop/.config/waybar/config.jsonc. After a
+    // change there, ask if this file needs the same change.
     "layer": "top",
     "position": "top",
     "height": 30,
@@ -7,24 +9,63 @@
     "margin-right": 12,
     "spacing": 7,
     "modules-left": ["clock", "sway/workspaces"],
-    "modules-right": ["network", "custom/protonvpn", "group/cpu_info", "custom/nvidia", "memory", "disk", "group/system-info", "custom/microphone", "tray"],
+    // No battery on this machine
+      "modules-right": ["network#wifi", "network#eth", "custom/protonvpn", "group/cpu_info", "custom/nvidia", "memory" ,"disk", "group/system-info", "custom/microphone", "tray"],
 
+
+
+	//cute cats can be found here:
+	//https://emojidb.org/cat-ascii-emojis
     "sway/workspaces": {
         "format": "{icon}",
         "on-click": "activate",
         "all-outputs": true,
         "sort-by-number": true,
         "format-icons": {
-            "1": " 1 ",
-            "2": " 2 ",
-            "3": " 3 ",
-            "4": " 4 ",
-            "5": " 5 ",
-            "urgent": " Well Fuck \n  (⊙﹏⊙;) ",
-            "active": "  ",
-            "default": ""
+	"1": " 1 ",
+        "2": " 2 ",
+        "3": " 3 ",
+        "4": " 4 ",
+        "5": " 5 ",
+        "6": " 6 ",
+        "7": " 7 ",
+        "8": " 8 ",
+        "9": " 9 ",
+        "10": " 10 ",
+        "urgent": " Well Fuck \n  (⊙﹏⊙;) ",
+	"focused": "  ",
+	"default": ""
         }
     },
+
+// ----------------------
+
+    // old order of cats :3
+//    "sway/workspaces": {
+//        "format": "{icon} {id}",
+//        "on-click": "activate",
+//        "all-outputs": true,
+//        "sort-by-number": true,
+//        "format-icons": {
+//	"1": "  /\\_/\\  \n ~(≧▽≦)~  \n   >づづ  ",
+//        "2": "  /\\_/\\  \n (• . •?)  \n  >づづ   ",
+//        "3": "  /\\_/\\  \n   (ฅ• . •ฅ) ♡  \n  > づづ ",
+//        "4": "  /\\_/\\  \n ( - ω - ) zzZ  \n  >  ⊃⊃ ",
+//        "5": "  /\\_/\\  \n  (O_O;)  \n  >づづ  ",
+//        "6": "  /\\_/\\  \n ( • ω • )  \n / づ ♡  ",
+//        "7": "  /\\_/\\  \n  (¬‿¬)  \n  >づづ  ",
+//        "8": "  /\\_/\\  \n (°w°)  \n  >づづ  ",
+//        "9": "  /\\_/\\  \n  (≖_≖)  \n  >づづ  ",
+//        "10": " /\\_/\\  \n (✿^‿^)  \n  >づづ ",
+//        "urgent": "  /\\_/\\  \n (⊙﹏⊙;)  \n  >づづ  ",
+//	"focused": "  ∧,,,∧         ♡♡\n(  ̳• · • ̳)   you\n/    づ ♡ I love   ",
+//	"default": "  /\\_/\\  \n (°w°)  \n  >づづ"
+//        }
+//    },
+
+
+
+// -----------------------
 
     "disk": {
         "interval": 5,
@@ -32,7 +73,7 @@
         "path": "/",
         "tooltip": true,
         "unit": "GB",
-        "tooltip-format": "Available {free} of {total}"
+        "tooltip-format":  "Available {free} of {total}"
     },
 
     "tray": {
@@ -41,11 +82,11 @@
     },
 
     "clock": {
-        "interval": 1,
-        "format": "{:%H:%M:%OS          %d / %m   %U}",
+	"interval": 1,
+       "format": "{:%H:%M:%OS          %d / %m   %U}",
         "format-alt": "{:%Y-%m-%d}",
         "tooltip-format": "<big>{:%A, %B %d, %Y}</big>\n<small>{calendar}</small>",
-        "calendar": {
+	"calendar": {
             "mode": "month",
             "weeks-pos": "right",
             "on-scroll": 1,
@@ -65,29 +106,55 @@
         }
     },
 
-    // pinned to the wired link: the Proton kill switch adds an IPv6 default
-    // route on the dummy device ipv6leakintrf0 with metric 95, which beats the
-    // metric 100 route on enp4s0, so route-based interface choice can track the
-    // dummy device instead of the real one.
-    "network": {
-        "interface": "enp4s0",
-        "format-wifi" : "󰕒 {bandwidthUpBytes} 󰇚 {bandwidthDownBytes}  󰖩 {signalStrength}%   ",
-        "format-ethernet": "󰕒 {bandwidthUpBytes} 󰇚 {bandwidthDownBytes}  󰈀   ",
-        "tooltip-format": "{ifname} | 󰖩 {essid} ({signalStrength}%)   ",
-        "format-linked": "󱘖 {ifname} 󰕒 {bandwidthupbytes} 󰇚 {bandwidthdownbytes}  {signalstrength}%   ",
-        "format-disconnected" : "󰯡  no network ",
+    // Two instances, because one network module tracks one interface. Each
+    // physical link gets its own instance, pinned with "interface". A pinned
+    // instance never changes interface, and waybar hides a module whose text
+    // is empty, so each line shows only while that link is up.
+    //
+    // The pins also keep the Proton VPN devices out of these two lines.
+    // Without an "interface" key, interface choice follows the lowest-metric
+    // default route, and the kill switch adds an IPv6 default route on the
+    // dummy device ipv6leakintrf0 with metric 95, which beats the metric 100
+    // route of a real link.
+    //
+    // Both lines gone is the offline signal. There is no separate offline
+    // module, because an unpinned instance for it would track that same
+    // kill switch route, which stays up while every real link is down, so
+    // the instance would report a connected state and hide.
+    "network#wifi": {
+	"interface": "wlp7s0",
+	"format-wifi" : "󰕒 {bandwidthUpBytes} 󰇚 {bandwidthDownBytes} 󰖩 {signalStrength}% ",
+	"format-linked": "󱘖 {ifname} 󰕒 {bandwidthUpBytes} 󰇚 {bandwidthDownBytes} ",
+	"format-disconnected": "",
+	// a blocked wlan card gives the disabled state, which has no format of
+	// its own here, so without this key the module draws the bare ifname
+	"format-disabled": "",
+	"tooltip-format": "{ifname} | 󰖩 {essid} ({signalStrength}%) ",
+        "interval": 1,
+        "tooltip": true,
+    },
+
+    "network#eth": {
+	"interface": "enp4s0",
+	"format-ethernet": "󰕒 {bandwidthUpBytes} 󰇚 {bandwidthDownBytes} 󰈀  ",
+	"format-linked": "󱘖 {ifname} 󰕒 {bandwidthUpBytes} 󰇚 {bandwidthDownBytes} ",
+	"format-disconnected": "",
+	// a blocked wlan card puts every instance in the disabled state, which
+	// this wired line has no reason to report
+	"rfkill": false,
+	"tooltip-format": "{ifname} ",
         "interval": 1,
         "tooltip": true,
     },
 
     "cpu": {
-        "format": "CPU: 󰍛 {usage}%",
+        "format": "CPU: 󰍛 {usage}%/{load} {avg_frequency:.2f}/{max_frequency:.2f} GHz",
         "tooltip": true,
         "interval": 1
     },
 
     "temperature": {
-        "interval": 10,
+	"interval": 10,
         "critical-threshold": 90,
         "format": "{icon} {temperatureC}°C",
         "format-critical": "󰸁 {temperatureC}°C",
@@ -95,17 +162,22 @@
     },
 
     "group/cpu_info": {
-        "orientation": "horizontal",
-        "modules": ["cpu", "temperature"]
+	"orientation": "horizontal",
+	"modules": [
+		"cpu",
+		"temperature"
+	]
+
     },
 
     "custom/nvidia": {
-        "exec": "nvidia-smi --id=0 --query-gpu=pstate,utilization.memory,utilization.gpu,temperature.gpu --format=csv,noheader,nounits -lms 1000 | awk -F', ' '{t=$4+0; i=(t<50?\"󱃃\":(t<75?\"󰔏\":(t<85?\"󱃂\":\"󰸁\"))); printf \"GPU: 󰿘 󰉁 %s    󰘚 %s%%   󰓅 %s%%  %s %s°C\\n\", $1, $2, $3, i, t; fflush()}'",
-        "restart-interval": 5
+     "exec": "nvidia-smi --id=0 --query-gpu=pstate,utilization.memory,utilization.gpu,temperature.gpu,power.draw --format=csv,noheader,nounits -lms 1000 | awk -F', ' '{t=$4+0; i=(t<50?\"󱃃\":(t<75?\"󰔏\":(t<85?\"󱃂\":\"󰸁\"))); printf \"GPU: 󰉁 %s 󰘚 %s%% 󰓅 %s%% %s %s°C 󱐋 %.0fW\\n\", $1, $2, $3, i, t, $5+0; fflush()}'",
+
+     "restart-interval": 5
     },
 
     "memory": {
-        "format": "󰘚 {percentage}%   {swapPercentage}%",
+        "format": "󰘚 {percentage}%  {swapPercentage}%",
         "tooltip-format": "{used:0.1f}GB / {total:0.1f}GB  {swapUsed}GB / {swapTotal}GB",
         "interval": 1
     },
@@ -121,33 +193,36 @@
             "portable": "󰏲",
             "car": "󰄋",
             "default": ["󰕿", "󰖀", "󰕾"]
-        },
-        "on-click": "pavucontrol",
-        "on-click-right": "pactl set-sink-mute @DEFAULT_SINK@ toggle"
-    },
+         },
+          "on-click": "pavucontrol",
+          "on-click-right": "pactl set-sink-mute @DEFAULT_SINK@ toggle"
+      },
 
     "group/system-info": {
-        "orientation": "horizontal",
-        "modules": [
-            "pulseaudio"
-        ]
+	"orientation": "horizontal",
+	"modules": [
+		"pulseaudio"
+	]
     },
+
 
     // vpn state is event-driven from NetworkManager: the script sleeps on
     // `nmcli monitor`, so there is no interval and no polling cost
     "custom/protonvpn": {
-        "exec": "bash $HOME/.config/hypr/scripts/waybar-protonvpn.sh",
-        "return-type": "json",
-        "restart-interval": 5
+	"exec": "bash $HOME/.config/hypr/scripts/waybar-protonvpn.sh",
+	"return-type": "json",
+	"restart-interval": 5
     },
 
     // mic state comes from a script so a missing device is a state of its own
     "custom/microphone": {
-        "exec": "bash $HOME/.config/hypr/scripts/waybar-microphone.sh",
-        "return-type": "json",
-        "interval": 1,
-        "on-click": "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle",
-        "on-scroll-up": "wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SOURCE@ 5%+",
-        "on-scroll-down": "wpctl set-volume @DEFAULT_AUDIO_SOURCE@ 5%-"
+	"exec": "bash $HOME/.config/hypr/scripts/waybar-microphone.sh",
+	"return-type": "json",
+	"interval": 1,
+	// click mutes the mic, scroll changes its volume
+	"on-click": "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle",
+	"on-scroll-up": "wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SOURCE@ 5%+",
+	"on-scroll-down": "wpctl set-volume @DEFAULT_AUDIO_SOURCE@ 5%-"
     }
+
 }

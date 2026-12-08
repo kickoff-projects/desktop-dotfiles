@@ -1,5 +1,5 @@
 /* Rainbow palette (default). Switched out by a host or user layer's own
- * colors.css - see hosts/Server/.config/waybar/colors.css for the red one. */
+ * colors.css - see hosts/server/.config/waybar/colors.css for the red one. */
 
 /* Define Solarized Dark colors */
 @define-color color0 #002b36; /* Base03 (Dark background color)  */

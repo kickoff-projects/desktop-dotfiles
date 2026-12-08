@@ -1,3 +1,6 @@
+# NixOS module.
+# Hardware graphics acceleration.
+# common/system.nix and hosts/server import this module.
 { pkgs, ... }:
 
 {

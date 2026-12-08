@@ -1,12 +1,9 @@
-# Sway, not hyprland - a headless/minimal box. No blur, shadow or
-# decoration block exists in sway, so "effects stripped" needed no
-# configuring beyond not being hyprland.
+# Sway, not hyprland. The server has no blur, shadow or window animations.
 #
-# Binds below are translated from common/.config/hypr/UserConfigs/Keybinds.conf,
-# same mod key and letters where sway has an equivalent. Hyprland-only binds
-# (layoutmsg layout tricks, the Vim submap) have no sway equivalent and are
-# absent here. Screenshot binds keep their keys and run grim+slurp instead
-# of hyprshot - see hosts/Server/configuration.nix for why.
+# The binds follow common/.config/hypr/UserConfigs/Keybinds.lua: the same mod
+# key and letters where sway has an equivalent. Hyprland-only binds
+# (layoutmsg layout tricks, the Vim submap) are not here. The screenshot binds
+# keep their keys and run grim and slurp. system/desktop/sway.nix installs them.
 
 # -------- Variables -------------------------
 set $terminal foot

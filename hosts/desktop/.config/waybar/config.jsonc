@@ -1,4 +1,6 @@
 {
+    // hosts/server/.config/waybar/config.jsonc is a sway copy of this file.
+    // After a change here, ask if the server needs the same change.
     "layer": "top",
     "position": "top",
     "height": 30,
@@ -221,8 +223,8 @@
     // scroll binds refresh it on their own, because exec-on-event defaults to
     // true for custom modules.
     //
-    // shortcut: a change made on the monitor's own OSD buttons is not shown,
-    // because nothing signals waybar. Add a poll back if that starts to matter.
+    // A change made on the monitor's own OSD buttons is not shown,
+    // because nothing signals waybar.
     //"custom/backlight": {
     //	"exec": "bash $HOME/.config/waybar/waybar-backlight.sh",
     //	"return-type": "json",

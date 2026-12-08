@@ -12,11 +12,16 @@
 # file also let a host layer or user layer replace a shared file of the same
 # name. See common/home.nix.
 #
+# Files inside a versions/ folder and .md files are not linked. They are
+# archives and notes, not config.
+#
 # A missing layer gives {}. Example: a user with no .config files.
 dir:
+let
+  relOf = path: lib.removePrefix "${toString dir}/" (toString path);
+  isConfig = rel: !(lib.hasSuffix ".md" rel) && !(lib.hasInfix "/versions/" "/${rel}");
+in
 if !(builtins.pathExists dir) then {} else
 lib.listToAttrs (map
-  (path: lib.nameValuePair
-    (lib.removePrefix "${toString dir}/" (toString path))
-    { source = path; })
-  (lib.filesystem.listFilesRecursive dir))
+  (path: lib.nameValuePair (relOf path) { source = path; })
+  (lib.filter (path: isConfig (relOf path)) (lib.filesystem.listFilesRecursive dir)))

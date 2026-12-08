@@ -1,3 +1,6 @@
+# NixOS module.
+# TLP power settings, upower and a low battery alarm.
+# hosts/laptop imports this module. hosts/desktop imports it as a commented line.
 { pkgs, ... }:
 
 {
@@ -44,41 +47,24 @@
     };
   };
 
-  # upower sends the battery level over DBus and runs the critical action.
-  # TLP controls power, but it does not watch the charge level. Waybar reads
-  # sysfs directly, and hypridle has no battery logic.
+  # upower reports the battery level over DBus and runs the critical action.
   services.upower.enable = true;
 
-  # The default criticalPowerAction is HybridSleep. HybridSleep needs
-  # hibernate, and this host has no hibernate: boot.resumeDevice is empty.
-  # PowerOff always works.
-  # Change this to "HybridSleep" after you set boot.resumeDevice. First
-  # confirm that "systemctl hibernate" resumes correctly.
+  # This host has no hibernate, so HybridSleep cannot work. PowerOff always works.
   services.upower.criticalPowerAction = "PowerOff";
 
-  # These levels are percentages, not time estimates. usePercentageForPolicy
-  # is true by default.
-  # Only percentageAction acts on its own. It starts criticalPowerAction
-  # above.
-  # The session reacts to percentageLow and percentageCritical. The
-  # battery-alarm service below and the #battery.warning rule in
-  # users/nansus/.config/waybar/style.css read these two levels.
+  # These levels are percentages. Only percentageAction acts on its own: it
+  # starts criticalPowerAction. The battery-alarm service below and the
+  # #battery.warning rule in users/nansus/.config/waybar/style.css use the
+  # other two levels.
   services.upower.percentageLow = 25;
   services.upower.percentageCritical = 10;
   services.upower.percentageAction = 2;
 
-  # Low battery alarm. upower runs percentageAction at 2%. This service warns
-  # the user before that level.
-  # This configuration has no notification daemon, so notify-send does
-  # nothing. A fullscreen window hides the waybar battery module.
-  # The compositor shows "hyprctl notify" itself. It shows over fullscreen
-  # clients, and it needs no daemon. The sound warns a user who does not
-  # watch the screen.
-  #
-  # This is a systemd user unit, not a system unit, because hyprctl needs its
-  # own session. Only hosts/laptop imports this file. The unit therefore
-  # reaches every account on this machine and no account on the desktop. The
-  # BAT0 test in the script gives extra safety.
+  # Low battery alarm before upower stops the machine at 2%. It shows
+  # "hyprctl notify" over fullscreen windows and plays a warning sound. This
+  # configuration has no notification daemon. It is a user unit, because
+  # hyprctl needs the user session.
   systemd.user.services.battery-alarm = {
     description = "Warn on low battery, on screen and audibly";
     serviceConfig = {
@@ -124,8 +110,7 @@
     };
   };
 
-  # The timer runs every 5 minutes, not every minute. At 1 minute, the 25%
-  # warning repeats approximately 15 times before the 10% warning starts.
+  # The timer runs every 5 minutes, so the 25% warning does not repeat too often.
   systemd.user.timers.battery-alarm = {
     description = "Low battery check";
     wantedBy = [ "timers.target" ];

@@ -1,3 +1,6 @@
+# NixOS module.
+# The proprietary nvidia driver and its power settings.
+# hosts/server imports this module.
 { config, lib, pkgs, ... }:
 
 {

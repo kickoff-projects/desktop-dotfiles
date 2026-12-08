@@ -1,5 +1,5 @@
 /* Animations (default, full rainbow). Switched out by a host layer's own
- * effects.css - see hosts/Server/.config/waybar/effects.css for the flat,
+ * effects.css - see hosts/server/.config/waybar/effects.css for the flat,
  * single-stop version used where animations are off entirely. */
 
 @keyframes rainbow-border {

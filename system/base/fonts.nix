@@ -1,9 +1,11 @@
+# NixOS module.
+# The system fonts and the default monospace, sans and emoji fonts.
+# common/system.nix and hosts/server import this module.
 {pkgs, ...}:
 
 {
   # Add fonts to system
-  fonts.packages = with pkgs;
-     map (font: font.overrideAttrs {preferLocalBuild = true;}) [
+  fonts.packages = with pkgs; [
 	roboto
 	#noto-fonts
 	#noto-fonts-cjk-sans

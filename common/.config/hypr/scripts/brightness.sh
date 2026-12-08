@@ -12,8 +12,8 @@
 # are held-repeat binds, so without the guard a held key queues calls faster
 # than the monitor answers them.
 #
-# shortcut: the i2c bus is pinned to 8, where the VG34VQL1B answers. Run
-# "ddcutil detect" and update the number if the GPU enumerates it differently.
+# The i2c bus is pinned to 8, where the VG34VQL1B answers. If the GPU
+# enumerates the monitor differently, run "ddcutil detect" and update the number.
 
 set -eu
 

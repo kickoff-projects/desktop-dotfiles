@@ -1,7 +1,6 @@
-/* Flat red - effects stripped per the interview. Every keyframe common's
- * style.css animates is still defined here (a dangling animation: reference
- * to an undefined keyframe is a bigger bug than an animation that doesn't
- * move), just holding one color at every stop instead of cycling. */
+/* Flat red. Every keyframe that common style.css uses is defined here, so
+ * no animation points to a missing keyframe. Each keyframe holds one colour
+ * at every stop. */
 
 @keyframes rainbow-border {
     0%, 100% {

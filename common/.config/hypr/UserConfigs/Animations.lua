@@ -30,8 +30,7 @@ hl.animation({ leaf = "windowsOut",  enabled = true, speed = 0.5,  bezier = "lin
 hl.animation({ leaf = "windowsMove", enabled = true, speed = 2.5,  bezier = "easeOutQuint" })
 hl.animation({ leaf = "border",      enabled = true, speed = 5.39, bezier = "easeOutQuint" })
 -- used by rainbow borders and rotating colors. One turn of the gradient takes
--- 36 seconds. A speed above 100 needs the patched Hyprland package in
--- system/base/hyprland.nix.
+-- 10 seconds. Hyprland refuses a speed above 100.
 hl.animation({ leaf = "borderangle", enabled = true, speed = 100,  bezier = "liner",        style = "loop" })
 
 hl.animation({ leaf = "fade",    enabled = true, speed = 3.03, bezier = "quick" })

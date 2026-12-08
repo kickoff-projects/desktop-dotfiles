@@ -1,3 +1,6 @@
+# NixOS module.
+# DDC/CI brightness control with ddcutil and i2c-dev.
+# hosts/desktop imports this module.
 { pkgs, ... }:
 
 {

@@ -10,8 +10,8 @@
 # this module's scroll binds drive: one DDC call at a time, and this read waits
 # up to two seconds for a held key to finish rather than failing.
 #
-# shortcut: the i2c bus is pinned to 8, where the VG34VQL1B answers. Run
-# "ddcutil detect" and update the number if the GPU enumerates it differently.
+# The i2c bus is pinned to 8, where the VG34VQL1B answers. If the GPU
+# enumerates the monitor differently, run "ddcutil detect" and update the number.
 
 set -u
 

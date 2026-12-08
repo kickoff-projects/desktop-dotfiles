@@ -1,5 +1,5 @@
 # Colors: each account's own generated kak/colors/account.kak (rainbow is
-# the default, see common/home.nix). colorscheme resolves it under
+# the default, see system/terminal/kakoune/home.nix). colorscheme resolves it under
 # kakoune's own config dir - ~/.config/kak for the home accounts,
 # /etc/kak on the live image via KAKOUNE_CONFIG_DIR - so this one line
 # serves every user and host.

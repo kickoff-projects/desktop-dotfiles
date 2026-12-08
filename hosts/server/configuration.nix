@@ -1,41 +1,64 @@
 { config, pkgs, lib, inputs, ... }:
 
+# The server takes nothing from common/system.nix. It imports single modules
+# from system/.
 {
   imports =
     [
       # ---- Hardware ----
       ./hardware.nix
 
-      # ---- Shared base, see common/system.nix ----
-      ../../common/system.nix
-
-      # ----  Base (this host only) ----
+      # ---- Base ----
+      ../../system/base/boot.nix
+      ../../system/base/unfree_software.nix
+      ../../system/base/fonts.nix
+      ../../system/base/networking.nix
+      ../../system/base/pipewire.nix
+      ../../system/base/system-tools.nix
+      ../../system/base/journald.nix
+      ../../system/base/users/server.nix
       ../../system/base/locale/Finnish_locale.nix
 
-      # ---- hardware (this host only) ----
+      # ---- Desktop ----
+      # Runs sway, not hyprland - a headless/minimal box, no blur, shadows or
+      # window animations by design. See .config/sway/{config,colors}.
+      ../../system/desktop/sway.nix
+      ../../system/desktop/waybar.nix
+      ../../system/desktop/rofi/nixos.nix
+      ../../system/desktop/gnome_lockscreen.nix
+      ../../system/desktop/nm-applet.nix
+
+      # ---- Terminal ----
+      ../../system/terminal/kakoune/nixos.nix
+      ../../system/terminal/foot/nixos.nix
+      ../../system/terminal/zsh.nix
+
+      # ---- Dev ----
+      ../../system/dev/git/nixos.nix
+
+      # ---- Apps ----
+      ../../system/apps/thunar.nix
+      ../../system/apps/browser/firefox.nix
+      ../../system/apps/image.nix
+
+      # ---- hardware ----
+      ../../system/hardware/opengl.nix
       ../../system/hardware/nvidia_proprietary.nix
 
       # ---- Security ----
+      ../../system/security/automount.nix
+      ../../system/security/firewall.nix
+      ../../system/security/openvpn.nix
+      ../../system/security/tailscale.nix
+      ../../system/security/proton-vpn/nixos.nix
       #../../system/security/sshd.nix
      ];
 
-  # Runs sway, not hyprland - a headless/minimal box, no blur, shadows or
-  # window animations by design. See .config/sway/{config,colors}.
-  programs.sway.enable = true;
+  # Enable experimental features
+  nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
-  environment.systemPackages = with pkgs; [
-     # sway's screenshot tools - hyprshot/grimblast (system/base/screen_shot.nix)
-     # are hyprland-only, so this host gets grim+slurp directly instead
-     grim
-     slurp
-     swayimg
-     gimp
-
-     # the focused-window screenshot bind in .config/sway/config pipes
-     # swaymsg's tree through jq, and the clipboard binds need wl-copy
-     jq
-     wl-clipboard
-  ];
+  # Did you read the comment?
+  system.stateVersion = "24.11";
 
   # Define hostname
   networking.hostName = "NixOS-Server";

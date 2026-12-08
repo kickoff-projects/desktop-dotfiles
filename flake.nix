@@ -40,7 +40,7 @@
     # Import hyprland even tough I know in my heart that
     # this doens't do shit
     # in my configuration because I have been so lazy to
-    # not change hyprland.nix file in system/base/ :(
+    # not change hyprland.nix file in system/desktop/ :(
     hyprland = {
       url = "github:hyprwm/Hyprland";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -93,10 +93,10 @@
       # set repeats those values, because Nix builds home-manager on its own
       # through homeFor below. That build cannot read the matching
       # nixosConfiguration.
-      # common/home.nix tests these names against the real /etc/hostname. A
-      # switch to the wrong "<user>@<host>" target then fails with a
-      # message. Without the test, it replaces the .config files of that
-      # machine with the files of another host.
+      # common/home.nix and hosts/server/setup.nix test these names against
+      # the real /etc/hostname. A switch to the wrong "<user>@<host>" target
+      # then fails with a message. Without the test, it replaces the .config
+      # files of that machine with the files of another host.
       hostNames = {
         desktop = "NanSuS-Desktop";
         laptop = "NanSuS-Laptop";
@@ -105,13 +105,16 @@
 
       # This helper builds "nansus@<host>" and "nansus-work@<host>". It
       # joins common/home.nix, users/<user>/home.nix and the .config files
-      # of that host.
+      # of that host. hosts/<host>/setup.nix takes the place of
+      # common/home.nix when it exists. hosts/<host>/home.nix is added when
+      # it exists.
       # host is the directory name under hosts/. It is also the
       # nixosConfigurations attribute. See hosts/<host>/configuration.nix.
       homeFor = user: host:
         let
           hostDir = ./hosts + "/${host}";
-          themeFile = hostDir + "/theme.nix";
+          setupFile = hostDir + "/setup.nix";
+          hostHomeFile = hostDir + "/home.nix";
         in
         inputs.home-manager.lib.homeManagerConfiguration {
           inherit pkgs;
@@ -120,9 +123,9 @@
             expectedHostName = hostNames.${host};
           };
           modules = [
-            ./common/home.nix
+            (if builtins.pathExists setupFile then setupFile else ./common/home.nix)
             ./users/${user}/home.nix
-          ] ++ lib.optional (builtins.pathExists themeFile) themeFile ++ [
+          ] ++ lib.optional (builtins.pathExists hostHomeFile) hostHomeFile ++ [
             {
               home.username = user;
               home.homeDirectory = "/home/${user}";
@@ -200,7 +203,8 @@
       };
 
       # Home configuration for desktop, laptop and server.
-      # nansus-work only exists on the two leisure hosts.
+      # nansus and nansus-work exist on the two leisure hosts. The server has
+      # only the server account.
       homeConfigurations = {
         "nansus@desktop" = homeFor "nansus" "desktop";
         "nansus-work@desktop" = homeFor "nansus-work" "desktop";
@@ -208,7 +212,7 @@
         "nansus@laptop" = homeFor "nansus" "laptop";
         "nansus-work@laptop" = homeFor "nansus-work" "laptop";
 
-        "nansus@server" = homeFor "nansus" "server";
+        "server@server" = homeFor "server" "server";
       };
     };
 }

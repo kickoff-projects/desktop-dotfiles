@@ -8,19 +8,22 @@ of good advice getting things working — big mcthankies from mcspankies. )
 
 Three layers, one more than a single-machine setup needs, since there are four machines here:
 
-- `common/` — everything every machine and every account shares: the NixOS module list
-  (`common/system.nix`), the home-manager base (`common/home.nix`), the per-app home-manager
-  modules (`system/app/`), and the default (rainbow) dotfiles under `common/.config`.
+- `common/` — what desktop and laptop share: the NixOS module list (`common/system.nix`), the
+  home-manager base (`common/home.nix`), and the default (rainbow) dotfiles under
+  `common/.config`, which every host links.
 - `hosts/<name>/` — one machine. `configuration.nix` + `hardware.nix`, plus a `.config` with
   only what's genuinely different on that box (monitor layout, waybar's module list, a palette
-  override). The directory name is the `nixosConfigurations` attribute and the home-manager
-  suffix, e.g. `hosts/laptop` builds `.#laptop` and `nansus@laptop`.
+  override), and notes under `docs/`. The directory name is the `nixosConfigurations`
+  attribute and the home-manager suffix, e.g. `hosts/laptop` builds `.#laptop` and
+  `nansus@laptop`. The server takes nothing from `common/system.nix` or `common/home.nix`: its
+  `configuration.nix` and `setup.nix` import single modules from `system/`.
 - `users/<name>/` — one account's home-manager module and, if it switches the theme, its own
   `.config` override.
 
 A file under `hosts/<host>/.config/foo` or `users/<name>/.config/foo` replaces the file of the
 same path from `common/.config/foo`. `common/config-files.nix` does the merging; `common/home.nix`
-is where the three layers get combined for a given account.
+(`hosts/server/setup.nix` on the server) is where the three layers get combined for a given
+account.
 
 **Color schemes are per account, not per machine.** `nansus` is rainbow on every host it logs
 into — desktop, laptop, and the server. `nansus-work` is rainbow too, except its kakoune, which
@@ -40,13 +43,16 @@ filename wins — but two different mechanisms provide it:
   `common/lib/render-kak.nix` and `render-foot-colors.nix` hold the shared template. A layer
   overrides either by setting `xdg.configFile."kak/colors/account.kak".text` (or
   `"foot/colors.ini".text`) with `lib.mkForce`, the way `users/nansus-work/home.nix` does.
-  `hostDir/theme.nix` is picked up automatically if a host has one, the same optional-import
-  pattern as `hostDir/.config` — no host currently uses it.
 
-**Per-app packages live under `system/app/`**, one file per app (`dolphin.nix`, `discord.nix`, …),
-each a small home-manager module setting `home.packages`. `common/home.nix` imports the ones
-every account gets; an account's own `home.nix` imports anything that should stay
-account-specific (`prismlauncher`, today, under `nansus` only).
+**Every program is a module under `system/`**, sorted by what it does: `base/`, `desktop/`,
+`terminal/`, `dev/`, `apps/`, `games/`, `hardware/`, `security/`. A program with both a NixOS
+side and a home-manager side is a folder with `nixos.nix` and `home.nix`. The layers only
+import modules: `common/system.nix` and `common/home.nix` for desktop and laptop, a host's own
+files for one machine, and `users/<name>/home.nix` for one account on every host
+(`prismlauncher`, `vim`, the Rust toolchain). `CLAUDE.md` holds the full placement rules.
+
+Repo-wide notes live in `docs/`. `common/config-files.nix` links neither `versions/` folders nor
+`.md` files into `~/.config`.
 
 **claude-code's config is a fourth surface, under `~/.claude` rather than `~/.config`.**
 `common/claude-files.nix` is the same per-file symlink trick as `config-files.nix` but aimed at
@@ -56,7 +62,7 @@ one account wants differently.
 
 `~/.claude/settings.json` is not part of that symlink tree; `claudeFilesOf` drops it. Claude
 rewrites this file itself on every `/config`, `/model` or theme change, so a read-only store
-symlink would make those silently fail. An activation script in `common/home.nix` copies
+symlink would make those silently fail. An activation script in `system/dev/claude-code.nix` copies
 `common/.claude/settings.json` to `~/.claude/settings.json` once, only if that file is not
 already there. After that first copy, claude-code owns the live file, so `/model`, `/config`
 and theme picks made from the CLI persist across later rebuilds. Editing
@@ -76,7 +82,7 @@ sudo nixos-rebuild switch --flake ~/desktop-dotfiles#<desktop|laptop|server>
 home-manager switch --flake ~/desktop-dotfiles#<nansus|nansus-work>@<host>
 ```
 
-(the `nrs`/`hms` functions from `system/base/shells/zsh.nix` do the same, taking the host as an
+(the `nrs`/`hms` functions from `system/terminal/zsh.nix` do the same, taking the host as an
 argument — either `<host>` or `<user>@<host>` — so there's no risk of rebuilding the wrong
 machine.)
 

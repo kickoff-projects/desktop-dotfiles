@@ -6,7 +6,16 @@ let
   renderFootColors = import ../../common/lib/render-foot-colors.nix;
 in
 {
-  imports = [ ];
+  # The programs of the live environment. This image has no hyprland and no
+  # waybar.
+  imports = [
+    ../../system/base/live_usb_tools.nix
+    ../../system/base/networking.nix
+    ../../system/terminal/kakoune/nixos.nix
+    ../../system/terminal/foot/nixos.nix
+    ../../system/terminal/fastfetch.nix
+    ../../system/security/proton-vpn/nixos.nix
+  ];
 
   # ISO / USB image settings
   isoImage = {
@@ -17,35 +26,13 @@ in
   };
   image.fileName = lib.mkForce "nixos-live.iso";
 
-  # The packages in the live environment. The red theme below belongs to
-  # foot. This image has no hyprland and no waybar, so it needs no kitty.
-  environment.systemPackages = with pkgs; [
-    ripgrep
-    fd
-    tree
-    unzip
-    htop
-
-    parted
-    e2fsprogs
-    dosfstools
-
-    curl
-    inetutils
-    nmap
-
-    kakoune
-    foot
-
-    fastfetch
-];
-
   # fastfetch config for the live environment; /etc/xdg is on fastfetch's search path
   environment.etc."xdg/fastfetch/config.jsonc".source = ./.config/fastfetch/config.jsonc;
   environment.etc."xdg/fastfetch/moved_chesire_cat_with_text".source = ../../common/.config/fastfetch/moved_chesire_cat_with_text;
 
   # A red theme for foot and kakoune. Nix generates both from
-  # common/palettes.nix, with the same method as common/home.nix.
+  # common/palettes.nix, with the same method as the theme modules in
+  # system/terminal/.
   # This image has no home-manager, so environment.etc.text takes the place
   # of mkForce.
   # The kak theme comes from render-kak-legacy.nix. palettes.red matches
@@ -72,10 +59,7 @@ in
     '';
   environment.variables.KAKOUNE_CONFIG_DIR = "/etc/kak";
 
-  networking = {
-    hostName = "hassus";
-    networkmanager.enable = true;
-  };
+  networking.hostName = "hassus";
 
  services.gvfs.enable = false;
 

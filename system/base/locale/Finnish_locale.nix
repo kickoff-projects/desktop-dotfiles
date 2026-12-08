@@ -1,3 +1,6 @@
+# NixOS module.
+# The Helsinki time zone and Finnish regional formats.
+# hosts/desktop, hosts/laptop and hosts/server import this module.
 {...}:
 
 {

@@ -1,9 +1,9 @@
+# NixOS module.
+# The OpenVPN client. common/system.nix and hosts/server import this module.
 { pkgs, ... }:
 
 {
-  # The OpenVPN client for every machine. common/system.nix imports this
-  # module. The second line puts update-resolv-conf in /etc/openvpn, and
-  # that script sets the DNS servers of the tunnel.
   environment.systemPackages = [ pkgs.openvpn ];
+  # update-resolv-conf in /etc/openvpn sets the DNS servers of the tunnel.
   environment.etc.openvpn.source = "${pkgs.update-resolv-conf}/libexec/openvpn";
 }

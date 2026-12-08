@@ -1,3 +1,6 @@
+# NixOS module.
+# Bluetooth, blueman and bluez-alsa.
+# common/system.nix imports this module.
 { pkgs, ... }:
 
 {

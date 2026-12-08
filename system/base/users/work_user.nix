@@ -1,3 +1,5 @@
+# NixOS module.
+# The nansus-work account and its group. common/system.nix imports this module.
 { pkgs, ... }:
 
 {
@@ -14,16 +16,21 @@
      group = "nansus-work";
      description = "NanSuS-Work";
 
-     # zsh.nix only sets the shell for nansus,
+     # each account module sets its own shell,
      # so this account needs it spelled out here
      shell = pkgs.zsh;
 
      extraGroups = [
-	"wheel" # Sudo for nansus-work
-	"networkmanager" # ability to change internet connections
-	"video" # change display settings
-	"vboxusers" # ability to use virtual machines
-	"libvirtd" # -"-
+	# Sudo for nansus-work
+	"wheel"
+	# ability to change internet connections
+	"networkmanager"
+	# change display settings
+	"video"
+	# ability to use virtual machines
+	"vboxusers"
+	# -"-
+	"libvirtd"
 	"lp"
 	"input"
 	"audio"

@@ -1,3 +1,6 @@
+# NixOS module.
+# Trust in the mitmproxy CA certificate in /etc/mitmproxy.
+# hosts/desktop and hosts/laptop import this module as a commented line.
 { ... }:
 
 {

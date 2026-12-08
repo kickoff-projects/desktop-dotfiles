@@ -1,3 +1,6 @@
+# NixOS module.
+# Steam with its firewall ports and 32-bit graphics.
+# common/system.nix imports this module.
 { pkgs, ... }:
 
 {

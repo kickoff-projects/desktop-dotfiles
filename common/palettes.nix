@@ -1,6 +1,6 @@
 # Color data per theme, one sub-palette per surface. The files in common/lib
-# make the real config files from this data, and common/home.nix picks the
-# theme of each account:
+# make the real config files from this data. The modules in system/ pick the
+# default theme, and each account overrides it:
 #  - kak: a base16 shape, rendered by render-kak.nix and render-kak-legacy.nix
 #  - foot: the 16 terminal slots, rendered by render-foot-colors.nix
 #  - rofi: the account.rasi theme, rendered by render-rofi.nix
@@ -21,7 +21,8 @@
 {
   rainbow = {
     kak = {
-      title = "base16-mellow-purple "; # trailing space is intentional
+      # trailing space is intentional
+      title = "base16-mellow-purple ";
       base00 = "1e0528"; base01 = "1a092d"; base02 = "331354"; base03 = "320f55";
       base04 = "564285"; base05 = "ffeeff"; base06 = "ffeeff"; base07 = "f8c0ff";
       base08 = "00d9e9"; base09 = "aa00a3"; base0A = "955ae7"; base0B = "05cb0d";
@@ -56,26 +57,41 @@
     # inverse text inside that outline and the window outline hold the one
     # other colour, promptBorder.
     rofi = {
-      background = "000000";      # solid black
-      backgroundAlt = "000000";   # the inputbar, also solid black
-      foreground = "50c878";      # claude
-      selected = "000000";        # black, so the current row carries no fill
-      selectedText = "d900ff";    # promptBorder, the inverse text of that row
-      emerald = "50c878";         # claude, the outline of the current row
-      windowBorder = "d900ff";    # promptBorder, the outline of the window
-      prompt = "50c878";          # claude
+      # solid black
+      background = "000000";
+      # the inputbar, also solid black
+      backgroundAlt = "000000";
+      # claude
+      foreground = "50c878";
+      # black, so the current row carries no fill
+      selected = "000000";
+      # promptBorder, the inverse text of that row
+      selectedText = "d900ff";
+      # claude, the outline of the current row
+      emerald = "50c878";
+      # promptBorder, the outline of the window
+      windowBorder = "d900ff";
+      # claude
+      prompt = "50c878";
       # The two states below keep their own colours. A red error and a green
       # success carry meaning that one shared colour removes.
-      urgent = "ff5c70";          # error
-      active = "a8e0b8";          # success
+      # error
+      urgent = "ff5c70";
+      # success
+      active = "a8e0b8";
     };
     dolphin = {
-      window = "000000";          # solid black
-      base = "000000";            # the file view, also solid black
-      altBase = "141019";         # composerSidebarBackground, a faint row stripe
-      button = "141019";          # composerSidebarBackground
+      # solid black
+      window = "000000";
+      # the file view, also solid black
+      base = "000000";
+      # composerSidebarBackground, a faint row stripe
+      altBase = "141019";
+      # composerSidebarBackground
+      button = "141019";
 
-      mid = "50c878";             # claude
+      # claude
+      mid = "50c878";
       # One emerald paints every selection of dolphin, because
       # KColorScheme::createApplicationPalette copies this key to both
       # QPalette::Highlight and QPalette::Accent. One shared key means the
@@ -95,14 +111,17 @@
       # and the black base reads through each of them. A lower alpha byte
       # here makes the sidebar wash fainter, and leaves the file view as it
       # is.
-      highlight = "5250c878";     # claude at 32% alpha
+      # claude at 32% alpha
+      highlight = "5250c878";
       # The DecorationFocus and DecorationHover keys of every colour group,
       # which Breeze reads through KStatefulBrush as the focus outline and
       # the hover outline of its own widgets: buttons, line edits, the filter
       # bar, the Places sidebar. The file view draws its own hover wash from
       # "text" below at 6% alpha, and reaches no decoration key.
-      emerald = "50c878";         # claude, the focus and hover outlines
-      tooltipBase = "141019";     # composerSidebarBackground
+      # claude, the focus and hover outlines
+      emerald = "50c878";
+      # composerSidebarBackground
+      tooltipBase = "141019";
       # The general text of dolphin: the file view labels, the Places sidebar
       # labels, the toolbar, the menus, the breadcrumb and the tooltips. One
       # emerald holds all of them, and it matches the selection fill and the
@@ -116,24 +135,35 @@
       #
       # The hover wash of the file view is this same colour at 6% alpha, so
       # hover and selection hold one hue at two strengths.
-      text = "50c878";            # claude
-      windowText = "50c878";      # claude
-      buttonText = "50c878";      # claude
+      # claude
+      text = "50c878";
+      # claude
+      windowText = "50c878";
+      # claude
+      buttonText = "50c878";
       # ForegroundInactive of every colour group, which is the disabled and
       # inactive cue. It stays grey, so a disabled label reads as disabled.
-      disabledText = "9a93ad";    # inactive
-      tooltipText = "50c878";     # claude
+      # inactive
+      disabledText = "9a93ad";
+      # claude
+      tooltipText = "50c878";
       # The label of a selected Places sidebar row and of a selected kio file
       # dialog row. This is the same value that the rofi sub-palette above
       # uses for its own inverse text. A selected label of the file view
       # keeps "text" above, because dolphin reads this colour there only
       # while a row holds the click highlight of a press.
-      highlightText = "d900ff";   # promptBorder
-      link = "1bb2fd";            # suggestion
-      linkVisited = "661bfd";     # permission
-      negative = "ff5c70";        # error
-      neutral = "ffd23f";         # warning
-      positive = "a8e0b8";        # success
+      # promptBorder
+      highlightText = "d900ff";
+      # suggestion
+      link = "1bb2fd";
+      # permission
+      linkVisited = "661bfd";
+      # error
+      negative = "ff5c70";
+      # warning
+      neutral = "ffd23f";
+      # success
+      positive = "a8e0b8";
     };
   };
 

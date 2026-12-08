@@ -1,77 +1,57 @@
 { config, pkgs, lib, inputs, ... }:
 
-# This file holds the NixOS modules and settings that every machine takes.
-# The configuration.nix file of each host then adds only its hardware, its
-# locale, its window manager and its own differences. Read the comments in
-# each host file for those differences.
-#
-# This file does not import these modules, although some hosts need them:
-#  - base/hyprland.nix and base/screen_shot.nix: the server runs sway, which
-#    has no hyprland, no hyprshot and no hyprpicker.
-#  - hardware/bluetooth.nix, games/steam.nix and games/gamemode.nix: the
-#    leisure desktop only.
-#  - security/sshd.nix: each host imports this module as a commented line.
+# This file holds the NixOS modules and settings that desktop and laptop
+# share. The configuration.nix file of each host adds its hardware, its locale
+# and its own differences. hosts/server does not import this file.
 {
   imports = [
     ../system/base/boot.nix
-    ../system/base/gnome_lockscreen.nix
     ../system/base/unfree_software.nix
     ../system/base/fonts.nix
     ../system/base/networking.nix
     ../system/base/pipewire.nix
-    ../system/base/kakoune.nix
-    ../system/base/foot/foot.nix
-    ../system/base/shells/zsh.nix
+    ../system/base/system-tools.nix
+    ../system/base/journald.nix
+    ../system/base/users/nansus.nix
     ../system/base/users/work_user.nix
-    ../system/base/git.nix
 
-    ../system/hardware/systemd.nix
+    ../system/desktop/hyprland.nix
+    ../system/desktop/waybar.nix
+    ../system/desktop/rofi/nixos.nix
+    ../system/desktop/wallpaper.nix
+    ../system/desktop/screen_shot.nix
+    ../system/desktop/gnome_lockscreen.nix
+    ../system/desktop/nm-applet.nix
+    ../system/desktop/cursor.nix
+
+    ../system/terminal/kakoune/nixos.nix
+    ../system/terminal/foot/nixos.nix
+    ../system/terminal/zsh.nix
+    ../system/terminal/fastfetch.nix
+
+    ../system/dev/git/nixos.nix
+
     ../system/hardware/opengl.nix
-    ../system/hardware/time_syncd.nix
+    ../system/hardware/bluetooth.nix
+    ../system/hardware/brightness.nix
 
-    ../system/app/thunar.nix
-    ../system/app/browser/firefox.nix
+    ../system/apps/thunar.nix
+    ../system/apps/browser/firefox.nix
+    ../system/apps/image.nix
+
+    ../system/games/steam.nix
+    ../system/games/gamemode.nix
 
     ../system/security/automount.nix
     ../system/security/firewall.nix
     ../system/security/openvpn.nix
     ../system/security/tailscale.nix
-    ../system/security/proton-VPN.nix
+    ../system/security/proton-vpn/nixos.nix
   ];
-
-  environment.systemPackages = with pkgs; [
-     wget
-     networkmanagerapplet
-     openssl
-     pciutils
-
-     # Custom cursor, used whichever account is logged in
-     inputs.rose-pine-hyprcursor.packages.${pkgs.stdenv.hostPlatform.system}.default
-  ];
-
-  # Allow unfree software
-  nixpkgs.config.allowUnfree = true;
 
   # Enable experimental features
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
-  system.stateVersion = "24.11"; # Did you read the comment?
-
-  # Define the primary group for the user
-  users.groups.nansus = {};
-
-  # Define a user account. Don't forget to set a password with 'passwd'.
-  users.users.nansus = {
-     isNormalUser = true;
-     group = "nansus";
-     description = "nansus";
-     extraGroups = [
-	"wheel" # Sudo for nansus
-	"networkmanager" # ability to change internet connections
-	"video" # change display settings
-	"lp"
-	"input"
-	"audio"
-   ];
-  };
+  # Did you read the comment?
+  system.stateVersion = "24.11";
 }
