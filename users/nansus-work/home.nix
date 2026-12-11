@@ -1,8 +1,8 @@
 { lib, pkgs, ... }:
 
 # The work account. It takes common/home.nix and the options below. It uses
-# the shared starlit-sky theme. ./.config holds the rofi, btop, fastfetch, zsh
-# prompt, waybar and hypr files of this account.
+# the shared starlit-sky theme. ./.config holds the rofi, btop, fastfetch and
+# waybar files of this account, and one hypr script.
 let
   palettes = import ../../common/palettes.nix;
   renderKak = import ../../common/lib/render-kak-legacy.nix;

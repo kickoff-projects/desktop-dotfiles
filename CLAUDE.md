@@ -9,7 +9,9 @@ repo, this file wins over `~/.claude/CLAUDE.md` where the two differ.
 Layers only import modules and set machine values. They never define a program.
 
 - `flake.nix`: inputs, the `homeFor` helper, one `nixosConfigurations` entry per
-  host. No packages, no program settings.
+  host. No packages, no program settings. The `modules` list of a host may hold
+  modules from flake inputs or nixpkgs, such as nixos-hardware profiles and
+  `iso-image.nix`.
 - `common/system.nix`: NixOS modules for desktop and laptop, plus `nix.settings` and
   `stateVersion`.
 - `common/home.nix`: home-manager modules for every account on desktop and laptop,
@@ -25,6 +27,12 @@ Layers only import modules and set machine values. They never define a program.
 - `users/<user>/home.nix`: home-manager modules for this account on every host, plus
   palette overrides with `lib.mkForce`.
 - `users/<user>/.config/`: dotfiles that differ for this account.
+- `common/.claude/` and `users/<user>/.claude/`: claude-code files.
+  `system/dev/claude-code.nix` links them into `~/.claude`. They are a dotfile
+  layer, like `.config`. There is no host layer.
+- `common/lib/`, `common/palettes.nix`, `common/config-files.nix` and
+  `common/claude-files.nix`: shared Nix helpers and data. They are not modules
+  and not layers. Never move them into `system/`.
 - `hosts/server/`: imports single modules from `system/`. It takes nothing from
   `common/system.nix` or `common/home.nix`, so its `configuration.nix` repeats
   `nix.settings` and `stateVersion`.
@@ -32,7 +40,9 @@ Layers only import modules and set machine values. They never define a program.
   modules from `system/`, but it never imports `common/system.nix` or
   `common/home.nix`. It may read shared data files in `common/`, such as
   palettes and render templates. Add a program there only when the image
-  needs it for rescue work.
+  needs it for rescue work. It is the only host without home-manager. Its
+  dotfiles go to `/etc` through `system/live-usb/live-usb-dotfiles.nix`. That
+  module is the only `system/` module that reads files from a host `.config`.
 
 ## Modules in system/
 
@@ -49,6 +59,8 @@ by module kind. A new category needs permission.
 - `games/`: steam, gamemode, game launchers.
 - `hardware/`: drivers and device services.
 - `security/`: firewall, VPN, sshd, certificates, automount.
+- `live-usb/`: modules that only the live-usb image imports: rescue tools, and
+  the `/etc` copies of its dotfiles.
 
 Module kind:
 
@@ -56,7 +68,7 @@ Module kind:
   comment line is `# NixOS module.` or `# home-manager module.`
 - A program with both sides is a folder: `system/<category>/<name>/nixos.nix` and
   `system/<category>/<name>/home.nix`.
-- Import NixOS modules only from `configuration.nix` or `common/system.nix`. Import
+- Import `system/` NixOS modules only from `configuration.nix` or `common/system.nix`. Import
   home-manager modules only from a `home.nix` or `setup.nix`. A wrong import fails
   the build.
 - A program with config or a theme gets its own module. Packages with no config
@@ -73,13 +85,14 @@ Module kind:
    exists, ask before you create one.
 3. Import the module in the layer from step 1. Optional modules of a host stay as
    commented import lines.
-4. Dotfiles stay in the `.config` layers, never in `system/`. An override goes at the
+4. Dotfiles stay in the `.config` and `.claude` layers, never in `system/`. An override goes at the
    same relative path as the `common/.config` file it replaces. Never edit the
    common file to suit one host or one account.
 5. The server runs sway. Hyprland-only modules and files never reach it.
 6. Old variants go in a `versions/` folder next to the file. Notes go in `docs/` for
    the whole repo, or in `hosts/<host>/docs/` for one host. `common/config-files.nix`
-   does not link `versions/` folders or `.md` files.
+   does not link `versions/` folders or `.md` files. A live config never points
+   into `versions/`. To use an old variant, move it out of `versions/`.
 7. `hosts/server/.config/waybar/config.jsonc` is a sway copy of
    `hosts/desktop/.config/waybar/config.jsonc`. After a change to the desktop
    waybar, ask the user if the server needs the same change.
@@ -105,6 +118,15 @@ Module kind:
   with one meaning, short sentences (20 words max), active voice, one idea per
   sentence.
 - Never write `shortcut:` comments.
+- The rules above apply to comments that an agent wrote. A comment that does
+  not follow STE is human-written.
+- Never change a human-written comment without the user's permission. If you
+  are not sure that a comment is machine-written, ask before you change it.
+- When a file changes, its machine-written comments may change to match. If a
+  change replaces the code under a human-written comment, ask if the comment
+  must change.
+- A clearly machine-written comment may be fixed in any file when it is stale
+  or wrong.
 
 ## Ask before you do these
 
@@ -114,6 +136,8 @@ Module kind:
   certificates.
 - Change a host or an account that the request does not name.
 - Delete any file, including files in `versions/`.
+- Move or rename a file that these rules do not name. Such a file stays where
+  it is.
 - Commit, push, or run `nixos-rebuild switch` or `home-manager switch`.
 
 ## Changes viewed badly
@@ -123,8 +147,8 @@ Module kind:
 - `lib.mkForce` where a `.config` layer file does the job.
 - A workaround where a built-in option exists, or a workaround written without the
   user's agreement.
-- Edits outside the request, including fixes to stale comments elsewhere. Report
-  those instead.
+- Edits outside the request. A clearly machine-written comment is the only
+  exception, see `## Comments`.
 - Scratch test rigs. Read the real source and state the finding.
 - Comments that tell the history of a change.
 

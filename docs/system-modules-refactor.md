@@ -60,9 +60,12 @@ one machine. No host has one yet.
   - `nansus`: prismlauncher, cli-tools, vim, uv, claude-code, openconnect, feh.
   - `nansus-work`: cli-tools, rust, uv, python, claude-code, openconnect, the Proton VPN
     GUI.
-- The live-usb image has no home-manager and takes nothing from `common/`. It imports
-  `base/live_usb_tools.nix`, `base/networking.nix`, `terminal/kakoune/nixos.nix` and
-  `security/proton-vpn/nixos.nix`. It keeps its red foot and kakoune theme.
+- The live-usb image has no home-manager. It never imports `common/system.nix` or
+  `common/home.nix`. It imports `live-usb/tools.nix`, `live-usb/live-usb-dotfiles.nix`,
+  `base/networking.nix`, `terminal/kakoune/nixos.nix`, `terminal/foot/nixos.nix`,
+  `terminal/zsh.nix`, `terminal/fastfetch.nix` and `security/proton-vpn/nixos.nix`.
+  `live-usb-dotfiles.nix` writes its red foot and kakoune theme and its fastfetch
+  config to `/etc`.
 
 ## Themed files
 

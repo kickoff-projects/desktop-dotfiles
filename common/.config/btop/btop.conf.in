@@ -126,7 +126,7 @@ show_gpu_info = "Auto"
 cpu_invert_lower = true
 
 #* Set to True to completely disable the lower CPU graph.
-cpu_single_graph = false
+cpu_single_graph = true
 
 #* Show cpu box at bottom of screen instead of top.
 cpu_bottom = false
@@ -194,7 +194,7 @@ show_swap = true
 swap_disk = true
 
 #* If mem box should be split to also show disks info.
-show_disks = false
+show_disks = true
 
 #* Filter out non physical disks. Set this to False to include network disks, RAM disks and similar.
 only_physical = true
@@ -264,7 +264,7 @@ nvml_measure_pcie_speeds = true
 rsmi_measure_pcie_speeds = true
 
 #* Horizontally mirror the GPU graph.
-gpu_mirror_graph = true
+gpu_mirror_graph = false
 
 #* Set which GPU vendors to show. Available values are "nvidia amd intel apple"
 shown_gpus = "nvidia amd intel apple"

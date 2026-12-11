@@ -1,5 +1,5 @@
 # NixOS module.
-# Steam with its firewall ports and 32-bit graphics.
+# Steam with 32-bit graphics. It opens no firewall ports.
 # common/system.nix imports this module.
 { pkgs, ... }:
 
@@ -8,14 +8,10 @@
 
   programs = {
        steam = {
+          # This module opens no firewall ports. Online play uses outgoing
+          # connections only. steam-lan.nix opens the LAN ports.
           enable = true;
-	  # Open ports in the firewall for Steam Remote Play
-  	  remotePlay.openFirewall = true;
-	  # Open ports in the firewall for Source Dedicated Server
-  	  dedicatedServer.openFirewall = true;
-	  # Open ports in the firewall for Steam Local Network Game Transfers
-  	  localNetworkGameTransfers.openFirewall = true;
-       }; 
+       };
    };
 
   # Additional 32bit graphics driver

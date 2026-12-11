@@ -30,12 +30,9 @@ imports =
 
       # ---- Security ----
       #../../system/security/sshd.nix
-
-      # proxy
-      #../../system/security/mitmproxy_cert.nix
      ];
 
   # Define hostname
-  networking.hostName = "NanSuS-Laptop";
+  networking.hostName = "Laptop";
 
 }

@@ -19,6 +19,8 @@ imports =
       ../../system/base/locale/Finnish_locale.nix
       #../../system/base/locale/Netherlands_locale.nix
       #../../system/terminal/terminator.nix
+      # Steam Remote Play and game transfers on the LAN.
+      #../../system/games/steam-lan.nix
 
       # ---- hardware (this host only) ----
       # TLP is for the laptop battery. This machine has no battery.
@@ -29,12 +31,9 @@ imports =
 
       # ---- Security ----
       #../../system/security/sshd.nix
-
-      # proxy
-      #../../system/security/mitmproxy_cert.nix
      ];
 
   # Define hostname
-  networking.hostName = "NanSuS-Desktop";
+  networking.hostName = "Desktop";
 
 }

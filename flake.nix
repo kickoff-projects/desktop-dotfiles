@@ -34,16 +34,6 @@
     rose-pine-hyprcursor = {
       url = "github:ndom91/rose-pine-hyprcursor";
       inputs.nixpkgs.follows = "nixpkgs";
-      inputs.hyprlang.follows = "hyprland/hyprlang";
-    };
-
-    # Import hyprland even tough I know in my heart that
-    # this doens't do shit
-    # in my configuration because I have been so lazy to
-    # not change hyprland.nix file in system/desktop/ :(
-    hyprland = {
-      url = "github:hyprwm/Hyprland";
-      inputs.nixpkgs.follows = "nixpkgs";
     };
 
     # VSCode server for running e.g jupyter server for
@@ -65,7 +55,6 @@
       self,
       nixpkgs,
       nixpkgs-stable,
-      hyprland,
       home-manager,
       nixos-hardware,
       rose-pine-hyprcursor,
@@ -89,20 +78,6 @@
   	   config.allowUnfree = true;
 	};
 
-      # The networking.hostName value of each host configuration.nix. This
-      # set repeats those values, because Nix builds home-manager on its own
-      # through homeFor below. That build cannot read the matching
-      # nixosConfiguration.
-      # common/home.nix and hosts/server/setup.nix test these names against
-      # the real /etc/hostname. A switch to the wrong "<user>@<host>" target
-      # then fails with a message. Without the test, it replaces the .config
-      # files of that machine with the files of another host.
-      hostNames = {
-        desktop = "NanSuS-Desktop";
-        laptop = "NanSuS-Laptop";
-        server = "NixOS-Server";
-      };
-
       # This helper builds "nansus@<host>" and "nansus-work@<host>". It
       # joins common/home.nix, users/<user>/home.nix and the .config files
       # of that host. hosts/<host>/setup.nix takes the place of
@@ -120,7 +95,11 @@
           inherit pkgs;
           extraSpecialArgs = {
             inherit hostDir inputs;
-            expectedHostName = hostNames.${host};
+            # The networking.hostName of the matching nixosConfiguration.
+            # common/home.nix and hosts/server/setup.nix test it against
+            # /etc/hostname. A switch to the wrong "<user>@<host>" target
+            # then fails before it changes a file.
+            expectedHostName = self.nixosConfigurations.${host}.config.networking.hostName;
           };
           modules = [
             (if builtins.pathExists setupFile then setupFile else ./common/home.nix)
@@ -164,7 +143,7 @@
 	    #nix-index-database.nixosModules.default
           ];
           specialArgs = {
-            inherit self inputs;
+            inherit inputs;
           };
         };
 

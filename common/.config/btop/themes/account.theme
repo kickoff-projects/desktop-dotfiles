@@ -1,12 +1,16 @@
-# Shared btop theme: the rainbow sixteen-color set from common/palettes.nix
-# (palettes.rainbow.foot), so btop matches foot on every account.
+# Shared btop theme. Most colors come from the rainbow sixteen-color set in
+# common/palettes.nix (palettes.rainbow.foot), so btop matches foot.
 # Picked up by btop.conf's color_theme = "account.theme", which btop resolves
 # in ~/.config/btop/themes.
 # users/nansus-work has its own file of the same name for the neon variant.
 #
-# Each box gets its own place in the spectrum instead of four identical
-# outlines, and every gradient stop is a palette value, except div_line
-# (a dark tint of the palette background).
+# Each box outline has a different color.
+# These values are not in the palette:
+# - net_box, cpu_mid, cpu_end and temp_mid use neon values from the
+#   nansus waybar.
+# - selected_bg is a dark shade of the waybar GPU magenta.
+# - div_line is a dark tint of the palette background.
+# - inactive_fg is a soft lavender from the purple of cpu_box and cpu_mid.
 
 # Colors should be in 6 or 2 character hexadecimal or single spaced rgb decimal: "#RRGGBB", "#BW" or "0-255 0-255 0-255"
 
@@ -23,36 +27,36 @@ theme[title]="#ffffff"
 theme[hi_fg]="#ffeb3b"
 
 # Background color of selected item in processes box
-theme[selected_bg]="#9c27b0"
+theme[selected_bg]="#d6007a"
 
 # Foreground color of selected item in processes box
 theme[selected_fg]="#ffffff"
 
 # Color of inactive/disabled text
-theme[inactive_fg]="#607d8b"
+theme[inactive_fg]="#a89bd9"
 
 # Misc colors for processes box including mini cpu graphs, details memory graph and details status text
 theme[proc_misc]="#00bcd4"
 
 # Box outlines, one accent each rather than four of the same. The gpu box
 # has no color key of its own in btop 1.4 - it follows cpu_box.
-theme[cpu_box]="#ff4081"
-theme[mem_box]="#9c27b0"
-theme[net_box]="#00bcd4"
-theme[proc_box]="#2196f3"
+theme[cpu_box]="#9c27b0"
+theme[mem_box]="#2196f3"
+theme[net_box]="#00ff9c"
+theme[proc_box]="#FB008F"
 
 # Box divider line and small boxes line color
 theme[div_line]="#1f2240"
 
 # Temperature graph colors
 theme[temp_start]="#00e676"
-theme[temp_mid]="#ffeb3b"
-theme[temp_end]="#d32f2f"
+theme[temp_mid]="#b84dff"
+theme[temp_end]="#FB008F"
 
 # CPU graph colors
-theme[cpu_start]="#00bcd4"
-theme[cpu_mid]="#9c27b0"
-theme[cpu_end]="#ff4081"
+theme[cpu_start]="#00e676"
+theme[cpu_mid]="#b84dff"
+theme[cpu_end]="#ff2447"
 
 # Mem/Disk free meter
 theme[free_start]="#00e676"

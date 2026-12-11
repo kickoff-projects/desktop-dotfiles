@@ -10,7 +10,7 @@
    and each module's "outputColor" is the same neon value unbolded, so the
    information itself glows in its group color instead of printing in the
    terminal's default foreground. The separator and the percent/temperature
-   state colors follow the same neon set (see ../hypr/UserConfigs/palette.conf
+   state colors follow the same neon set (see ../hypr/UserConfigs/palette.lua
    and ../waybar/colors.css). The logo "color": {"1": ...} is deliberately
    left at 38;5;201 - the cheshire cat keeps its original magenta. */
 /*don't forget to adde this to .zshrc:*/

@@ -1,6 +1,6 @@
 # NixOS module.
 # Zsh with oh-my-zsh, its plugins and the shared prompt theme.
-# common/system.nix and hosts/server import this module.
+# common/system.nix, hosts/server and hosts/live-usb import this module.
 { config, lib, pkgs, ... }:
 
 {
