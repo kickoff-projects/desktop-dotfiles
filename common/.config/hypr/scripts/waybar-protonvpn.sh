@@ -14,14 +14,14 @@ emit() {
 		awk -F: '$1 ~ /^ProtonVPN / {print $1 "\t" $2 "\t" $3; exit}')
 
 	if [[ -z $line ]]; then
-		printf '{"text":"off 󰦝   ","class":"disconnected","tooltip":"Proton VPN disconnected"}\n'
+		printf '{"text":"off 󱦛   ","class":"disconnected","tooltip":"Proton VPN disconnected"}\n'
 		return
 	fi
 
 	IFS=$'\t' read -r server type dev <<<"$line"
 	server=${server#ProtonVPN }
 
-	printf '{"text":"%s 󰦝   ","class":"connected","tooltip":"Proton VPN | %s | %s | %s"}\n' \
+	printf '{"text":"%s 󰳌   ","class":"connected","tooltip":"Proton VPN | %s | %s | %s"}\n' \
 		"$server" "$server" "$dev" "$type"
 }
 

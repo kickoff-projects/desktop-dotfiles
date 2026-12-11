@@ -211,6 +211,18 @@ window#waybar.battery-critical #custom-battery-min {
     border-radius: 10px;
 }
 
+/* nansus: cpu and temperature sit in group/cpu_info. The two facing
+ * margins are zero, so the underline runs unbroken across both modules.
+ * The padding puts a 9px gap between the two texts. */
+#cpu {
+    margin-right: 0;
+    padding-right: 8px;
+}
+
+#temperature {
+    margin-left: 0;
+}
+
 /* ------------- Network ------------ */
 
 #network {

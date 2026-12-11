@@ -67,5 +67,11 @@
 
 
        };
+     # Fontconfig never selects Unifont CSUR. Its private-use glyphs hide the Font Awesome icons in the zsh prompt.
+     localConf = ''
+       <selectfont><rejectfont><pattern>
+         <patelt name="family"><string>Unifont CSUR</string></patelt>
+       </pattern></rejectfont></selectfont>
+     '';
    };
 }
