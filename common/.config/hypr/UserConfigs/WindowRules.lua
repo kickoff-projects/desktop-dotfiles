@@ -38,7 +38,6 @@ hl.window_rule({ match = { tag = "games*" }, workspace = "8" })
 -- Borders
 
 -- Disable border for inactive window
-hl.window_rule({ match = { focus = false }, border_size = 0 })
 
 -- FLOAT
 --

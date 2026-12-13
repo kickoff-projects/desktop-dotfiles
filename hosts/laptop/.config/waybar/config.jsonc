@@ -3,9 +3,9 @@
     "position": "top",
     "height": 30,
     "margin-bottom": 2,
-    "margin-left": 5,
+    "margin-left": 7,
     "margin-right": 10,
-    "spacing": 5,
+    "spacing": 8,
     "output": "eDP-1",
     "modules-left": ["clock", "hyprland/workspaces"],
       "modules-right": ["network#wifi", "network#eth", "custom/protonvpn", "group/cpu_info", "custom/nvidia", "memory" ,"disk", "group/system-info", "group/battery_info", "tray"],
@@ -131,7 +131,7 @@
     },
 
     "cpu": {
-        "format": "CPU: 󰍛 {usage}%/{load} {avg_frequency:.2f}/{max_frequency:.2f} GHz",
+        "format": "󰍛 {usage}%/{load} {avg_frequency:.2f}/{max_frequency:.2f} GHz",
         "tooltip": true,
         "interval": 1
     },
@@ -164,7 +164,7 @@
      // line it prints is identical; the Desktop keeps the continuous poll,
      // which costs it nothing.
      // Bus id is the nvidiaBusId nixos-hardware sets for this host.
-     "exec": "if [ \"$(cat /sys/bus/pci/devices/0000:01:00.0/power/runtime_status 2>/dev/null)\" = active ]; then nvidia-smi --id=0 --query-gpu=pstate,utilization.memory,utilization.gpu,temperature.gpu --format=csv,noheader,nounits | awk -F', ' '{t=$4+0; i=(t<50?\"󱃃\":(t<75?\"󰔏\":(t<85?\"󱃂\":\"󰸁\"))); printf \"GPU: 󰉁 %s 󰘚 %s%% 󰓅 %s%% %s %s°C\\n\", $1, $2, $3, i, t; fflush()}'; else echo \"GPU: 󰿘 rtd3\"; fi",
+     "exec": "if [ \"$(cat /sys/bus/pci/devices/0000:01:00.0/power/runtime_status 2>/dev/null)\" = active ]; then nvidia-smi --id=0 --query-gpu=pstate,utilization.memory,utilization.gpu,temperature.gpu,power.draw --format=csv,noheader,nounits | awk -F', ' '{t=$4+0; i=(t<50?\"󱃃\":(t<75?\"󰔏\":(t<85?\"󱃂\":\"󰸁\"))); printf \"󰉁 %s 󰘚 %s%% 󰓅 %s%% %s %.0f°C 󱐋 %.0fW\\n\", $1, $2, $3, i, t, $5+0; fflush()}'; else echo \"GPU: 󰿘 rtd3\"; fi",
      // 10s, not 5: a poll that lands while the device is still "active"
      // resets its autosuspend timer, so an interval at or below the delay
      // (power/autosuspend_delay_ms, 5000 by default) can hold the dGPU awake
@@ -201,12 +201,15 @@
       "device": "intel_backlight",
       "format": "{icon}{percent}%",
       "format-icons": [
-	" ",
-	" ",
-	" ",
+	"󰽤 ",
+	"󰽧 ",
+	"󰽧 ",
 	"󰃝 ",
-	"󰃞 ",
+	"󰃝 ",
 	"󰃟 ",
+	"󰃟 ",
+	"󰃠 ",
+	"󰃠 ",
 	"󰃠 "
       ],
       "on-scroll-down": "brightnessctl s 1%-",
@@ -277,8 +280,10 @@
     // The dash lives in this module's format. The module hides itself when
     // the awk file prints nothing, which is every case without an estimate,
     // and the dash then goes with it.
+    // The awk file prints JSON with the class charging or discharging.
     "custom/battery-min": {
         "exec": "awk -f $HOME/.config/hypr/scripts/battery-minutes.awk /sys/class/power_supply/BAT0/uevent",
+        "return-type": "json",
         "signal": 9,
         "format": "- {}"
     },

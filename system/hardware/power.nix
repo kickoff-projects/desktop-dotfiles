@@ -33,8 +33,9 @@
       CPU_HWP_DYN_BOOST_ON_AC = 1;
       CPU_HWP_DYN_BOOST_ON_BAT = 0;
 
-      START_CHARGE_THRESH_BAT0 = 75;
-      STOP_CHARGE_THRESH_BAT0 = 80;
+      # ideapad_laptop offers only the charge types Standard (0) and Long_Life (1).
+      # Long_Life stops the charge at a limit that the firmware sets.
+      STOP_CHARGE_THRESH_BAT0 = 1;
 
       MEM_SLEEP_ON_AC = "deep";
       MEM_SLEEP_ON_BAT = "deep";
@@ -75,28 +76,44 @@
         bat=/sys/class/power_supply/BAT0
         [ -d "$bat" ] || exit 0
 
+        # This file holds the band that the script announced on this discharge.
+        # Each of the 3 bands warns one time. Charging clears the file.
+        # A charge above 25% also clears the file.
+        state="$XDG_RUNTIME_DIR/battery-alarm.band"
+
         cap=$(cat "$bat/capacity" 2>/dev/null) || exit 0
-        [ "$(cat "$bat/status" 2>/dev/null)" = Discharging ] || exit 0
+        if [ "$(cat "$bat/status" 2>/dev/null)" != Discharging ]; then
+          rm -f "$state"
+          exit 0
+        fi
 
         # hyprctl notify <icon> <ms> <colour> <message>. Icon 3 is the error
         # glyph. Icon 0 is the warning glyph.
         # These levels follow percentageLow and percentageCritical above.
         # Level 5 is the last warning before 2% stops the machine.
         if [ "$cap" -le 5 ]; then
-          icon=3; colour="rgb(ff2447)"; beeps=3
+          band=5; icon=3; colour="rgb(ff2447)"; beeps=3
           msg="BATTERY $cap% - powering off at 2%"
         elif [ "$cap" -le 10 ]; then
-          icon=3; colour="rgb(ff2447)"; beeps=2
+          band=10; icon=3; colour="rgb(ff2447)"; beeps=2
           msg="Battery $cap% - plug in now"
         elif [ "$cap" -le 25 ]; then
-          icon=0; colour="rgb(ff9500)"; beeps=0
+          band=25; icon=0; colour="rgb(ff9500)"; beeps=0
           msg="Battery $cap%"
         else
+          rm -f "$state"
           exit 0
         fi
 
+        # A band lower than the announced band is a new level, and it warns.
+        # The announced band stays quiet.
+        last=$(cat "$state" 2>/dev/null)
+        [ -n "$last" ] || last=100
+        [ "$band" -lt "$last" ] || exit 0
+        echo "$band" > "$state"
+
         if [ -n "$HYPRLAND_INSTANCE_SIGNATURE" ] && command -v hyprctl >/dev/null 2>&1; then
-          hyprctl notify "$icon" 8000 "$colour" "  $msg" >/dev/null 2>&1 || true
+          hyprctl notify "$icon" 16000 "$colour" "  $msg" >/dev/null 2>&1 || true
         fi
 
         i=0
@@ -110,7 +127,8 @@
     };
   };
 
-  # The timer runs every 5 minutes, so the 25% warning does not repeat too often.
+  # The script warns one time for each band. The 5-minute interval sets only
+  # the delay between the charge reaching a band and the warning.
   systemd.user.timers.battery-alarm = {
     description = "Low battery check";
     wantedBy = [ "timers.target" ];

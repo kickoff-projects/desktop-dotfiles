@@ -135,21 +135,23 @@ window#waybar {
     animation: blink 1s ease infinite;
 }
 
-/* custom/battery-min prints the minute count, which the battery module
- * cannot: its format-time splits hours from minutes. Both modules sit in
- * group/battery_info, and a group has no spacing, so the two facing margins
- * are zeroed and the two facing corners kept square. The underline then
- * runs unbroken from the glyph to the minute count.
- * A custom module never gets the battery module's state classes. The
- * battery module mirrors each state onto the bar window as
- * window#waybar.battery-<state>, so the critical rule below tracks
- * #battery above with no second threshold set in the awk file. This file
- * has no #battery.warning rule, so it has no warning rule here either, and
- * the pair stays one colour at the warning level. The charging and plugged
- * statuses are not mirrored onto the window, so this module keeps the
- * @color3 resting colour while charging. */
+/* battery and custom/battery-min look like one module. custom/battery-min
+ * prints the minute count, which the battery module cannot print. Both
+ * modules sit in group/battery_info, and a group has no spacing. The facing
+ * margins are zero and the facing corners are square. The underline then
+ * runs from the glyph to the minute count. A rounded state rounds only the
+ * outer corners. */
 #battery {
     margin-right: 0;
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+}
+
+/* These selectors have the same weight as the rules above and come later,
+ * so the corners next to the minute count stay square. #battery.plugged
+ * keeps 4 round corners, because the minute count is hidden then. */
+#battery.charging,
+#battery.critical:not(.charging) {
     border-top-right-radius: 0;
     border-bottom-right-radius: 0;
 }
@@ -163,7 +165,23 @@ window#waybar {
     color: @color3;
 }
 
-window#waybar.battery-critical #custom-battery-min {
+/* The awk file sets the class charging or discharging on the minute count.
+ * This rule copies #battery.charging. */
+#custom-battery-min.charging {
+    color: @color7;
+    background-color: alpha(@color2, 0.15);
+    border-radius: 10px;
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+}
+
+/* A custom module does not get the state classes of the battery module.
+ * The battery module puts its state on the bar window as
+ * window#waybar.battery-<state>, and the rule below uses that class. The
+ * window class does not show the charging status, so the rule applies only
+ * with .discharging. This file has no #battery.warning rule, so the pair has
+ * one colour at the warning level. */
+window#waybar.battery-critical #custom-battery-min.discharging {
     background-color: alpha(@color1, 0.15);
     color: @color1;
     border-radius: 10px;

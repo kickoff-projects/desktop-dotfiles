@@ -6,7 +6,8 @@
 # The values are microwatt-hours and microwatts.
 #
 # The capacity and the icon stay in the battery module beside this one. This
-# script prints the minute count alone.
+# script prints the minute count as waybar JSON. The class is charging or
+# discharging, and style.css uses it to copy the style of the battery module.
 # Empty output hides a custom module, so every case without an estimate
 # prints nothing and the bar then shows the battery module alone.
 BEGIN { FS = "=" }
@@ -21,9 +22,9 @@ END {
   # change. No draw means no estimate.
   if (p + 0 == 0) exit
 
-  if (s == "Discharging") left = v["POWER_SUPPLY_ENERGY_NOW"]
-  else if (s == "Charging") left = v["POWER_SUPPLY_ENERGY_FULL"] - v["POWER_SUPPLY_ENERGY_NOW"]
+  if (s == "Discharging") { left = v["POWER_SUPPLY_ENERGY_NOW"]; c = "discharging" }
+  else if (s == "Charging") { left = v["POWER_SUPPLY_ENERGY_FULL"] - v["POWER_SUPPLY_ENERGY_NOW"]; c = "charging" }
   else exit
 
-  printf "%d min\n", left * 60 / p
+  printf "{\"text\":\"%d min\",\"class\":\"%s\"}\n", left * 60 / p, c
 }
