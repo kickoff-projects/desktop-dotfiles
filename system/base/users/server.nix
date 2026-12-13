@@ -18,7 +18,6 @@
 	# Change display settings
 	"video"
 	"lp"
-	"input"
 	"audio"
    ];
   };

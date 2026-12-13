@@ -1,8 +1,8 @@
 # Desktop display notes: HDR, colour management and brightness
 
 ASUS TUF Gaming VG34VQL1B on DP-3, Hyprland 0.55.4. Read this before changing
-`hosts/desktop/.config/hypr/UserConfigs/Monitors.conf`, the `render { }` block in
-`hosts/desktop/.config/hypr/UserConfigs/Settings.conf`, `system/hardware/ddc.nix`
+`hosts/desktop/.config/hypr/UserConfigs/Monitors.lua`, the `render` table in
+`hosts/desktop/.config/hypr/UserConfigs/Settings.lua`, `system/hardware/ddc.nix`
 or `common/.config/hypr/scripts/brightness.sh`.
 
 Everything below was measured on this machine against Hyprland 0.55.4 and the official
@@ -26,19 +26,19 @@ is harmless and it buys nothing; it stays only because nobody asked to remove it
 
 ## Current configuration
 
-`Monitors.conf` uses a `monitorv2` block with `cm = auto`, so `colorManagementPreset`
+`Monitors.lua` uses one `hl.monitor` call with `cm = "auto"`, so `colorManagementPreset`
 idles at `srgb` and HDR engages only for fullscreen HDR content. `sdrbrightness`,
 `sdrsaturation`, `sdr_min_luminance` and `sdr_max_luminance` apply only while the output
 is in HDR.
 
-The laptop is deliberately different: `hosts/laptop/.config/hypr/UserConfigs/Monitors.conf`
-keeps `cm, hdr` always on, because that panel has a backlight device and does not depend
-on SDR mode for brightness control.
+The laptop also uses `cm = "auto"` in `hosts/laptop/.config/hypr/UserConfigs/Monitors.lua`.
+Its brightness goes through `intel_backlight`, so the HDR state does not block it.
 
-Brightness runs through `common/.config/hypr/scripts/brightness.sh`, bound to F5 and F6 in
-`common/.config/hypr/UserConfigs/Keybinds.conf`. One script serves both hosts: a non-empty
-`/sys/class/backlight` means `brightnessctl -c backlight`, an empty one means `ddcutil` over
-DDC/CI. `system/hardware/ddc.nix` provides the i2c side.
+F5 and F6 in `hosts/desktop/.config/hypr/UserConfigs/Monitors.lua` run `ddcutil` over
+DDC/CI under `flock -n`, so a held key runs one DDC call at a time.
+`system/hardware/ddc.nix` provides the i2c side. No key runs `brightness.sh`. Only the
+commented-out waybar `custom/backlight` block calls it. The laptop binds its own brightness
+keys to `brightnessctl -d intel_backlight` in its `Monitors.lua`.
 
 ## Hyprland facts that are easy to get wrong
 
@@ -96,10 +96,10 @@ which is what the configuration wants, but the HDR half is untested.
    set globally.
 2. While it is fullscreen, run `hyprctl monitors all | grep colorManagementPreset`.
 3. `hdr` means `render:cm_auto_hdr` plus `experimental:wp_cm_1_2` are doing their job. `srgb`
-   means the switch is not happening and the `sdr_*` keys in `Monitors.conf` are dead code.
+   means the switch is not happening and the `sdr_*` keys in `Monitors.lua` are dead code.
 
 Note that F5 and F6 are expected to do nothing during that game, because DDC writes are
-blocked in HDR. The script drops the step silently.
+blocked in HDR. The `ddcutil` call fails silently.
 
 ## Open: the other HDR mode
 

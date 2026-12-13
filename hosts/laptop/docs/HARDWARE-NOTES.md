@@ -13,14 +13,14 @@ because they cannot be settled without the machine in hand.
 upower's own default is `HybridSleep`, which is the nicer behaviour - it saves the session
 instead of dropping it - but it needs working hibernate, and hibernate is not configured:
 `boot.resumeDevice` is `""` even though `hosts/laptop/hardware.nix` declares a swap
-partition (`/dev/disk/by-uuid/12a39c00-399d-44d2-91e6-3b731defcc4a`).
+partition (the `device` of `swapDevices`).
 
 To enable it, on the laptop:
 
 1. `free -h` and `swapon --show`. Hibernate needs swap at least the size of RAM; if the
    swap partition is smaller, stop here and leave `PowerOff` alone.
-2. Set `boot.resumeDevice = "/dev/disk/by-uuid/12a39c00-399d-44d2-91e6-3b731defcc4a";`
-   (same UUID as `swapDevices` in `hardware.nix`).
+2. Set `boot.resumeDevice` to the `device` of `swapDevices` in `hosts/laptop/hardware.nix`.
+   Run `lsblk -f` first and confirm that the UUID exists.
 3. `nixos-rebuild switch --flake .#laptop`, then `systemctl hibernate` and confirm it
    actually resumes - with nvidia in the picture this is the step that fails.
    `hardware.nvidia.powerManagement.enable = true`
@@ -42,7 +42,7 @@ config, not this file, when one of them comes back wrong.
 - `nvidia-smi` process list - if Hyprland itself appears as a client, the compositor is
   rendering on the dGPU. Pin it to the iGPU with
   `AQ_DRM_DEVICES=/dev/dri/by-path/pci-0000:00:02.0-card` in
-  `hosts/laptop/.config/hypr/UserConfigs/ENV-Variables.conf`.
+  `hosts/laptop/.config/hypr/UserConfigs/ENV-Variables.lua`.
 - `systemctl status nvidia-powerd` - `dynamicBoost.enable` is on; the daemon fails to
   start where the firmware does not support it, which is harmless but means the setting
   is doing nothing.
@@ -81,5 +81,5 @@ Measure after switching with
 `nix path-info -Sh /run/current-system /run/current-system/specialisation/battery-saver`.
 
 That entry only boots because the four nvidia-primary variables are absent from this host's
-`ENV-Variables.conf`: with `GBM_BACKEND=nvidia-drm` exported, Hyprland cannot start on a
+`ENV-Variables.lua`: with `GBM_BACKEND=nvidia-drm` exported, Hyprland cannot start on a
 boot where nvidia is blacklisted. Those two decisions belong together.

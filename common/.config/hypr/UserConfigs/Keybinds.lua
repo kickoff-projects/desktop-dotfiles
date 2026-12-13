@@ -67,7 +67,6 @@ hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(menu))
 hl.bind(mainMod .. " + F", hl.dsp.exec_cmd("zen"))
 hl.bind("CTRL + SHIFT + F", hl.dsp.exec_cmd("zen --private-window"))
 hl.bind(mainMod .. " + D", hl.dsp.exec_cmd("discord --disable-gpu"))
-hl.bind(mainMod .. " + C", hl.dsp.exec_cmd("code"))
 hl.bind(mainMod .. " + W", hl.dsp.exec_cmd("dolphin"))
 hl.bind(mainMod .. " + S", hl.dsp.exec_cmd("steam"))
 
@@ -163,15 +162,6 @@ hl.bind("XF86AudioNext", hl.dsp.exec_cmd("playerctl next"), { locked = true })
 hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
 hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
 hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"), { locked = true })
-
--- -------- Brightness Settings -------------
--- Laptop
-hl.bind("F6", hl.dsp.exec_cmd("brightnessctl -d intel_backlight s 5%+"), { repeating = true })
-hl.bind("F5", hl.dsp.exec_cmd("brightnessctl -d intel_backlight s 5%-"), { repeating = true })
-
--- Desktop
-hl.bind("F6", hl.dsp.exec_cmd("ddcutil --bus 8 --noverify setvcp 10 + 10"), { repeating = true })
-hl.bind("F5", hl.dsp.exec_cmd("ddcutil --bus 8 --noverify setvcp 10 - 10"), { repeating = true })
 
 -- -------- Screenshto utility -------------
 

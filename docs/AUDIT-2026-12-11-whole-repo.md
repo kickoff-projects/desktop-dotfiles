@@ -72,7 +72,8 @@ runs in an account.
 
 ### 2.1 `nrs` can switch a machine to the system of another host
 
-- **Status:** open.
+- **Status:** done 2026-12-13. Option (a): the check is in
+  `system/base/networking.nix`. The README sentence changed too.
 - **What this is:** `system/terminal/zsh.nix:136-140` defines `nrs`. It runs
   `sudo nixos-rebuild switch` on the flake host that you type.
 
@@ -186,7 +187,7 @@ runs in an account.
 
 ### 2.2 Every account can read every key press on the machine
 
-- **Status:** open.
+- **Status:** done 2026-12-13.
 - **What this is:** all three accounts are in the `input` group:
   - `system/base/users/nansus.nix:22`
   - `system/base/users/work_user.nix:35`
@@ -229,8 +230,10 @@ runs in an account.
 
 ### 2.3 Holding F5 or F6 queues brightness writes on the desktop
 
-- **Status:** open. Ask first: commit `d187ad5` moved F5 and F6 from
-  `brightness.sh` to direct calls on purpose. Its reason is not recorded.
+- **Status:** done 2026-12-13. The binds moved out of the common
+  `Keybinds.lua`, into the host `Monitors.lua` files. The desktop binds F5
+  and F6 to `ddcutil` under `flock -n`. The laptop binds
+  `XF86MonBrightnessUp` and `XF86MonBrightnessDown` to `brightnessctl`.
 - **What this is:** `common/.config/hypr/UserConfigs/Keybinds.lua:167-174`.
   Both Hyprland hosts load this file.
 
@@ -326,7 +329,7 @@ runs in an account.
 
 ### 3.1 The laptop hibernate plan names a swap disk that does not exist
 
-- **Status:** open.
+- **Status:** done 2026-12-13.
 - **What this is:** `hosts/laptop/docs/HARDWARE-NOTES.md` lists the steps to
   turn on hibernate. `hosts/desktop/docs/DISPLAY-NOTES.md` describes HDR and
   brightness on the desktop.
@@ -368,7 +371,9 @@ runs in an account.
 
 ### 3.2 Two old audit reports look like open work
 
-- **Status:** open.
+- **Status:** done 2026-12-13. The two decisions are in
+  `docs/system-modules-refactor.md`, section "Decisions from the 2026-11-21
+  audit".
 - **What this is:** `docs/AUDIT-findings-server-and-unfree.md` (97 lines) and
   `docs/zsh_theme-audit.md` (136 lines).
 - **Problem:** every item in them is closed. Section 8 gives the evidence for
@@ -388,7 +393,8 @@ runs in an account.
 
 ### 3.3 Desktop and laptop keep two copies of two files
 
-- **Status:** open. Part 2 needs a design decision.
+- **Status:** declined. Part 1: the two `foot.ini` files now differ in
+  `pad`. Part 2: only comments differ in `Settings.lua`.
 - **What this is:**
   - `hosts/desktop/.config/foot/foot.ini` and
     `hosts/laptop/.config/foot/foot.ini`, 61 lines each.
@@ -463,7 +469,8 @@ runs in an account.
 
 ### 3.4 An old copy of CLAUDE.md is linked into every `~/.claude`
 
-- **Status:** open.
+- **Status:** done 2026-12-13. The file is deleted. The `versions/` filter
+  was not added.
 - **What this is:** `common/.claude/caveman-karpanthy-pontyail-CLAUDE.md`, 67
   lines. It is an older version of `common/.claude/CLAUDE.md`. Its Speak layer
   is "caveman", not "STE". It also lacks the Build rule about comments and the
@@ -502,7 +509,7 @@ runs in an account.
 
 ### 4.1 Seven lines and one file do nothing
 
-- **Status:** open.
+- **Status:** items 1, 2 and 4 done 2026-12-13. Items 3 and 5 open.
 - **Items:**
   1. `common/.config/hypr/UserConfigs/Keybinds.lua:70`:
      `hl.bind(mainMod .. " + C", hl.dsp.exec_cmd("code"))`. No module installs
@@ -542,7 +549,8 @@ runs in an account.
 
 ## 5. Smaller items (chat item 4.2)
 
-5.1 **Proton VPN GUI calls for accounts without the GUI.** Status: open.
+5.1 **Proton VPN GUI calls for accounts without the GUI.** Status: declined.
+The GUI stays for nansus-work only.
 `Keybinds.lua:74` (SUPER+V) runs `protonvpn-app`. `Keybinds.lua:96`
 (CTRL+F3) runs `pkill -i protonvpn-app`. `system/terminal/zsh.nix:83` sets the
 alias `vpn = "protonvpn-app"`. Only `users/nansus-work/home.nix:19` imports
@@ -552,7 +560,8 @@ decided on no Proton VPN GUI for nansus (`docs/system-modules-refactor.md:24-25`
 `docs/protonvpn-cli.md:115` already notes the alias. Fix: none, unless the
 user asks.
 
-5.2 **Two separate nixpkgs-stable imports.** Status: open.
+5.2 **Two separate nixpkgs-stable imports.** Status: declined. No fix is
+needed.
 `system/apps/discord.nix:8` and `system/apps/freecad.nix:7` each run
 `import inputs.nixpkgs-stable`. `common/home.nix:13` and `:15` import both
 modules. So each home target of desktop and laptop evaluates nixpkgs-stable
@@ -560,7 +569,8 @@ twice. The discord copy sets `allowUnfree`, and the FreeCAD copy does not. The
 only cost is evaluation time and memory. `flake.nix` makes no stable instance
 to reuse. Fix: none needed.
 
-5.3 **Stale comments.** Status: open.
+5.3 **Stale comments.** Status: the `foot.ini` and `Monitors.lua` bullets
+are done 2026-12-13. The other bullets are open.
 
 - `users/nansus/.config/hypr/scripts/waybar-microphone.sh:2-3` and
   `users/nansus-work/.config/hypr/scripts/waybar-microphone.sh:2-3` say "copy
@@ -585,13 +595,19 @@ to reuse. Fix: none needed.
   `custom/backlight` waybar module of the desktop. That module is commented out
   at `hosts/desktop/.config/waybar/config.jsonc:228-235`. Leave it until the
   2.3 choice.
+- Open since the 2.3 fix: no key runs `brightness.sh` now. These comments say
+  that F5 and F6 run it: `brightness.sh:2-3` and `:11-13`,
+  `waybar-backlight.sh:9`, and `hosts/desktop/.config/waybar/config.jsonc:222`
+  and `:232`. They are not STE. Ask. The F5 and F6 binds send no RTMIN+8, so
+  a restored `custom/backlight` module does not refresh after a key press.
 
-5.4 **Shebang in a config file.** Status: open.
+5.4 **Shebang in a config file.** Status: done 2026-12-13.
 `common/.config/hypr/hyprpaper.conf:1` is `#! /bin/bash`. hyprpaper reads `#`
 lines as comments, so the line does no harm. Fix: delete the line. Ask,
 because it may be human-written.
 
-5.5 **The microphone module starts processes every second.** Status: open.
+5.5 **The microphone module starts processes every second.** Status:
+declined. No fix is needed.
 `hosts/desktop/.config/waybar/config.jsonc:246-254` and
 `hosts/server/.config/waybar/config.jsonc:218-226` run `waybar-microphone.sh`
 with `"interval": 1`. Each run starts bash, wpctl and awk: about 3 processes a
@@ -627,8 +643,8 @@ may be parked on purpose. Ask before any change.
 ## 7. User decisions: do not raise them again
 
 - The live-usb root password stays empty (`hosts/live-usb/configuration.nix:33`).
-  Record: `docs/AUDIT-findings-server-and-unfree.md:3`. Keep this record if
-  that file goes (3.2).
+  Record: `docs/system-modules-refactor.md`, section "Decisions from the
+  2026-11-21 audit".
 - Finding 2 of the 2026-11-21 audit, the nansus-work account on the server, was
   not fixed by decision. Same record. Today `hosts/server/configuration.nix`
   imports only `users/server.nix`, and no `nansus-work@server` target exists.

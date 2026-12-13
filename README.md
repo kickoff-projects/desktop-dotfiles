@@ -83,7 +83,8 @@ home-manager switch --flake ~/desktop-dotfiles#<nansus|nansus-work>@<host>
 ```
 
 (the `nrs`/`hms` functions from `system/terminal/zsh.nix` do the same, taking the host as an
-argument — either `<host>` or `<user>@<host>` — so there's no risk of rebuilding the wrong
-machine.)
+argument — either `<host>` or `<user>@<host>`. A wrong host is stopped: a pre-switch check in
+`system/base/networking.nix` refuses a NixOS configuration made for another machine, and
+`checkHostName` in `common/home.nix` does the same for home-manager.)
 
 live-usb builds straight from `nix build .#nixosConfigurations.live-usb.config.system.build.isoImage`.

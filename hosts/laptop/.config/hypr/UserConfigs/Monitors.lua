@@ -42,3 +42,7 @@ hl.workspace_rule({ workspace = "1", monitor = "eDP-1" })
 
 -- Mirrored monitors (never forget Fontys 2026 prp presentation :holding_back_tears:)
 -- https://wiki.hypr.land/0.41.2/Configuring/Monitors/
+
+-- The brightness keys of the panel. brightnessctl writes to intel_backlight.
+hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("brightnessctl -d intel_backlight s 5%+"), { repeating = true })
+hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl -d intel_backlight s 5%-"), { repeating = true })

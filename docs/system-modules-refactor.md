@@ -67,6 +67,13 @@ one machine. No host has one yet.
   `live-usb-dotfiles.nix` writes its red foot and kakoune theme and its fastfetch
   config to `/etc`.
 
+## Decisions from the 2026-11-21 audit
+
+The user decided not to fix two findings of that audit:
+
+- The live-usb root password stays empty (`hosts/live-usb/configuration.nix`).
+- Finding 2, the nansus-work account on the server, was not fixed.
+
 ## Themed files
 
 The theme modules generate `kak/colors/account.kak`, `foot/colors.ini`,

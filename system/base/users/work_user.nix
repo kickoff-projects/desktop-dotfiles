@@ -27,12 +27,7 @@
 	"networkmanager"
 	# change display settings
 	"video"
-	# ability to use virtual machines
-	"vboxusers"
-	# -"-
-	"libvirtd"
 	"lp"
-	"input"
 	"audio"
    ];
   };
