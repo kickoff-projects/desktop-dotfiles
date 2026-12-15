@@ -5,7 +5,7 @@
     "margin-bottom": 2,
     "margin-left": 7,
     "margin-right": 10,
-    "spacing": 8,
+    "spacing": 9,
     "output": "eDP-1",
     "modules-left": ["clock", "hyprland/workspaces"],
       "modules-right": ["network#wifi", "network#eth", "custom/protonvpn", "group/cpu_info", "custom/nvidia", "memory" ,"disk", "group/system-info", "group/battery_info", "tray"],

@@ -87,11 +87,12 @@
     "text": "echo '{\"modules\":[{\"type\":\"packages\",\"format\":\"{nix-system} (system), {nix-user} (user)\"},{\"type\":\"processes\",\"format\":\" - {result} Active\"}]}' | fastfetch -c - -l none --key-type none | tr -d '\\n'"
     },
     {
-    /*Uptime after boot, then the login name and host with the login date and clock time.*/
+    /*Uptime after boot, then the first local session: login name, host, clock time and date.*/
+    /*Each remote session, such as SSH, adds one line below with the same fields.*/
     "type": "command",
     "key": "\u001b[124G│\u001b[65G╠ ",
     "keyColor": "38;2;255;0;145",
-    "text": "fastfetch -c none -l none -s uptime:users --format json | tr -d ' ,\"' | awk -F: '/^uptime:/{u=$2} /^name:/{n=$2} /^hostName:/{h=$2} /^loginTime:/{printf \"%dh %dmin  -  %s\", int(u/3600000), int(u%3600000/60000), n; if (h != \"\") printf \"@%s\", h; printf \" | %d/%d | %s:%s\", substr($2,9,2)+0, substr($2,6,2)+0, substr($2,12,2), $3; exit}'"
+    "text": "fastfetch -c none -l none -s uptime:users --format json | tr -d ' ,\"' | awk -F: '/^uptime:/{u=$2} /^name:/{n=$2} /^hostName:/{h=$2} /^clientIp:/{c=$2} /^loginTime:/{k++; s[k]=n; if (h != \"\") s[k]=s[k] \"@\" h; s[k]=s[k] sprintf(\" | %s:%s | %d/%d\", substr($2,12,2), $3, substr($2,9,2)+0, substr($2,6,2)+0); r[k]=((h != \"\" && h != \"local\") || c != \"\"); if (!m && !r[k]) m=k} END{if (!k) exit; if (!m) m=1; printf \"%dh %dmin  -  %s\", int(u/3600000), int(u%3600000/60000), s[m]; for (i=1; i<=k; i++) if (i != m && r[i]) printf \"\\n\\033[38;2;255;0;145m\\033[124G│\\033[65G╠    ╚ \\033[0m%s\", s[i]}'"
     },
     {
     "type": "custom",
@@ -185,13 +186,8 @@
     {
     "type": "gpu",
     "key": "\u001b[124G│\u001b[65G╠ ",
-    "format": "{1} {2}:",
-    "keyColor": "blue"
-    },
-    {
-    "type": "gpu",
-    "key": "\u001b[124G│\u001b[65G╠    ╚ ",
-    "format": "{3}",
+    /*Each GPU prints its name line, then its driver line under it.*/
+    "format": "{1} {2}:\n{#34}\u001b[124G│\u001b[65G╠    ╚ {#38;2;255;0;145}~> {#}{3}",
     "keyColor": "blue"
     },
     {

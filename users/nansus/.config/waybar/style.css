@@ -240,6 +240,37 @@ window#waybar.battery-critical #custom-battery-min.discharging {
     margin-left: 0;
 }
 
+/* nansus: backlight, volume and microphone sit in group/system-info on the
+ * laptop. The facing margins are zero, so one underline runs across the
+ * modules. The padding puts a 6px gap between the texts. */
+#backlight {
+    margin-right: 0;
+    padding-right: 5px;
+}
+
+/* The volume module has no right margin on every host. The microphone
+ * module to its right sets the full gap. */
+#pulseaudio:not(.microphone) {
+    margin-left: 0;
+    margin-right: 0;
+}
+
+/* An open microphone keeps a 4px break in the underline. */
+#pulseaudio.microphone {
+    margin-left: 4px;
+}
+
+/* A muted microphone joins the underline of the volume module. */
+#pulseaudio.microphone.source-muted {
+    margin-left: 0;
+    padding-left: 5px;
+}
+
+/* Desktop: the 4px margin keeps the gap to the volume module. */
+#custom-microphone {
+    margin-left: 4px;
+}
+
 /* ------------- Network ------------ */
 
 #network {
