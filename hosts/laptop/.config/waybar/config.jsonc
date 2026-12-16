@@ -263,7 +263,7 @@
         },
         "format": "{icon} {capacity}% ",
         "format-charging": "󰂄 {capacity}% ",
-        "format-plugged": "󰚥 {capacity}% ",
+        "format-plugged": " 󰚥 {capacity}% ",
         "format-alt": "{icon} {time} \n {health} {cycles}",
         "format-icons": ["󰂎", "󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"],
         // custom/battery-min below has no interval. It updates only on
