@@ -7,25 +7,24 @@ Everything here was worked out by evaluating `nixosConfigurations.laptop` from t
 **desktop**, not by running it on the laptop. The open items below are open precisely
 because they cannot be settled without the machine in hand.
 
-## Open: hibernate, and the better upower action
+## Open: hibernate test
 
-`services.upower.criticalPowerAction` is `"PowerOff"` in `system/hardware/power.nix`.
-upower's own default is `HybridSleep`, which is the nicer behaviour - it saves the session
-instead of dropping it - but it needs working hibernate, and hibernate is not configured:
-`boot.resumeDevice` is `""` even though `hosts/laptop/hardware.nix` declares a swap
-partition (the `device` of `swapDevices`).
+`boot.resumeDevice` is the `device` of `swapDevices` in `hosts/laptop/hardware.nix`. Swap
+must stay at least as large as RAM. `services.upower.criticalPowerAction` stays
+`"PowerOff"` in `system/hardware/power.nix`. Hibernate is a manual choice: `ALT + Escape`
+enters the `sleep` submap (`hosts/laptop/.config/hypr/UserConfigs/SleepKeys.lua`), then
+`L` locks, `S` suspends, `H` hibernates, `E` exits Hyprland and `Escape` leaves the submap.
 
-To enable it, on the laptop:
+Test on the laptop after a switch, in the default boot entry and again in `battery-saver`:
 
-1. `free -h` and `swapon --show`. Hibernate needs swap at least the size of RAM; if the
-   swap partition is smaller, stop here and leave `PowerOff` alone.
-2. Set `boot.resumeDevice` to the `device` of `swapDevices` in `hosts/laptop/hardware.nix`.
-   Run `lsblk -f` first and confirm that the UUID exists.
-3. `nixos-rebuild switch --flake .#laptop`, then `systemctl hibernate` and confirm it
-   actually resumes - with nvidia in the picture this is the step that fails.
-   `hardware.nvidia.powerManagement.enable = true`
-   (`system/hardware/nvidia_prime_power.nix`) is what preserves VRAM across it.
-4. Only once that works: `services.upower.criticalPowerAction = "HybridSleep";`
+1. `echo test_resume > /sys/power/disk`, then `systemctl hibernate`. This writes the image
+   and reads it back at once, with no power off.
+2. `echo platform > /sys/power/disk`, then `systemctl hibernate` with a program open that
+   runs on the dGPU. Confirm the session returns. With nvidia in the picture this is the
+   step that fails. `hardware.nvidia.powerManagement.enable = true`
+   (`system/hardware/nvidia_prime_power.nix`) preserves VRAM across it.
+3. `dynamicBoost` is on in the default entry and off in `battery-saver`. One result does
+   not cover the other entry.
 
 ## Open: on-device checks never run
 
@@ -43,18 +42,19 @@ config, not this file, when one of them comes back wrong.
   rendering on the dGPU. Pin it to the iGPU with
   `AQ_DRM_DEVICES=/dev/dri/by-path/pci-0000:00:02.0-card` in
   `hosts/laptop/.config/hypr/UserConfigs/ENV-Variables.lua`.
-- `systemctl status nvidia-powerd` - `dynamicBoost.enable` is on; the daemon fails to
-  start where the firmware does not support it, which is harmless but means the setting
-  is doing nothing.
+- `systemctl status nvidia-powerd` - `dynamicBoost.enable` is on in the default entry; the
+  daemon fails to start where the firmware does not support it, which is harmless but
+  means the setting is doing nothing. The `battery-saver` entry turns it off, so the
+  daemon is inactive there.
 - `dmesg | grep -i legion` - `legion_laptop` is force-loaded via `boot.kernelModules`; it
   refuses to load on a chassis it does not recognise.
 - `cat /sys/firmware/acpi/platform_profile_choices` - TLP's `PLATFORM_PROFILE_ON_AC/BAT`
-  need this node. Compare with `legion_laptop` loaded and with it commented out; in-tree
-  `ideapad_laptop` provides it on some Legions, in which case the out-of-tree module is
-  not what makes those two TLP settings work.
-- `tlp-stat -b` - `START/STOP_CHARGE_THRESH_BAT0 = 75/80`. Legions often expose only
-  `conservation_mode` rather than arbitrary thresholds, in which case those two lines are
-  inert and should go.
+  need this node. It reads `low-power balanced performance custom`.
+  `/sys/class/platform-profile/platform-profile-0/name` reads `lenovo-legion`, so the
+  out-of-tree `legion_laptop` module provides it.
+- `tlp-stat -b` - `STOP_CHARGE_THRESH_BAT0 = 1` selects the Long_Life charge type, the
+  only limit that `ideapad_laptop` offers. Confirm that the battery stops at the firmware
+  limit.
 - `tlp-stat -p` - confirms the EPP that actually landed.
   `CPU_ENERGY_PERF_POLICY_ON_BAT` was `"balance"`, which is not one of the five strings
   `intel_pstate` accepts; it is now `balance_power`.
@@ -68,8 +68,8 @@ Neither is worth overriding - neutralising an upstream no-op is more code for no
 
 - `services.xserver.dpi = 189` - the whole xserver module is `mkIf cfg.enable` and
   `services.xserver.enable` is `false` here (Wayland).
-- `common/hidpi.nix`'s console font - gated on kernel < 6.8, and this host runs 6.18.62,
-  where the kernel picks a 16x32 console font itself.
+- `common/hidpi.nix`'s console font - gated on kernel < 6.8, and this host runs a
+  newer kernel, where the kernel picks a 16x32 console font itself.
 
 ## Cost of the battery-saver boot entry
 

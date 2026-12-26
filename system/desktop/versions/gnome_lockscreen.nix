@@ -1,6 +1,6 @@
 # NixOS module.
 # The GDM display manager and login screen.
-# common/system.nix and hosts/server import this module.
+# No layer imports this module.
 {pkgs, ...}:
 
 {

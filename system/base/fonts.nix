@@ -6,34 +6,35 @@
 {
   # Add fonts to system
   fonts.packages = with pkgs; [
-	roboto
+	nerd-fonts.fira-code
+	source-code-pro
+	corefonts
+	noto-fonts-color-emoji
+        noto-fonts
+	cascadia-code
+	font-awesome
+
+	#roboto
 	#noto-fonts
 	#noto-fonts-cjk-sans
 	#noto-fonts-cjk-serif
 	#twemoji-color-font
-	font-awesome
 	#victor-mono
 	#iosevka-bin
 	# applied as emoji in .dotfiles/system/base/fonts.nix
 	# as "Noto Color Emoji"
-	noto-fonts-color-emoji
 
 	#nerdfonts
 	# applied as monospace below, for every account
-	nerd-fonts.fira-code
-	nerd-fonts.fira-mono
-	nerd-fonts.mononoki
+	#nerd-fonts.fira-mono
+	#nerd-fonts.mononoki
 
-	cascadia-code
-	hack-font
-	inconsolata
+	#hack-font
+	#inconsolata
 	#source-code-pro
 	# applied as serif and sansSerif in
 	# .dotfiles/system/base/fonts.nix as "Source Code Pro"
-	source-code-pro
-        nerd-fonts.hack
-        noto-fonts
-	corefonts
+        #nerd-fonts.hack
 	
   ];
 

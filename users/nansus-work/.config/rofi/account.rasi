@@ -10,14 +10,10 @@
     foreground:     #f2f2f7ff;
 
     /* Accents, same neon values as the waybar palette */
-    magenta:        #ff2fb0ff;
     violet:         #c7a4ffff;
-    blue:           #52b4ffff;
     cyan:           #00e5ffff;
-    green:          #00ff88ff;
 
     selected:       #ff2fb0ff;
-    active:         #ffe600ff;
     urgent:         #ff3b30ff;
 
     background-color: @background;

@@ -6,20 +6,13 @@
 # part matters on hosts where Monitors.lua leaves cm at "auto" (HDR only for
 # fullscreen HDR surfaces): this keybind forces it on regardless of surface.
 #
-# Driven by SUPER+G (Keybinds.lua), which calls it with no argument:
-#   on | off | toggle   (default: toggle)
+# SUPER+G in Keybinds.lua runs this script. Game mode turns animations off,
+# and every config load turns them on again. The live value of
+# animations:enabled therefore shows the current state.
 
 set -u
 
-state="${XDG_RUNTIME_DIR:-/tmp}/hypr-gamemode"
-
-case "${1:-toggle}" in
-  on)  want=on ;;
-  off) want=off ;;
-  *)   if [ -e "$state" ]; then want=off; else want=on; fi ;;
-esac
-
-if [ "$want" = on ]; then
+if hyprctl getoption animations:enabled | grep -q 'bool: true'; then
   hyprctl eval "hl.config({
     animations = { enabled = false },
     decoration = { blur = { enabled = false }, shadow = { enabled = false }, rounding = 0 },
@@ -33,7 +26,7 @@ if [ "$want" = on ]; then
   hyprctl monitors | awk '
     /^Monitor / { if (name != "" && disabled == "false") print name, mode, pos, scale, sb, ss, smin, smax
                   name=$2; mode=""; pos=""; scale=""; sb=""; ss=""; smin=""; smax=""; disabled="false" }
-    /^\t[0-9]+x[0-9]+@[0-9.]+ at [0-9]+x[0-9]+/ { mode=$1; pos=$3 }
+    /^\t[0-9]+x[0-9]+@[0-9.]+ at -?[0-9]+x-?[0-9]+/ { mode=$1; pos=$3 }
     /^\tscale:/        { scale=$2 }
     /^\tsdrBrightness:/ { sb=$2 }
     /^\tsdrSaturation:/ { ss=$2 }
@@ -44,12 +37,8 @@ if [ "$want" = on ]; then
   ' | while read -r name mode pos scale sb ss smin smax; do
     hyprctl eval "hl.monitor({ output = '$name', mode = '$mode', position = '$pos', scale = $scale, cm = 'hdr', bitdepth = 10, sdrbrightness = $sb, sdrsaturation = $ss, sdr_min_luminance = $smin, sdr_max_luminance = $smax })"
   done
-
-  : > "$state"
 else
-  rm -f "$state"
-  # Restores every value above from the config files. Execs.lua runs
-  # rainbow-border.sh on "config.reloaded", so a reload also restores
-  # the runtime col.active_border.
+  # Restores every value above from the config files. Execs.lua sets
+  # col.active_border, so a reload also restores the rainbow border.
   hyprctl reload
 fi

@@ -51,18 +51,19 @@
   # upower reports the battery level over DBus and runs the critical action.
   services.upower.enable = true;
 
-  # This host has no hibernate, so HybridSleep cannot work. PowerOff always works.
-  services.upower.criticalPowerAction = "PowerOff";
+  # At the action level the machine hibernates. The kernel writes the RAM
+  # image to swap, and the next boot restores it.
+  services.upower.criticalPowerAction = "Hibernate";
 
   # These levels are percentages. Only percentageAction acts on its own: it
-  # starts criticalPowerAction. The battery-alarm service below and the
-  # #battery.warning rule in users/nansus/.config/waybar/style.css use the
-  # other two levels.
-  services.upower.percentageLow = 25;
-  services.upower.percentageCritical = 10;
-  services.upower.percentageAction = 2;
+  # starts criticalPowerAction. The battery-alarm service below and the battery
+  # states in hosts/laptop/.config/waybar/config.jsonc use the same values as
+  # the other two levels.
+  services.upower.percentageLow = 35;
+  services.upower.percentageCritical = 20;
+  services.upower.percentageAction = 3;
 
-  # Low battery alarm before upower stops the machine at 2%. It shows
+  # Low battery alarm before upower stops the machine at 3%. It shows
   # "hyprctl notify" over fullscreen windows and plays a warning sound. This
   # configuration has no notification daemon. It is a user unit, because
   # hyprctl needs the user session.
@@ -77,8 +78,8 @@
         [ -d "$bat" ] || exit 0
 
         # This file holds the band that the script announced on this discharge.
-        # Each of the 3 bands warns one time. Charging clears the file.
-        # A charge above 25% also clears the file.
+        # Each of the 4 bands warns one time. Charging clears the file.
+        # A charge above 35% also clears the file.
         state="$XDG_RUNTIME_DIR/battery-alarm.band"
 
         cap=$(cat "$bat/capacity" 2>/dev/null) || exit 0
@@ -89,16 +90,19 @@
 
         # hyprctl notify <icon> <ms> <colour> <message>. Icon 3 is the error
         # glyph. Icon 0 is the warning glyph.
-        # These levels follow percentageLow and percentageCritical above.
-        # Level 5 is the last warning before 2% stops the machine.
+        # Levels 35 and 20 follow percentageLow and percentageCritical above.
+        # Level 5 is the last warning before percentageAction, 3%.
         if [ "$cap" -le 5 ]; then
           band=5; icon=3; colour="rgb(ff2447)"; beeps=3
-          msg="BATTERY $cap% - powering off at 2%"
+          msg="BATTERY $cap% - hibernates at 3%"
         elif [ "$cap" -le 10 ]; then
           band=10; icon=3; colour="rgb(ff2447)"; beeps=2
           msg="Battery $cap% - plug in now"
-        elif [ "$cap" -le 25 ]; then
-          band=25; icon=0; colour="rgb(ff9500)"; beeps=0
+        elif [ "$cap" -le 20 ]; then
+          band=20; icon=3; colour="rgb(ff2447)"; beeps=1
+          msg="Battery $cap%"
+        elif [ "$cap" -le 35 ]; then
+          band=35; icon=0; colour="rgb(ff9500)"; beeps=0
           msg="Battery $cap%"
         else
           rm -f "$state"
@@ -127,14 +131,14 @@
     };
   };
 
-  # The script warns one time for each band. The 5-minute interval sets only
+  # The script warns one time for each band. The 1-minute interval sets only
   # the delay between the charge reaching a band and the warning.
   systemd.user.timers.battery-alarm = {
     description = "Low battery check";
     wantedBy = [ "timers.target" ];
     timerConfig = {
       OnBootSec = "2min";
-      OnUnitActiveSec = "5min";
+      OnUnitActiveSec = "1min";
       AccuracySec = "10s";
     };
   };

@@ -1,14 +1,14 @@
-# This makes the account.rasi theme file of rofi from a "rofi" sub-palette in
-# common/palettes.nix.
+# This makes the account.rasi theme file of rofi from
+# common/palettes/rainbow/rofi.nix.
 #
 # Every value is a bare hex string without the "#" prefix. This template adds
 # the prefix. rasi reads a hex colour as #RRGGBB or #RRGGBBAA, so an alpha
-# byte comes last. common/lib/render-kdeglobals.nix uses the other byte
+# byte comes last. common/renders/render-dolphin.nix uses the other byte
 # order.
 { p }:
 ''
-/* Pastel rainbow palette. common/lib/render-rofi.nix makes this file from
- * common/palettes.nix. config.rasi holds @theme "account.rasi", which is the
+/* Pastel rainbow palette. common/renders/render-rofi.nix makes this file from
+ * common/palettes/rainbow/rofi.nix. config.rasi holds @theme "account.rasi", which is the
  * only line that points here.
  * The account layer (users/<name> or a host layer) replaces this file with a
  * real file of the same name to switch the look of rofi. */

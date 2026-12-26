@@ -9,7 +9,7 @@ if [[ $info != Volume:* ]]; then
 	exit 0
 fi
 
-vol=$(awk '{printf "%d", $2 * 100}' <<<"$info")
+vol=$(awk '{printf "%.0f", $2 * 100}' <<<"$info")
 
 if [[ $info == *MUTED* ]]; then
 	printf '{"text":"  ","class":"source-muted","tooltip":"Microphone muted | %s%%"}\n' "$vol"

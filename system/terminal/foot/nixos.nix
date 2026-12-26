@@ -4,7 +4,7 @@
 
 {
   # Each host holds its own .config/foot/foot.ini. That file includes the
-  # colours from common/lib/render-foot-colors.nix.
+  # colours from common/renders/render-foot-colors.nix.
   programs.foot = {
     enable = true;
     };

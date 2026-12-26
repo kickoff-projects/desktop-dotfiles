@@ -25,7 +25,8 @@
       ../../system/desktop/sway.nix
       ../../system/desktop/waybar.nix
       ../../system/desktop/rofi/nixos.nix
-      ../../system/desktop/gnome_lockscreen.nix
+      ../../system/desktop/tuigreet.nix
+      #../../system/desktop/regreet.nix
       ../../system/desktop/nm-applet.nix
 
       # ---- Terminal ----

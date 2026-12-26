@@ -27,7 +27,7 @@ account.
 
 **Color schemes are per account, not per machine.** `nansus` is rainbow on every host it logs
 into — desktop, laptop, and the server. `nansus-work` is rainbow too, except its kakoune, which
-is a black/neon variant (`common/palettes.nix`'s `neon_rainbow`) — that is the one surface the
+is a black/neon variant (`common/palettes/neon_rainbow/kak.nix`) — that is the one surface the
 work account overrides.
 
 Every themed surface works off the same idea — the shared config always references a fixed
@@ -37,10 +37,10 @@ filename wins — but two different mechanisms provide it:
 - **waybar, hyprland borders, btop, rofi**: a plain file per theme (`colors.css`,
   `account.theme`, `account.rasi`, `palette.conf`). To add a scheme here, write that same set of
   fixed-name files in a new layer.
-- **kakoune and foot**: generated from `common/palettes.nix`. Both are already 16-slot color
+- **kakoune and foot**: generated from `common/palettes/`. Both are already 16-slot color
   tables (kakoune's is a base16 scheme; foot's is a terminal palette), so a new theme is
-  sixteen-ish hex values added to `palettes.nix`, not a hand-copied file —
-  `common/lib/render-kak.nix` and `render-foot-colors.nix` hold the shared template. A layer
+  a new file of sixteen-ish hex values under `common/palettes/<theme>/`, not a hand-copied file —
+  `common/renders/render-kak.nix` and `render-foot-colors.nix` hold the shared template. A layer
   overrides either by setting `xdg.configFile."kak/colors/account.kak".text` (or
   `"foot/colors.ini".text`) with `lib.mkForce`, the way `users/nansus-work/home.nix` does.
 
@@ -72,7 +72,7 @@ live file is deleted.
 **The server runs sway, not hyprland** — see `hosts/server/.config/sway/`. Everything
 hyprland-specific (blur, shadows, animations, `hyprctl`) simply doesn't exist there. Its window
 borders are red, set directly in `hosts/server/.config/sway/colors` rather than through
-`common/palettes.nix` — the one host-specific color override left in the repo; every other theme
+`common/palettes/` — the one host-specific color override left in the repo; every other theme
 surface on the server takes the common rainbow.
 
 ## Rebuilding

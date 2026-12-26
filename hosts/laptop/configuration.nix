@@ -3,7 +3,7 @@
 {
 
 # ./docs/HARDWARE-NOTES.md holds the hardware notes for this host. It also holds
-# the open on-device checks and the plan for hibernate and HybridSleep.
+# the open on-device checks and the hibernate test steps.
 # Read that file before you change this file, system/hardware/power.nix or
 # system/hardware/nvidia_prime_power.nix.
 
@@ -34,5 +34,8 @@ imports =
 
   # Define hostname
   networking.hostName = "Laptop";
+
+  # The kernel reads the hibernate image from the swap partition at boot.
+  boot.resumeDevice = (builtins.head config.swapDevices).device;
 
 }

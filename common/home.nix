@@ -19,6 +19,7 @@ in
     ../system/desktop/theme.nix
     ../system/desktop/media-keys.nix
     ../system/desktop/rofi/home.nix
+    ../system/desktop/hyprlock/home.nix
 
     ../system/terminal/btop.nix
     ../system/terminal/network-tools.nix

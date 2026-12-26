@@ -1,14 +1,13 @@
 # home-manager module.
-# The foot colours, from the rainbow palette of common/palettes.nix. Each
-# host foot.ini includes this file. common/home.nix and
-# hosts/server/setup.nix import this module. An account replaces the colours
-# with lib.mkForce, as users/nansus/home.nix does.
+# The foot colours, from common/palettes/rainbow/foot.nix. Each host
+# foot.ini includes this file. common/home.nix and hosts/server/setup.nix
+# import this module. An account can replace the colours with lib.mkForce.
 { lib, ... }:
 
 let
-  palettes = import ../../../common/palettes.nix;
-  renderFootColors = import ../../../common/lib/render-foot-colors.nix;
+  palette = import ../../../common/palettes/rainbow/foot.nix;
+  renderFootColors = import ../../../common/renders/render-foot-colors.nix;
 in
 {
-  xdg.configFile."foot/colors.ini".text = lib.mkDefault (renderFootColors { p = palettes.rainbow.foot; });
+  xdg.configFile."foot/colors.ini".text = lib.mkDefault (renderFootColors { p = palette; });
 }

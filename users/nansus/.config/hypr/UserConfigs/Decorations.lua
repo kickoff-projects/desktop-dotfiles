@@ -17,10 +17,9 @@ hl.config({
         gaps_in = 3,
         gaps_out = 4,
 
-        -- This file does not set col.active_border. The script
-        -- rainbow-border.sh from Execs.lua gives the focused window a
-        -- random rainbow gradient at every config load, through hyprctl eval.
-        -- That value wins over this file until the next config load.
+        -- This file does not set col.active_border. Execs.lua gives the
+        -- focused window a fixed rainbow gradient, and that value wins over
+        -- this file.
         -- The inactive border holds black instead, so an unfocused window shows
         -- no outline against the black desktop.
         col = {
@@ -33,13 +32,12 @@ hl.config({
 
         -- This account uses no dimming and no transparency for an inactive
         -- window. An unfocused window looks the same as the focused window. Only
-        -- the random rainbow border marks the focus.
+        -- the rainbow border marks the focus.
         active_opacity = 1.0,
         inactive_opacity = 1.0,
         fullscreen_opacity = 1.0,
 
         dim_inactive = false,
-        dim_strength = 0.0,
         -- This value does not apply to an inactive window. It darkens the area
         -- behind an open special workspace. It is the same as in the shared file.
         dim_special = 0.8,

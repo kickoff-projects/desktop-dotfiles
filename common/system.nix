@@ -20,7 +20,9 @@
     ../system/desktop/rofi/nixos.nix
     ../system/desktop/wallpaper.nix
     ../system/desktop/screen_shot.nix
-    ../system/desktop/gnome_lockscreen.nix
+    ../system/desktop/tuigreet.nix
+    #../system/desktop/regreet.nix
+    ../system/desktop/hyprlock/nixos.nix
     ../system/desktop/nm-applet.nix
     ../system/desktop/cursor.nix
 

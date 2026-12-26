@@ -1,0 +1,2 @@
+-- Sleep keys. This file holds no binds. A host replaces it with its own file
+-- at the same path. hyprland.lua loads this file after MediaKeys.lua.

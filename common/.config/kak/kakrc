@@ -1,3 +1,24 @@
+# These faces color '${NAME}' in every filetype and '{NAME}' in rust strings.
+# Character n of a match takes face rainbow((n - 1) mod 7 + 1).
+# These lines come before colorscheme, so an account.kak can replace them.
+# The pastel colors are the neon colors below, mixed 50% with white.
+set-face global rainbow1 rgb:ff92a3
+set-face global rainbow2 rgb:ffd280
+set-face global rainbow3 rgb:fff380
+set-face global rainbow4 rgb:80f3bb
+set-face global rainbow5 rgb:80faff
+set-face global rainbow6 rgb:85ceff
+set-face global rainbow7 rgb:dca6ff
+# The neon variant. To use it, remove the '#' from the 7 lines below and
+# put a '#' before the 7 pastel lines above.
+# set-face global rainbow1 rgb:ff2447
+# set-face global rainbow2 rgb:ffa500
+# set-face global rainbow3 rgb:ffe600
+# set-face global rainbow4 rgb:00e676
+# set-face global rainbow5 rgb:00f5ff
+# set-face global rainbow6 rgb:0a9dff
+# set-face global rainbow7 rgb:b84dff
+
 # Colors: each account's own generated kak/colors/account.kak (rainbow is
 # the default, see system/terminal/kakoune/home.nix). colorscheme resolves it under
 # kakoune's own config dir - ~/.config/kak for the home accounts,
@@ -20,13 +41,68 @@ set-face global cursors_count_face violet
 hook global NormalIdle '.*' %{ evaluate-commands %sh{ if [ "$kak_selection_count" -eq 1 ]; then echo 'set-face window cursors_count_face violet'; else echo 'set-face window cursors_count_face cursors_count_multi'; fi } }
 set-option global modelinefmt '{kak_mode_info}%opt{kakmode}  {violet}|  {cursors_count_face}%val{selection_count} sel{violet}  |  {{context_info}} {row_color}%val{cursor_line} / %val{buf_line_count}{violet}   |   %val{bufname}  '
 
+# ------- rainbow highlighters ----------
+# Writes the shared highlighters rainbow_dollar and rainbow_brace.
+# Each is a group of regexes: one for the opening characters, and one for
+# each of the next 35 characters. Characters after these 35 keep the color
+# of the filetype. Kakoune drops the colors of capture groups 16 and up in
+# some matches, so no regex has more than 4 groups.
+evaluate-commands %sh§
+    # $1: the highlighter name. $2: the regex of the opening characters,
+    # with one capture group for each character. $3: the number of these
+    # characters. $4: the class of the name characters.
+    rainbow() {
+        printf 'add-highlighter shared/%s group\n' "$1"
+        # The opening characters take rainbow1 to rainbow$3.
+        faces= i=1
+        while [ "$i" -le "$3" ]; do
+            faces="$faces $i:rainbow$i"
+            i=$(( i + 1 ))
+        done
+        printf "add-highlighter shared/%s/ regex '%s'%s\n" "$1" "$2$4*\\}" "$faces"
+        # prefix matches the opening characters and the name characters before pos.
+        prefix=$2 pos=0
+        while [ "$pos" -lt 35 ]; do
+            face=rainbow$(( ($3 + pos) % 7 + 1 ))
+            # The character at this position is the closing '}' or a name character.
+            printf "add-highlighter shared/%s/ regex '%s' %s:%s %s:%s\n" "$1" "$prefix(?:($4)$4*\\}|(\\}))" $(( $3 + 1 )) "$face" $(( $3 + 2 )) "$face"
+            prefix=$prefix$4
+            pos=$(( pos + 1 ))
+        done
+    }
+    # A name holds letters, digits, '_', '.' and '-'. Any other character cancels the match.
+    rainbow rainbow_dollar '(\$)(\{)' 2 '[A-Za-z0-9_.-]'
+    # A '{' after '$' belongs to rainbow_dollar. '{{' is an escaped brace.
+    rainbow rainbow_brace '(?<![$\{])(\{)(?!\{)' 1 '[^{}"]'
+§
+
+# rainbow_dollar must paint after the filetype highlighters of a window.
+# Each hook removes it and adds it again as the last highlighter.
+define-command -hidden rainbow-dollar-last %{
+    try %{ remove-highlighter window/rainbow_dollar }
+    add-highlighter window/rainbow_dollar ref rainbow_dollar
+}
+hook global WinCreate .* rainbow-dollar-last
+hook global WinSetOption filetype=.* rainbow-dollar-last
+# -------------------
+
 hook global ModuleLoaded nix %§
     add-highlighter shared/nix/code/ regex "([a-zA-Z_][a-zA-Z0-9-_.]*)\s*=(?!=)" 1:variable
-    add-highlighter shared/nix/code/ regex '\$\{[^}]*\}' 0:nix_interp
     # ';' has no upstream highlighter in nix.kak, so it fell through to
     # Default. The comma face is baseAD16 in render-kak.nix and was
     # otherwise unused; both are separators.
     add-highlighter shared/nix/code/ regex ';' 0:comma
 §
+
+# ------- rust rainbow ----------
+hook global ModuleLoaded rust %§
+    # rust.kak fills a string with one face. This group keeps the same region
+    # and adds the rainbow of each format '{NAME}' after the fill.
+    # Raw strings, r"...", keep one face.
+    add-highlighter -override shared/rust/string region %{(?<!')(?<!'\\)"} (?<!\\)(\\\\)*" group
+    add-highlighter shared/rust/string/ fill string
+    add-highlighter shared/rust/string/ ref rainbow_brace
+§
+# -------------------
 
 map global normal <space> 'i<space><esc>'

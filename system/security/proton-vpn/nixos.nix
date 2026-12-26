@@ -10,6 +10,6 @@
   ];
 
   # proton-vpn-cli stores its session in the Secret Service keyring.
-  # GNOME Keyring provides it and unlocks at GDM login (system/desktop/gnome_lockscreen.nix).
+  # GNOME Keyring provides it and unlocks at the greetd login (system/desktop/tuigreet.nix).
   services.gnome.gnome-keyring.enable = true;
 }

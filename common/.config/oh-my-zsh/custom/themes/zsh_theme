@@ -1,10 +1,19 @@
+# Each colour is a fixed hex value from the nansus waybar, the neon Claude
+# theme or fastfetch. The glyph strip keeps $fg[green] and follows the foot
+# palette.
+#
+# Input row: current folder #f6ff00, and #3da5ff on the first glyph and the
+# prompt char. Git and venv modules: frame #ffc400, names #ffe066, dirty glyph
+# #ff7a00. Info row: path #1d8f55, user and host #d700d7, glyphs #b84dff and
+# #b4b4bd. Clock: #487eff.
+
 # ============================== git ===============================
 # Read by git_prompt_info and git_prompt_status. Both are called from
 # PROMPT below, and both must appear there verbatim or oh-my-zsh skips
 # their async handler and they render empty.
 
-ZSH_THEME_GIT_PROMPT_PREFIX="%{$reset_color%}%{$fg[yellow]%}⎡"
-ZSH_THEME_GIT_PROMPT_SUFFIX="⎦%{$reset_color%}"
+ZSH_THEME_GIT_PROMPT_PREFIX="%{$reset_color%}%F{#ffc400}⎡%F{#ffe066}"
+ZSH_THEME_GIT_PROMPT_SUFFIX="%F{#ffc400}⎦%{$reset_color%}"
 ZSH_THEME_GIT_PROMPT_CLEAN=""
 # parse_git_dirty bakes this into git_prompt_info's cached string, so it stays
 # a bare glyph, no color and no padding: PROMPT strips it out of the branch
@@ -22,28 +31,23 @@ ZSH_THEME_GIT_PROMPT_DIRTY="$ZSH_GIT_DIRTY_GLYPH"
 # Nerd Font Mono covers. Coverage was verified with fc-query, so swap only by
 # taste. The one exception is DIRTY above at U+E4D0: outside that range,
 # outside FiraCode, drawn only because fontconfig falls back to Font Awesome 7.
-# Colors are one hue per state, so no two symbols share one: red is reserved
-# for conflict and deletion, the orange family for "dirty" and "behind", the
-# green family for "added" and "ahead". $fg names cover 0-7; %F{8}-%F{10} are
-# the bright slots of the active foot palette (common/palettes.nix), picked for
-# contrast on black: 6.6:1, 9.7:1 and 12.6:1; %F{13} and %F{14} were
-# rejected at 2.9:1 and 3.1:1. MODIFIED instead takes %F{183} from the fixed
-# 256-color block: every free palette slot was either a near-yellow or too dark,
-# and violet is the one hue band nothing else in the prompt uses. It does not
-# follow palette swaps.
-ZSH_THEME_GIT_PROMPT_UNTRACKED="%{$fg[cyan]%} "
-ZSH_THEME_GIT_PROMPT_ADDED="%{$fg[green]%} "
-ZSH_THEME_GIT_PROMPT_MODIFIED="%F{183} "
-ZSH_THEME_GIT_PROMPT_RENAMED="%{$fg[blue]%} "
-ZSH_THEME_GIT_PROMPT_DELETED="%{$fg[red]%} "
-ZSH_THEME_GIT_PROMPT_UNMERGED="%{$fg[red]%} "
-ZSH_THEME_GIT_PROMPT_STASHED="%{$fg[magenta]%} "
-ZSH_THEME_GIT_PROMPT_AHEAD="%F{10} "
-ZSH_THEME_GIT_PROMPT_BEHIND="%F{8} "
+# Each state has its own colour, and diverged has the colour of behind.
+# Unmerged is red #ff2447. Deleted is the darker red #b0102a, the second stop
+# of the waybar critical pulse. The two greens are 36 degrees of hue apart.
+# Each colour except deleted has a contrast of 5.5:1 to 9:1 on black.
+ZSH_THEME_GIT_PROMPT_UNTRACKED="%F{#39b3c7} "
+ZSH_THEME_GIT_PROMPT_ADDED="%F{#00a86b} "
+ZSH_THEME_GIT_PROMPT_MODIFIED="%F{#a06bff} "
+ZSH_THEME_GIT_PROMPT_RENAMED="%F{#487eff} "
+ZSH_THEME_GIT_PROMPT_DELETED="%F{#b0102a} "
+ZSH_THEME_GIT_PROMPT_UNMERGED="%F{#ff2447} "
+ZSH_THEME_GIT_PROMPT_STASHED="%F{#e06bd9} "
+ZSH_THEME_GIT_PROMPT_AHEAD="%F{#4caf50} "
+ZSH_THEME_GIT_PROMPT_BEHIND="%F{#8a8a94} "
 # DIVERGED needs the literal word "diverged" from "git status -b", which git
 # never emits: an ahead-and-behind branch sets AHEAD and BEHIND instead, so
 # the prompt shows both arrows. Kept set because the upstream function reads it.
-ZSH_THEME_GIT_PROMPT_DIVERGED="%F{8} "
+ZSH_THEME_GIT_PROMPT_DIVERGED="%F{#8a8a94} "
 # Three modules on the line, left to right: "⎡branch⎦" from PREFIX/SUFFIX,
 # then a ⎣ ... ⎤ pair holding the dirty marker and the symbol run, then the
 # active virtualenv in its own ⎡ ... ⎦ pair. All four come from one family, the
@@ -68,8 +72,8 @@ ZSH_THEME_GIT_PROMPT_DIVERGED="%F{8} "
 # virtualenv_prompt_info wraps its name in [ ] by default and returns nothing
 # when no venv is active, so its prefix and suffix carry that module's own
 # brackets.
-ZSH_THEME_VIRTUALENV_PREFIX=" %{$fg[yellow]%}⎡ "
-ZSH_THEME_VIRTUALENV_SUFFIX=" ⎦%{$reset_color%}"
+ZSH_THEME_VIRTUALENV_PREFIX=" %F{#ffc400}⎡ %F{#ffe066}"
+ZSH_THEME_VIRTUALENV_SUFFIX=" %F{#ffc400}⎦%{$reset_color%}"
 
 # $(git_prompt_info) and $(git_prompt_status) stay in PROMPT verbatim because
 # oh-my-zsh only registers their async handlers if it finds those exact strings
@@ -90,15 +94,15 @@ git_group_open() {
   local info="${_OMZ_ASYNC_OUTPUT[_omz_git_prompt_info]%$'\n'}"
   local st="${_OMZ_ASYNC_OUTPUT[_omz_git_prompt_status]%$'\n'}" dirty=""
   [[ -n "$info" ]] || return
-  git_group_dirty "$info" && dirty="%F{9}$ZSH_GIT_DIRTY_GLYPH  %{$fg[yellow]%}"
-  [[ -n "$dirty" || -n "$st" ]] && echo " %{$fg[yellow]%}⎣ $dirty"
+  git_group_dirty "$info" && dirty="%F{#ff7a00}$ZSH_GIT_DIRTY_GLYPH   %F{#ffc400}"
+  [[ -n "$dirty" || -n "$st" ]] && echo " %F{#ffc400}⎣ $dirty"
 }
 git_group_close() {
   local info="${_OMZ_ASYNC_OUTPUT[_omz_git_prompt_info]%$'\n'}"
   local st="${_OMZ_ASYNC_OUTPUT[_omz_git_prompt_status]%$'\n'}"
   [[ -n "$info" ]] || return
   [[ -n "$st" ]] || git_group_dirty "$info" || return
-  echo "%{$fg[yellow]%}⎤%{$reset_color%}"
+  echo "%F{#ffc400}⎤%{$reset_color%}"
 }
 
 
@@ -114,8 +118,8 @@ git_group_close() {
 # Main prompt
 PROMPT='  
   %{$fg[green]%}            
-   %F{magenta}%n%f   %F{magenta}%m%f ${$(git_prompt_info)//$ZSH_GIT_DIRTY_GLYPH/}$(git_group_open)$(git_prompt_status)$(git_group_close)$(virtualenv_prompt_info) %{$fg[green]%}%~  %{$fg[red]%}󰤇 
- %{$fg[blue]%}   %{$fg[yellow]%}%1~  %{$fg[magenta]%}%(!..$) %{$reset_color%}'
+   %F{#d700d7}%n%f %F{#b84dff}%f  %F{#d700d7}%m%f ${$(git_prompt_info)//$ZSH_GIT_DIRTY_GLYPH/}$(git_group_open)$(git_prompt_status)$(git_group_close)$(virtualenv_prompt_info) %F{#1d8f55}%~  %F{#b4b4bd}󰤇 
+ %F{#3da5ff}   %F{#f6ff00}%1~  %F{#3da5ff}%(!..$) %{$reset_color%}'
 
 
 # ========================= right prompt (RPS1) =====================
@@ -123,12 +127,26 @@ PROMPT='
 # ----- in case of need -----
 # %{$fg[turquoise]%}%D{[ %X ]} = clock, h%.m%.s%
 
-RPS1='%{$reset_color%} %{$fg[blue]%}%D{  %H:%M }'
+RPS1='%{$reset_color%} %F{#487eff}%D{  %H:%M }'
 
 
 # ===================== continuation prompt (PROMPT2) ===============
-# Shown on the line below while a command is still being typed. %F{244} is a
-# fixed 256-color grey, outside the remapped 0-15 block where this palette's
-# position 0 is red (common/palettes.nix). Like MODIFIED above, it does not
-# follow palette swaps.
-PROMPT2='%F{244}\ %{$reset_color%}'
+# Shown on the line below while a command is still being typed. #6b6b78 is
+# the "subtle" grey of the neon Claude theme.
+PROMPT2='%F{#6b6b78}\ %{$reset_color%}'
+
+
+# ================ history suggestions and ls colors ================
+# These lines replace defaults that /etc/zshrc sets before it loads this file:
+# the zsh-autosuggestions style and the LS_COLORS of dircolors. lsd reads
+# LS_COLORS too.
+
+# History suggestions: purple, darker than the foot foreground.
+ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=#7b4bb0'
+
+# Broken links: bold (01) red (31, the foot regular1) with no background.
+LS_COLORS+=':or=31;01'
+
+# Leftover files, such as .bak, .old and .tmp: steel blue #5f7f95, in decimal.
+# This replaces each bright black (00;90) entry.
+LS_COLORS="${LS_COLORS//=00;90/=38;2;95;127;149}"

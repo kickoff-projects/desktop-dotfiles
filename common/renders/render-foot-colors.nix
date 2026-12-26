@@ -1,10 +1,10 @@
-# This makes the colors.ini file of foot from a "foot" sub-palette in
-# common/palettes.nix.
+# This makes the colors.ini file of foot from a foot palette in
+# common/palettes/.
 { p }:
 ''
 # -*- conf -*-
-# Terminal colors. common/lib/render-foot-colors.nix makes this file from
-# common/palettes.nix. The file .config/foot/foot.ini of each host includes
+# Terminal colors. common/renders/render-foot-colors.nix makes this file from
+# common/palettes/. The file .config/foot/foot.ini of each host includes
 # it. Those hosts are hosts/desktop, hosts/laptop and hosts/server.
 
 [colors-dark]

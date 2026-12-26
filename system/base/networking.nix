@@ -13,7 +13,7 @@
 
   # switch-to-configuration runs this check before it installs the boot loader.
   system.preSwitchChecks.hostName = ''
-    actual=$(cat /etc/hostname)
+    actual=$(< /etc/hostname)
     if [ "$actual" != "${config.networking.hostName}" ]; then
       echo "This configuration is for ${config.networking.hostName}, but this machine is $actual." >&2
       exit 1

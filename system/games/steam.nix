@@ -8,8 +8,6 @@
 
   programs = {
        steam = {
-          # This module opens no firewall ports. Online play uses outgoing
-          # connections only. steam-lan.nix opens the LAN ports.
           enable = true;
        };
    };

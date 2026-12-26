@@ -1,5 +1,5 @@
-# This makes a full kakoune colorscheme from a "kak" sub-palette in
-# common/palettes.nix. The set-face body below is the same for every theme.
+# This makes a full kakoune colorscheme from a kak palette in
+# common/palettes/. The set-face body below is the same for every theme.
 # Only the title and the hex values change.
 { p }:
 ''
@@ -65,6 +65,8 @@ declare-option str baseAD14 'rgb:${p.baseAD14}' # complementary to orange(AD07)
 declare-option str baseAD15 'rgb:${p.baseAD15}' # more vibrant magenta
 declare-option str baseAD16 'rgb:${p.baseAD16}' # base8 complementary red
 declare-option str baseAD17 'rgb:${p.baseAD17}' # Cursor red indicator
+# neon red
+declare-option str baseAD18 'rgb:${p.baseAD18}'
 
 
 
@@ -97,7 +99,7 @@ set-face global docstring "%opt{base0A}"
 set-face global meta "%opt{baseAD15}"
 set-face global builtin "%opt{baseAD15}"
 
-set-face global nix_interp "%opt{baseAD10}"
+set-face global nix_interp "%opt{baseAD18}"
 
 # text
 

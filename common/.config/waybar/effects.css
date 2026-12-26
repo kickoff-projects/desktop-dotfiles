@@ -106,16 +106,6 @@
     }
 }
 
-@keyframes rainbow-text {
-    0% { color: alpha(@color16, 0.9); }
-    16.67% { color: @color13; }
-    33.33% { color: @color4; }
-    50% { color: @color6; }
-    66.67% { color: @color2; }
-    83.33% { color: @color9; }
-    100% { color: alpha(@color16, 0.9); }
-}
-
 /* rainbow border, static kitty color */
 @keyframes kitty_cat_rainbow {
     0% {
@@ -178,24 +168,16 @@
 /* Clock and internet speed, slightly customized rainbow color */
 @keyframes fav-color-rainbow {
     0% {
-	 opacity: 75;
 	 color: shade(@color13, 0.75);
 	 }
 
     50% {
-	opacity: 75;
 	color: shade(@color4, 0.75);
 	}
 
     100% {
-	 opacity: 75;
 	 color: shade(@color13, 0.67);
 	 }
-}
-
-@keyframes glow {
-    0% { box-shadow: 0 0 4px alpha(@color13, 0.6); }
-    100% { box-shadow: 0 0 12px alpha(@color5, 0.8); }
 }
 
 @keyframes blink {

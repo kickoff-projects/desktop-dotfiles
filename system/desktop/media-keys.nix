@@ -1,5 +1,5 @@
 # home-manager module.
-# playerctl for the 4 XF86Audio binds in the shared Keybinds.lua.
+# playerctl for the XF86Audio binds in the laptop MediaKeys.lua.
 # common/home.nix and hosts/server/setup.nix import this module.
 { pkgs, ... }:
 

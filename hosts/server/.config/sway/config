@@ -75,15 +75,19 @@ bindsym $mod+Shift+4 move container to workspace 4
 bindsym $mod+Shift+5 move container to workspace 5
 
 # -------- Volume --------------------------------
-bindsym XF86AudioRaiseVolume exec wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+
-bindsym XF86AudioLowerVolume exec wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-
-bindsym XF86AudioMute exec wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle
-bindsym XF86AudioMicMute exec wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle
+# The F row controls the audio, as on the desktop.
+bindsym F9 exec wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle
+bindsym F10 exec wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-
+bindsym F11 exec wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+
+bindsym F12 exec wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle
 
-bindsym XF86AudioNext exec playerctl next
-bindsym XF86AudioPause exec playerctl play-pause
-bindsym XF86AudioPlay exec playerctl play-pause
-bindsym XF86AudioPrev exec playerctl previous
+# SHIFT on the same row controls the microphone, and not the speakers.
+bindsym Shift+F10 exec wpctl set-volume @DEFAULT_AUDIO_SOURCE@ 5%-
+bindsym Shift+F11 exec wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SOURCE@ 5%+
+
+# At login, set the speakers to 0% and mute the microphone.
+# The loop waits up to 10 seconds for WirePlumber to start.
+exec timeout 10 sh -c 'until wpctl set-volume @DEFAULT_AUDIO_SINK@ 0 && wpctl set-mute @DEFAULT_AUDIO_SOURCE@ 1; do sleep 0.5; done'
 
 # -------- Screenshot (grim+slurp, not hyprshot) -
 bindsym Ctrl+Shift+x exec grim -g "$(slurp)" ~/Pictures/$(date +%Y-%m-%d_%H-%M-%S).png

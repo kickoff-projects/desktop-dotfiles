@@ -1,15 +1,15 @@
 # home-manager module.
-# Dolphin with the Breeze style and a kdeglobals palette from common/palettes.nix.
+# Dolphin with the Breeze style and its own dolphin-rainbow color scheme from
+# common/palettes/rainbow/dolphin.nix, plus the kdeglobals baseline file.
 # common/home.nix and hosts/server/setup.nix import this module.
 { lib, pkgs, ... }:
 
 let
-  palettes = import ../../common/palettes.nix;
-  renderKdeglobals = import ../../common/lib/render-kdeglobals.nix;
+  palette = import ../../common/palettes/rainbow/dolphin.nix;
+  renderDolphin = import ../../common/renders/render-dolphin.nix;
 
-  # The KDE platform theme and the Breeze style. Together they build the Qt
-  # palette of dolphin from ~/.config/kdeglobals, which
-  # common/lib/render-kdeglobals.nix writes from common/palettes.nix.
+  # The KDE platform theme and the Breeze style. The platform theme reads the
+  # icon theme and the baseline palette from ~/.config/kdeglobals.
   platformTheme = pkgs.kdePackages.plasma-integration;
   style = pkgs.kdePackages.breeze;
 
@@ -45,11 +45,27 @@ in
   # The KDE file manager, for every account. common/home.nix and
   # hosts/server/setup.nix import this module. thunar is the other file
   # manager, in system/apps/thunar.nix.
-  home.packages = [ dolphin ];
+  #
+  # The second package holds the default colour scheme of dolphin. It appears
+  # as ~/.nix-profile/etc/xdg/dolphinrc, which is in XDG_CONFIG_DIRS. KConfig
+  # reads it as defaults under ~/.config/dolphinrc, so dolphin keeps its own
+  # settings file writable. A scheme picked in the "Window Color Scheme" menu
+  # goes to ~/.config/dolphinrc and overrides this default.
+  home.packages = [
+    dolphin
+    (pkgs.writeTextDir "etc/xdg/dolphinrc" ''
+      [UiSettings]
+      ColorScheme=dolphin-rainbow
+    '')
+  ];
 
-  # The KDE platform theme builds the whole Qt palette of dolphin from
-  # the [Colors:*] groups of this file. The wrapper above starts dolphin
-  # with QT_QPA_PLATFORMTHEME=kde so that it loads.
+  # The complete colour scheme of dolphin. KColorSchemeManager loads it at
+  # startup through UiSettings/ColorScheme of dolphinrc.
+  xdg.dataFile."color-schemes/dolphin-rainbow.colors".text =
+    lib.mkDefault (renderDolphin { p = palette; });
+
+  # The baseline file of every KDE Frameworks application. It holds no
+  # dolphin colours.
   xdg.configFile."kdeglobals".text =
-    lib.mkDefault (renderKdeglobals { p = palettes.rainbow.dolphin; });
+    lib.mkDefault (import ../../common/renders/render-kdeglobals.nix);
 }

@@ -25,12 +25,6 @@ hl.config({
     decoration = {
         rounding = 12,
 
-        active_opacity = 1.0,
-        inactive_opacity = 1.0,
-        fullscreen_opacity = 1.0,
-
-        border_part_of_window = true,
-
         dim_inactive = true,
         dim_strength = 0.2,
         dim_special = 0.8,

@@ -1,33 +1,58 @@
-# Waybar custom module: minutes to empty or to full, with no hour column.
-# The battery module cannot do this: its format-time splits hours from
-# minutes and has no total-minutes argument, so {M} is the 0-59 remainder.
-# One read of uevent holds every value, so this needs no shell and no
-# second process.
-# The values are microwatt-hours and microwatts.
+# Waybar custom module: minutes to empty or to the charge target, with no
+# hour column. The battery module cannot do this: its format-time splits
+# hours from minutes and has no total-minutes argument, so {M} is the 0-59
+# remainder.
+#
+# Usage: awk -v bat=<battery folder> -v ac=<charger folder> -f <this file>
+# Both folders are in /sys/class/power_supply.
+#
+# Never read the uevent file of the battery here. Waybar watches that file
+# and updates the battery module on each read. That update starts this script
+# again, so the two then run in an endless loop.
 #
 # The capacity and the icon stay in the battery module beside this one. This
-# script prints the minute count as waybar JSON. The class is charging,
-# discharging or full. style.css uses charging and discharging to copy the
-# style of the battery module. Empty output hides a custom module, so every other case without an
-# estimate prints nothing and the bar then shows the battery module alone.
-BEGIN { FS = "=" }
+# script prints JSON for waybar. The class is the same class that the battery
+# module gets, and style.css uses it to give both modules one look.
+# Empty output hides a custom module. That occurs only without a battery.
 
-/^POWER_SUPPLY_(STATUS|POWER_NOW|ENERGY_NOW|ENERGY_FULL)=/ { v[$1] = $2 }
+# Returns the first line of a file, or an empty string without the file.
+function val(f,    x) { getline x < f; return x }
 
-END {
-  p = v["POWER_SUPPLY_POWER_NOW"]
-  s = v["POWER_SUPPLY_STATUS"]
+BEGIN {
+  s = val(bat "/status")
+  if (s == "") exit
+  cap = val(bat "/capacity") + 0
+  online = val(ac "/online") + 0
+  # Microwatts and microwatt-hours.
+  p = val(bat "/power_now") + 0
+  left = val(bat "/energy_now") + 0
 
-  # A full battery, or a battery held at its charge limit, shows 0 minutes.
-  if (s == "Full" || s == "Not charging") { print "{\"text\":\"0 min\",\"class\":\"full\"}"; exit }
+  # These are the status rules of the battery module in waybar 0.16.0. A
+  # battery that drains on the charger is plugged there too.
+  if (s == "Unknown") c = cap == 100 ? "full" : online ? "plugged" : "discharging"
+  else if (online && (s == "Discharging" || s == "Not charging")) c = "plugged"
+  else if (cap == 100 && s == "Charging") c = "full"
+  else { c = tolower(s); sub(/ /, "-", c) }
 
-  # power_now is 0 for a few seconds after a plug change. No draw means no
-  # estimate.
-  if (p + 0 == 0) exit
+  to = "Empty in "
+  if (c == "charging") {
+    # The active charge type is in brackets. Long_Life stops the charge at
+    # 80%. The kernel does not publish that level, so 0.8 is a fixed number.
+    long = val(bat "/charge_types") ~ /\[Long_Life\]/
+    left = val(bat "/energy_full") * (long ? 0.8 : 1) - left
+    if (left < 0) left = 0
+    to = long ? "80% in " : "Full in "
+  }
 
-  if (s == "Discharging") { left = v["POWER_SUPPLY_ENERGY_NOW"]; c = "discharging" }
-  else if (s == "Charging") { left = v["POWER_SUPPLY_ENERGY_FULL"] - v["POWER_SUPPLY_ENERGY_NOW"]; c = "charging" }
-  else exit
+  if (c == "full") { text = "full"; tip = "Full" }
+  else if (c == "plugged" && s != "Discharging") { text = "held"; tip = "Held, not charging" }
+  # power_now is 0 for a few seconds after a plug change.
+  else if (p == 0) { text = "-- min"; tip = "No estimate" }
+  else {
+    m = int(left / p * 60)
+    text = m " min"
+    tip = to int(m / 60) " h " m % 60 " min"
+  }
 
-  printf "{\"text\":\"%d min\",\"class\":\"%s\"}\n", left * 60 / p, c
+  printf "{\"text\":\"%s\",\"class\":\"%s\",\"tooltip\":\"%s\"}\n", text, c, tip
 }

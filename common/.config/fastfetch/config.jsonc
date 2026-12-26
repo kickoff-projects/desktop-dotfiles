@@ -2,9 +2,9 @@
 "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
 "logo": {
    /*"source": "~/.config/fastfetch/Succesfull-teeth-chesire-cat", */
-   "source": "~/.config/fastfetch/Succesfull-teeth-chesire-cat-v1",
+   /*"source": "~/.config/fastfetch/Succesfull-teeth-chesire-cat-v1",*/
     /*"source": "~/.config/fastfetch/moved_chesire_cat_with_text",*/
-    /*"source": "~/.config/fastfetch/versions/Sharp-teeth-chesire-cat-v5", */
+    "source": "~/.config/fastfetch/testing_moving_texts_chesire_cat", 
 
   "color": {
  
@@ -33,8 +33,8 @@
 
   },
   "padding": {
-     "top": 6,
-     "right": 2
+     "top": 7,
+     "right": 0
   }
 },
 
@@ -45,18 +45,34 @@
 	"elapsed": "/",
 	"total": "-"
       },
+      /*The "/" part takes its color from the percent colors. 1;34 is bold blue, as the SYSTEM icons.*/
+      "color": {
+        "elapsed": "auto",
+        "total": "1;34",
+        "border": "1;34"
+      },
       "width": 8
     },
 
     "percent": {
       "type": 9,
       "color": {
-        "green": "green",
-        "yellow": "yellow",
-	"red": "red"
+        /* The btop CPU graph colors from btop/themes/account.theme: 00e676, b84dff and ff2447. */
+        "green": "38;2;0;230;118",
+        "yellow": "38;2;184;77;255",
+	"red": "38;2;255;36;71"
       },
       "ndigits": 2
     },		/* 󰑃 */
+
+    "temp": {
+      "color": {
+        /*The same three colors as percent.color above.*/
+        "green": "38;2;0;230;118",
+        "yellow": "38;2;184;77;255",
+        "red": "38;2;255;36;71"
+      }
+    },
    "separator": "~> ",
    "color": {
      "separator": "38;2;255;0;145"
@@ -184,11 +200,34 @@
     "format": "Max: {2} | Avg: {1}"
     },
     {
+    /*Each module row gets one image row, so the GPU name and driver are separate modules.*/
+    /*hideType hides one GPU type. This pair shows the discrete GPU, the next pair the integrated GPU.*/
     "type": "gpu",
+    "hideType": "integrated",
     "key": "\u001b[124G│\u001b[65G╠ ",
-    /*Each GPU prints its name line, then its driver line under it.*/
-    "format": "{1} {2}:\n{#34}\u001b[124G│\u001b[65G╠    ╚ {#38;2;255;0;145}~> {#}{3}",
-    "keyColor": "blue"
+    "keyColor": "blue",
+    "format": "{1} {2}:"
+    },
+    {
+    "type": "gpu",
+    "hideType": "integrated",
+    "key": "\u001b[124G│\u001b[65G╠    ╚ ",
+    "keyColor": "blue",
+    "format": "{3}"
+    },
+    {
+    "type": "gpu",
+    "hideType": "discrete",
+    "key": "\u001b[124G│\u001b[65G╠ ",
+    "keyColor": "blue",
+    "format": "{1} {2}:"
+    },
+    {
+    "type": "gpu",
+    "hideType": "discrete",
+    "key": "\u001b[124G│\u001b[65G╠    ╚ ",
+    "keyColor": "blue",
+    "format": "{3}"
     },
     {
     "type": "display",
@@ -280,14 +319,13 @@
     "format": "{#38;5;99}╭─  AUDIO ────────────────────────────────────────────────╮{#}"
     },
     {
-    "type": "sound",
+    /*Sound output with its own bar colors: a violet bar (38;5;99) and the percent.color colors on the "/" part.*/
+    /*Of the 8 "/" characters, 65 and 90 make 5 green, 2 purple and 1 red.*/
+    /*display.bar.color applies to every bar, so a second fastfetch prints this line.*/
+    "type": "command",
     "key": "\u001b[124G│\u001b[65G╠ ",
-    "format": "{3:22} ({4}) {6} {#38;5;99}󰕾{#}",
     "keyColor": "38;5;99",
-    "percent": {
-	"type": 3,
-	"green": "100",
-    }
+    "text": "echo '{\"display\":{\"percent\":{\"ndigits\":2,\"color\":{\"green\":\"38;2;0;230;118\",\"yellow\":\"38;2;184;77;255\",\"red\":\"38;2;255;36;71\"}},\"bar\":{\"char\":{\"elapsed\":\"/\",\"total\":\"-\"},\"width\":8,\"color\":{\"elapsed\":\"auto\",\"total\":\"38;5;99\",\"border\":\"38;5;99\"}}},\"modules\":[{\"type\":\"sound\",\"percent\":{\"type\":3,\"green\":65,\"yellow\":90},\"format\":\"{3:22} ({4}) {6} {#38;5;99}󰕾{#}\"}]}' | fastfetch -c - -l none --key-type none --pipe false | tr -d '\\n'"
     },
     {
     "type": "player",
@@ -322,8 +360,7 @@
     /*"format": "\u001b[38;5;117m  \u001b[38;5;120m  \u001b[38;5;212m  \u001b[38;5;207m  \u001b[38;5;117m  \u001b[38;5;120m  \u001b[38;5;212m  \u001b[38;5;207m  \u001b[38;5;117m  \u001b[38;5;120m  \u001b[38;5;212m  \u001b[38;5;207m  \u001b[38;5;117m  \u001b[38;5;120m  \u001b[38;5;212m  \u001b[38;5;207m  \u001b[38;5;117m  \u001b[38;5;120m  \u001b[38;5;212m  \u001b[38;5;207m  \u001b[0m"*/
     
     /*Best color so far and here one  */
-    "format": " \u001b[38;5;99m  \u001b[38;5;117m  \u001b[38;5;120m  \u001b[38;5;164m  \u001b[38;5;219m  \u001b[38;5;159m  \u001b[38;5;123m  \u001b[38;5;99m  \u001b[38;5;117m  \u001b[38;5;120m  \u001b[38;5;164m  \u001b[38;5;219m  \u001b[38;5;159m  \u001b[38;5;123m  \u001b[38;5;99m  \u001b[38;5;117m  \u001b[38;5;120m  \u001b[38;5;164m  \u001b[38;5;219m  \u001b[38;5;159m  \u001b[0m"
+    "format": " \u001b[38;5;99m  \u001b[38;5;117m  \u001b[38;5;120m  \u001b[38;5;164m  \u001b[38;5;219m  \u001b[38;5;159m  \u001b[38;5;123m  \u001b[38;5;99m  \u001b[38;5;117m  \u001b[38;5;120m  \u001b[38;5;164m  \u001b[38;5;219m  \u001b[38;5;159m  \u001b[38;5;123m  \u001b[38;5;99m  \u001b[38;5;117m  \u001b[38;5;120m  \u001b[38;5;164m  \u001b[38;5;219m  \u001b[38;5;159m\u001b[0m"
     },
-    "break",
     ]
 }

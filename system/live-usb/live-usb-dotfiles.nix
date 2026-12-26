@@ -4,9 +4,10 @@
 { ... }:
 
 let
-  palettes = import ../../common/palettes.nix;
-  renderKak = import ../../common/lib/render-kak-legacy.nix;
-  renderFootColors = import ../../common/lib/render-foot-colors.nix;
+  footPalette = import ../../common/palettes/red/foot.nix;
+  kakPalette = import ../../common/palettes/red/kak.nix;
+  renderKak = import ../../common/renders/render-kak-legacy.nix;
+  renderFootColors = import ../../common/renders/render-foot-colors.nix;
   liveConfig = ../../hosts/live-usb/.config;
 in
 {
@@ -15,19 +16,19 @@ in
   environment.etc."xdg/fastfetch/moved_chesire_cat_with_text".source = ../../common/.config/fastfetch/moved_chesire_cat_with_text;
 
   # A red theme for foot and kakoune. Nix generates both from
-  # common/palettes.nix, with the same method as the theme modules in
+  # common/palettes/red/, with the same method as the theme modules in
   # system/terminal/.
   # This image has no home-manager, so environment.etc.text takes the place
   # of mkForce.
-  # The kak theme comes from render-kak-legacy.nix. palettes.red matches
+  # The kak theme comes from render-kak-legacy.nix. The red kak palette matches
   # that body, and it declares none of the values baseAD06 to baseAD15 that
   # the live render-kak.nix needs.
   # kakrc is the shared file, like the file of every other account.
   environment.etc."xdg/foot/foot.ini".source = liveConfig + "/foot/foot.ini";
-  environment.etc."xdg/foot/colors.ini".text = renderFootColors { p = palettes.red.foot; };
+  environment.etc."xdg/foot/colors.ini".text = renderFootColors { p = footPalette; };
   environment.etc."kak/kakrc".source = ../../common/.config/kak/kakrc;
   environment.etc."kak/colors/account.kak".text =
-    renderKak { p = palettes.red.kak; } + ''
+    renderKak { p = kakPalette; } + ''
       # The shared kakrc uses these faces in modelinefmt and in its nix
       # highlighter hook. Nix adds them after the frozen body of
       # render-kak-legacy.nix.

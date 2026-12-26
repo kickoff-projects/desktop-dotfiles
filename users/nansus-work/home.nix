@@ -4,8 +4,8 @@
 # the shared starlit-sky theme. ./.config holds the rofi, btop, fastfetch and
 # waybar files of this account, and one hypr script.
 let
-  palettes = import ../../common/palettes.nix;
-  renderKak = import ../../common/lib/render-kak-legacy.nix;
+  palette = import ../../common/palettes/neon_rainbow/kak.nix;
+  renderKak = import ../../common/renders/render-kak-legacy.nix;
 in
 {
   # The modules of this account, on every host.
@@ -22,7 +22,7 @@ in
   # The neon kakoune theme. The lines after the template replace some of its
   # faces, because the last set-face line wins in Kakoune.
   xdg.configFile."kak/colors/account.kak".text =
-    lib.mkForce (renderKak { p = palettes.neon_rainbow.kak; } + ''
+    lib.mkForce (renderKak { p = palette; } + ''
       # A magenta cursor and a yellow selection.
       set-face global PrimaryCursor "%opt{base00},%opt{baseAD02}+b"
       set-face global PrimaryCursorEol "%opt{base00},%opt{baseAD02}"

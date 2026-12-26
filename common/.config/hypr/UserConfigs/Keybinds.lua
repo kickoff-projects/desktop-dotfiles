@@ -56,18 +56,15 @@ hl.bind("ALT + TAB", hl.dsp.layout("togglesplit"))
 
 -- -------- General applications --------------
 
--- hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd(terminal))
 hl.bind(mainMod .. " + N", hl.dsp.exec_cmd(terminal))
 hl.bind(mainMod .. " + SHIFT + N", hl.dsp.exec_cmd([[hyprctl dispatch 'hl.dsp.layout("preselect d")' && ]] .. terminal))
 hl.bind(mainMod .. " + Q", hl.dsp.window.close())
-hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
-hl.bind("CTRL + SHIFT + 0", hl.dsp.exit())
 
 hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(menu))
 hl.bind(mainMod .. " + F", hl.dsp.exec_cmd("zen"))
 hl.bind("CTRL + SHIFT + F", hl.dsp.exec_cmd("zen --private-window"))
 hl.bind(mainMod .. " + D", hl.dsp.exec_cmd("discord --disable-gpu"))
-hl.bind(mainMod .. " + W", hl.dsp.exec_cmd("dolphin"))
+hl.bind(mainMod .. " + W", hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + S", hl.dsp.exec_cmd("steam"))
 
 hl.bind(mainMod .. " + V", hl.dsp.exec_cmd("protonvpn-app"))
@@ -95,6 +92,11 @@ hl.bind("CTRL + F2", hl.dsp.exec_cmd("pkill -i steam"))
 hl.bind("CTRL + F3", hl.dsp.exec_cmd("pkill -i protonvpn-app"))
 
 hl.bind(mainMod .. " + B", hl.dsp.exec_cmd(terminal .. " btop"))
+
+-- Turn Bluetooth on and open the Bluetooth window.
+hl.bind(mainMod .. " + CTRL + B", hl.dsp.exec_cmd("rfkill unblock bluetooth && blueman-manager"))
+-- Turn Bluetooth off.
+hl.bind(mainMod .. " + CTRL + SHIFT + B", hl.dsp.exec_cmd("rfkill block bluetooth"))
 
 -- -------- Fullscreen ------------------------
 
@@ -138,34 +140,8 @@ hl.bind(mainMod .. " + mouse_up", hl.dsp.focus({ workspace = "e-1" }))
 hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })
 hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
 
--- -------- Volume Settings -----------------
-
-local el = { locked = true, repeating = true }
-
-hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+"), el)
-hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"), el)
-hl.bind("XF86AudioMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"), el)
-hl.bind("XF86AudioMicMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"), el)
-
--- The F row, for a keyboard without media keys. The G410 has no micmute
--- key.
-hl.bind("F9", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"), el)
-hl.bind("F10", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"), el)
-hl.bind("F11", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+"), el)
-hl.bind("F12", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"), el)
-
--- SHIFT on the same row controls the microphone, and not the speakers.
-hl.bind("SHIFT + F10", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SOURCE@ 5%-"), el)
-hl.bind("SHIFT + F11", hl.dsp.exec_cmd("wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SOURCE@ 5%+"), el)
-
-hl.bind("XF86AudioNext", hl.dsp.exec_cmd("playerctl next"), { locked = true })
-hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
-hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
-hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"), { locked = true })
-
 -- -------- Screenshto utility -------------
 
--- hl.bind("CTRL + SHIFT + X", hl.dsp.exec_cmd("grimblast --notify copysave area"))
 hl.bind("CTRL + SHIFT + X", hl.dsp.exec_cmd("hyprshot -zm region -o ~/Pictures"))
 hl.bind("CTRL + SHIFT + A", hl.dsp.exec_cmd("hyprshot -zm region --clipboard-only"))
 hl.bind("CTRL + SHIFT + S", hl.dsp.exec_cmd("hyprshot -m window"))

@@ -30,7 +30,7 @@ Layers only import modules and set machine values. They never define a program.
 - `common/.claude/` and `users/<user>/.claude/`: claude-code files.
   `system/dev/claude-code.nix` links them into `~/.claude`. They are a dotfile
   layer, like `.config`. There is no host layer.
-- `common/lib/`, `common/palettes.nix`, `common/config-files.nix` and
+- `common/renders/`, `common/palettes/`, `common/config-files.nix` and
   `common/claude-files.nix`: shared Nix helpers and data. They are not modules
   and not layers. Never move them into `system/`.
 - `hosts/server/`: imports single modules from `system/`. It takes nothing from

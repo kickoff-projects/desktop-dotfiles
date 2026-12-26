@@ -1,6 +1,6 @@
 /* nansus: copy of common/.config/waybar/style.css. Byte-identical to
- * the shared file except for the microphone blocks near the bottom -
- * search "nansus:" to find them. Forked rather than overridden because
+ * the shared file except for the blocks marked "nansus:" - search for
+ * that mark to find them. Forked rather than overridden because
  * waybar loads exactly one stylesheet and style.css is what does the
  * @import below, so there is nowhere else for a rule to live.
  *
@@ -41,22 +41,19 @@ window#waybar {
     margin: 0 5px;
 }
 
-/*.modules-left,*/
-.modules-right {
-    /*animation: rainbow-text 30s infinite ease-in-out;*/
-}
-
 #workspaces {
     margin: 0 2px;
     padding: 0px 5px;
-    font-size: 17px;
+    font-size: 14px;
 }
 
 #workspaces button {
     padding: 0 1px;
     background: alpha(@color8, 0.3);
     border-radius: 12px;
-    margin: 0px;
+    /* nansus: a 3px gap to the right of each button keeps the borders
+     * of adjacent buttons apart. */
+    margin: 0 3px 0 0;
     animation: kitty_cat_rainbow 210s infinite ease-in-out;
 }
 
@@ -68,7 +65,6 @@ window#waybar {
 #workspaces button.active {
     animation: active-kitty-rainbow-border 160s infinite ease-in-out;
     background: alpha(@color4, 0.10);
-    opacity: 90;
     color: shade(@color16, 1.3);
 }
 
@@ -89,6 +85,19 @@ window#waybar {
     animation: fav-color-rainbow 210s infinite ease-in-out;
 }
 
+/* Mark of an active Hyprland submap, to the left of the clock */
+/* The negative top and bottom margins keep the bar height at 30px.
+ * The 30px glyph extends past the module box. The top and bottom margins
+ * are equal, so the mark stays centered. */
+#submap {
+    border-radius: 12px;
+    padding: 0 6px;
+    margin: -9px 2px -9px;
+    font-weight: bold;
+    font-size: 30px;
+    animation: fav-color-rainbow 210s infinite ease-in-out;
+}
+
 /* ------------- General ------------- */
 
 #battery,
@@ -102,7 +111,6 @@ window#waybar {
 #temperature,
 #network,
 #pulseaudio,
-#microphone,
 #custom-microphone,
 #custom-protonvpn,
 #tray {
@@ -116,91 +124,88 @@ window#waybar {
 
 /* ------------- Battery ------------- */
 
-#battery {
-    border-bottom-color: @color3;
-    font-weight: bold;
+/* The line of each module uses currentColor, so a state sets only the text
+ * colour and the line follows it. A colour transition here would restart on
+ * each frame of a pulse, and the text would then not match the line.
+ * The line style shows the state: solid for normal and full, dotted for low,
+ * dashed for charging and held. */
+#battery,
+#custom-battery-min {
+    border-bottom-color: currentColor;
     color: @color3;
-}
-
-#battery.charging, #battery.plugged {
-    color: @color7;
-    background-color: alpha(@color2, 0.15);
-    border-radius: 10px;
-}
-
-/* The warning state adds a colour step before the critical state. upower
- * stops the machine at 2%, see services.upower.criticalPowerAction in
- * system/hardware/power.nix. @color9 is the orange slot. The tray and the
- * numlock indicator also use it. */
-#battery.warning:not(.charging) {
-    border-bottom-color: @color9;
-    color: @color9;
-}
-
-#battery.critical:not(.charging) {
-    background-color: alpha(@color1, 0.15);
-    color: @color1;
-    border-radius: 10px;
-    animation: blink 1s ease infinite;
 }
 
 /* battery and custom/battery-min look like one module. custom/battery-min
  * prints the minute count, which the battery module cannot print. Both
  * modules sit in group/battery_info, and a group has no spacing. The facing
- * margins are zero and the facing corners are square. The underline then
- * runs from the glyph to the minute count. A rounded state rounds only the
- * outer corners. */
+ * margins are zero, so the line runs from the glyph to the minute count. */
 #battery {
     margin-right: 0;
-    border-top-right-radius: 0;
-    border-bottom-right-radius: 0;
-}
-
-/* These selectors have the same weight as the rules above and come later,
- * so the corners next to the minute count stay square. #battery.plugged
- * keeps 4 round corners, because the minute count is hidden then. */
-#battery.charging,
-#battery.critical:not(.charging) {
-    border-top-right-radius: 0;
-    border-bottom-right-radius: 0;
 }
 
 #custom-battery-min {
     margin-left: 0;
-    border-top-left-radius: 0;
-    border-bottom-left-radius: 0;
-    border-bottom-color: @color3;
-    font-weight: bold;
-    color: @color3;
 }
 
-/* The awk file sets the class charging or discharging on the minute count.
- * This rule copies #battery.charging. */
-#custom-battery-min.charging {
-    color: @color7;
-    background-color: alpha(@color2, 0.15);
-    border-radius: 10px;
-    border-top-left-radius: 0;
-    border-bottom-left-radius: 0;
-}
-
-/* A custom module does not get the state classes of the battery module.
+/* The low levels are in the states of the battery module, in
+ * hosts/laptop/.config/waybar/config.jsonc.
+ * A custom module does not get the state classes of the battery module.
  * The battery module puts its state on the bar window as
- * window#waybar.battery-<state>, and the two rules below use that class.
- * The window class does not show the charging status, so the rules apply
- * only with .discharging. */
+ * window#waybar.battery-<state>. The window class does not show the
+ * charging status, so these rules apply only with .discharging. */
+#battery.warning.discharging,
 window#waybar.battery-warning #custom-battery-min.discharging {
-    border-bottom-color: @color9;
     color: @color9;
+    border-bottom-style: dotted;
 }
 
+#battery.critical.discharging,
 window#waybar.battery-critical #custom-battery-min.discharging {
-    background-color: alpha(@color1, 0.15);
     color: @color1;
-    border-radius: 10px;
-    border-top-left-radius: 0;
-    border-bottom-left-radius: 0;
+    border-bottom-style: dotted;
     animation: blink 1s ease infinite;
+}
+
+/* The awk file sets the same status class on the minute count that the
+ * battery module gets. */
+#battery.charging,
+#custom-battery-min.charging {
+    color: @battery_full;
+    border-bottom-style: dashed;
+    animation: battery-charging-pulse 6s ease-in-out infinite;
+}
+
+/* The class plugged is a battery on the charger that does not charge. */
+#battery.plugged,
+#battery.full,
+#custom-battery-min.plugged,
+#custom-battery-min.full {
+    color: @battery_full;
+    animation: battery-full-pulse 6s ease-in-out infinite;
+}
+
+#battery.plugged,
+#custom-battery-min.plugged {
+    border-bottom-style: dashed;
+}
+
+/* In every state except normal, the outer corners are round. The line then
+ * curves up a short distance at each outer end. The facing corners are square.
+ * The padding is the same in every state, so the pair keeps its width. */
+#battery.warning.discharging,
+#battery.critical.discharging,
+#battery.charging,
+#battery.plugged,
+#battery.full {
+    border-radius: 12px 0 0 12px;
+}
+
+window#waybar.battery-warning #custom-battery-min.discharging,
+window#waybar.battery-critical #custom-battery-min.discharging,
+#custom-battery-min.charging,
+#custom-battery-min.plugged,
+#custom-battery-min.full {
+    border-radius: 0 12px 12px 0;
 }
 
 /* -------------------------------------- */
@@ -213,7 +218,6 @@ window#waybar.battery-critical #custom-battery-min.discharging {
 
 #custom-nvidia {
     border-bottom-color: alpha(@color16, 0.9);
-    opacity: 85;
     color: shade(@color16, 1.3);
 }
 
@@ -255,9 +259,14 @@ window#waybar.battery-critical #custom-battery-min.discharging {
     margin-right: 0;
 }
 
-/* An open microphone keeps a 4px break in the underline. */
+/* An open microphone keeps a 4px break in the underline. Equal padding on
+ * both sides puts the icon in the center of its underline. The minimum width
+ * makes the module as wide as the muted one. */
 #pulseaudio.microphone {
     margin-left: 4px;
+    padding-left: 4px;
+    padding-right: 4px;
+    min-width: 26px;
 }
 
 /* A muted microphone joins the underline of the volume module. */
@@ -282,24 +291,6 @@ window#waybar.battery-critical #custom-battery-min.discharging {
     color: shade(@color1, 1.5);
     border-radius: 7px;
     margin: 3px;
-}
-
-/* -------------  Keyboard State ------------- */
-
-#keyboard-state label {
-    color: @color9;
-    border-bottom: 2px solid alpha(@color9, 0.6);
-    transition: all 0.2s ease;
-}
-
-#keyboard-state label.numlock.locked {
-    color: alpha(@color9, 0.35);
-    border-bottom: 2px solid alpha(@color9, 0.35);
-}
-
-#keyboard-state label.numlock {
-    color: @color9;
-    border-bottom: 2px solid @color9;
 }
 
 /* --------------------------------------------- */

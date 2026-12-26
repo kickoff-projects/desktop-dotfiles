@@ -1,6 +1,7 @@
-# This is a frozen copy of common/lib/render-kak.nix at commit 58aac84.
-# Two themes need this set-face body: palettes.red for hosts/live-usb and
-# palettes.neon_rainbow for users/nansus-work.
+# This is a frozen copy of common/renders/render-kak.nix at commit 58aac84.
+# Two themes need this set-face body: common/palettes/red/kak.nix for
+# hosts/live-usb and common/palettes/neon_rainbow/kak.nix for
+# users/nansus-work.
 # The live render-kak.nix holds different kakoune UI faces, and it needs the
 # values baseAD06 to baseAD15. Neither of those two palettes declares them.
 #

@@ -25,7 +25,11 @@
 		 "virtualenv" 
 		 "direnv"	
 		 "fastfile"
+		 "you-should-use"
 		];
+	# This package supplies the you-should-use plugin. The plugin shows a tip
+	# when an alias exists for the command that you typed.
+	customPkgs = [ pkgs.zsh-you-should-use ];
 	theme = "";
 	# good ones been:
 	# jonathan, candy, gnzh,
@@ -36,7 +40,12 @@
       	};
       
       autosuggestions.enable = true;
+      # Prefer the command that followed the same previous command in history.
+      # If history has no match, suggest the Tab completion result.
+      autosuggestions.strategy = [ "match_prev_cmd" "completion" ];
       syntaxHighlighting.enable = true;
+      # A soft red for unknown commands. Its tone is near the foot green 4caf50.
+      syntaxHighlighting.styles."unknown-token" = "fg=#ef5350,bold";
 
       # History files
       histSize = 10000;
@@ -54,10 +63,10 @@
 
         # Set-up icons for files/folders in terminal using lsd
         ls = "lsd";
-        l = "ls -l --total-size";
-        la = "ls -a";
-        lla = "ls -la  --total-size";
-        lt = "ls --tree";
+        l = "lsd -l --total-size";
+        la = "lsd -a";
+        lla = "lsd -la --total-size";
+        lt = "lsd --tree";
 
 	audio = "wpctl status";
 	set-audio = "wpctl set-default";
@@ -69,11 +78,11 @@
 
 	# annoying as hell to have .dotfiles and .dotnet
 	# in a same place.
-	".d" = "cd ; cd desktop-dotfiles";
-        ".c" = "cd ; cd desktop-dotfiles/common/.config";
-	".s" = "cd ; cd desktop-dotfiles/system/";
-	".i" = "cd ; cd school_stuff/Info_for_NixOS";
-	".htb" = "cd ; cd HTB_Lab";
+	".d" = "cd ~/desktop-dotfiles";
+        ".c" = "cd ~/desktop-dotfiles/common/.config";
+	".s" = "cd ~/desktop-dotfiles/system";
+	".i" = "cd ~/school_stuff/Info_for_NixOS";
+	".htb" = "cd ~/HTB_Lab";
 
 	# Annoying as hell to also have swaybg and swayimg
 	# My dumb ass strugling with this for ten minutes
@@ -81,21 +90,21 @@
 	# Remember to rebuild !!
 	img = "swayimg -f";
 	vpn = "protonvpn-app";
-	".f" = "cd ; cd school_stuff/Fontys_2026/MA-CSE_2026";
-	".t" = "cd ; cd school_stuff/Thesis";
-	".r" = "cd ; cd rust_projects";
-        ".g" = "cd ; cd General";
+	".f" = "cd ~/school_stuff/Fontys_2026/MA-CSE_2026";
+	".t" = "cd ~/school_stuff/Thesis";
+	".r" = "cd ~/rust_projects";
+        ".g" = "cd ~/General";
 
 
 	# And here just to ease my workflow,
 	# some aliases to jump to computer configs
-	".desktop" = "cd ; cd desktop-dotfiles/hosts/desktop/";
-	".laptop" = "cd ; cd desktop-dotfiles/hosts/laptop/";
-	".server" = "cd ; cd desktop-dotfiles/hosts/server";
+	".desktop" = "cd ~/desktop-dotfiles/hosts/desktop";
+	".laptop" = "cd ~/desktop-dotfiles/hosts/laptop";
+	".server" = "cd ~/desktop-dotfiles/hosts/server";
 
-	".dc" = "cd ; cd desktop-dotfiles/hosts/desktop/.config/";
-	".lc" = "cd ; cd desktop-dotfiles/hosts/laptop/.config/";
-	".sc" = "cd ; cd desktop-dotfiles/hosts/server/.config/";
+	".dc" = "cd ~/desktop-dotfiles/hosts/desktop/.config";
+	".lc" = "cd ~/desktop-dotfiles/hosts/laptop/.config";
+	".sc" = "cd ~/desktop-dotfiles/hosts/server/.config";
 
 	# nmap aliases
 	nmap_open_ports = "nmap --open";
@@ -122,6 +131,12 @@
       };
 
       interactiveShellInit = ''
+	# Show the alias tip after the command output.
+	YSU_MESSAGE_POSITION="after"
+	# "g" matches every git command, so it gives no useful tip.
+	# "ls" gives a tip for each lsd command.
+	YSU_IGNORED_ALIASES=("g" "ls")
+
 	# NixOS aliases. These are functions, and not aliases, because the
 	# target must go inside "--flake <path>#<target>". It cannot go after
 	# that argument.

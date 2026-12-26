@@ -40,7 +40,7 @@
                                   as it did before this theme */
 @define-color color13 #b84dff; /* neon violet (cpu, temperature) - also
                                   shade()d to 0.75 by fav-color-rainbow */
-@define-color color5  #a06bff; /* violet, glow keyframe */
+@define-color color5  #a06bff; /* violet */
 @define-color color4  #0a9dff; /* neon blue (memory) - also shade()d by
                                   fav-color-rainbow */
 @define-color color6  #00f5ff; /* electric cyan (disk) */
@@ -48,3 +48,10 @@
 @define-color color3  #f6ff00; /* neon yellow (battery) */
 @define-color color9  #ff9500; /* neon orange (tray, numlock) */
 @define-color color1  #ff2447; /* neon red (urgent, critical, mic, disconnected) */
+
+/* Emerald green for a battery on the charger: charging, held or full. */
+@define-color battery_full #50c878;
+/* The held and full pulse goes between @battery_full and
+ * @battery_full_pulse. The charging pulse goes between @battery_full and
+ * @color2. */
+@define-color battery_full_pulse #2a9d5c;

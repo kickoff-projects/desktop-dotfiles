@@ -17,7 +17,7 @@
  * softer cycle while the right side burns.
  *
  * Still following @color<n>, and so ./colors.css: fav-color-rainbow
- * (#clock and #network), glow, blink, rainbow-text.
+ * (#clock and #network), blink.
  */
 
 /* Animations (default, full rainbow). Switched out by a host layer's own
@@ -128,16 +128,6 @@
     }
 }
 
-@keyframes rainbow-text {
-    0% { color: alpha(@color16, 0.9); }
-    16.67% { color: @color13; }
-    33.33% { color: @color4; }
-    50% { color: @color6; }
-    66.67% { color: @color2; }
-    83.33% { color: @color9; }
-    100% { color: alpha(@color16, 0.9); }
-}
-
 /* rainbow border, static kitty color */
 @keyframes kitty_cat_rainbow {
     0% {
@@ -200,28 +190,35 @@
 /* Clock and internet speed, slightly customized rainbow color */
 @keyframes fav-color-rainbow {
     0% {
-	 opacity: 75;
 	 color: shade(@color13, 0.75);
 	 }
 
     50% {
-	opacity: 75;
 	color: shade(@color4, 0.75);
 	}
 
     100% {
-	 opacity: 75;
 	 color: shade(@color13, 0.67);
 	 }
-}
-
-@keyframes glow {
-    0% { box-shadow: 0 0 4px alpha(@color13, 0.6); }
-    100% { box-shadow: 0 0 12px alpha(@color5, 0.8); }
 }
 
 @keyframes blink {
     0% { opacity: 1.0; }
     50% { opacity: 0.4; }
     100% { opacity: 1.0; }
+}
+
+/* The battery pulses run on each module of the pair. An animation on a module
+ * does not move its currentColor line, so the keyframes set the line colour
+ * too. */
+@keyframes battery-charging-pulse {
+    0% { color: @battery_full; border-bottom-color: @battery_full; }
+    50% { color: @color2; border-bottom-color: @color2; }
+    100% { color: @battery_full; border-bottom-color: @battery_full; }
+}
+
+@keyframes battery-full-pulse {
+    0% { color: @battery_full; border-bottom-color: @battery_full; }
+    50% { color: @battery_full_pulse; border-bottom-color: @battery_full_pulse; }
+    100% { color: @battery_full; border-bottom-color: @battery_full; }
 }

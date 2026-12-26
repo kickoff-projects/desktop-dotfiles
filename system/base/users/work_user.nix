@@ -4,7 +4,7 @@
 
 {
   # Separate account for work so the work session can be
-  # picked from gdm after closing hyprland, no rebuild
+  # picked from the ReGreet login screen after closing hyprland, no rebuild
   # needed to swap between leisure and work.
 
   # Define the primary group for the work user
