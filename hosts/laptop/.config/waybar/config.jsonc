@@ -285,13 +285,13 @@
         // The first space is the left edge of the pair.
         // The dash separates this module from custom/battery-min. The number
         // always takes 3 characters, so the module keeps its width.
-        "format": " {icon}{capacity:3}% - ",
+        "format": "{icon}{capacity:3}% - ",
         // Waybar selects the list by status. "plugged" is a battery that is
         // on the charger but does not charge.
         "format-icons": {
             "default": ["󰂎", "󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"],
             "charging": ["󰢟", "󰢜", "󰂆", "󰂇", "󰂈", "󰢝", "󰂉", "󰢞", "󰂊", "󰂋", "󰂅"],
-            "plugged": "󰚥"
+            "plugged": " 󰚥"
         },
         // The time is only in the tooltip of custom/battery-min. The time of
         // this module always counts to 100%, not to the charge limit.

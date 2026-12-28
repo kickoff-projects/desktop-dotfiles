@@ -34,7 +34,7 @@ is in HDR.
 The laptop also uses `cm = "auto"` in `hosts/laptop/.config/hypr/UserConfigs/Monitors.lua`.
 Its brightness goes through `intel_backlight`, so the HDR state does not block it.
 
-F5 and F6 in `hosts/desktop/.config/hypr/UserConfigs/Monitors.lua` run `ddcutil` over
+F4 and F5 in `hosts/desktop/.config/hypr/UserConfigs/Monitors.lua` run `ddcutil` over
 DDC/CI under `flock -n`, so a held key runs one DDC call at a time.
 `system/hardware/ddc.nix` provides the i2c side. No key runs `brightness.sh`. Only the
 commented-out waybar `custom/backlight` block calls it. The laptop binds its own brightness
@@ -98,7 +98,7 @@ which is what the configuration wants, but the HDR half is untested.
 3. `hdr` means `render:cm_auto_hdr` plus `experimental:wp_cm_1_2` are doing their job. `srgb`
    means the switch is not happening and the `sdr_*` keys in `Monitors.lua` are dead code.
 
-Note that F5 and F6 are expected to do nothing during that game, because DDC writes are
+Note that F4 and F5 are expected to do nothing during that game, because DDC writes are
 blocked in HDR. The `ddcutil` call fails silently.
 
 ## Open: the other HDR mode

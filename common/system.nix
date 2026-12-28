@@ -13,7 +13,6 @@
     ../system/base/system-tools.nix
     ../system/base/journald.nix
     ../system/base/users/nansus.nix
-    ../system/base/users/work_user.nix
 
     ../system/desktop/hyprland.nix
     ../system/desktop/waybar.nix
@@ -47,7 +46,7 @@
     ../system/security/automount.nix
     ../system/security/firewall.nix
     ../system/security/openvpn.nix
-    ../system/security/tailscale.nix
+    #../system/security/tailscale.nix
     ../system/security/proton-vpn/nixos.nix
   ];
 

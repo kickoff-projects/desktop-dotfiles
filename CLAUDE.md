@@ -33,6 +33,9 @@ Layers only import modules and set machine values. They never define a program.
 - `common/renders/`, `common/palettes/`, `common/config-files.nix` and
   `common/claude-files.nix`: shared Nix helpers and data. They are not modules
   and not layers. Never move them into `system/`.
+- `common/themes/<theme>/`: a stored theme that an account can turn on. Its
+  `home.nix` is a home-manager module that links the `.config` next to it with
+  `lib.mkForce`. Only a `users/<user>/home.nix` may import it.
 - `hosts/server/`: imports single modules from `system/`. It takes nothing from
   `common/system.nix` or `common/home.nix`, so its `configuration.nix` repeats
   `nix.settings` and `stateVersion`.

@@ -53,7 +53,7 @@ hl.monitor({
 -- https://wiki.hypr.land/0.41.2/Configuring/Monitors/
 -- hl.monitor({ output = "HDMI-A-1", mode = "preferred", position = "auto", scale = 1, mirror = "DP-2" })
 
--- F5 and F6 set the brightness of DP-3 over DDC/CI. flock -n skips a key
+-- F4 and F5 set the brightness of DP-3 over DDC/CI. flock -n skips a key
 -- repeat while an earlier DDC call runs. brightness.sh uses the same lock.
-hl.bind("F6", hl.dsp.exec_cmd("flock -n ${XDG_RUNTIME_DIR:-/tmp}/brightness.lock ddcutil --bus 8 --noverify setvcp 10 + 10"), { repeating = true })
-hl.bind("F5", hl.dsp.exec_cmd("flock -n ${XDG_RUNTIME_DIR:-/tmp}/brightness.lock ddcutil --bus 8 --noverify setvcp 10 - 10"), { repeating = true })
+hl.bind("F5", hl.dsp.exec_cmd("flock -n ${XDG_RUNTIME_DIR:-/tmp}/brightness.lock ddcutil --bus 8 --noverify setvcp 10 + 10"), { repeating = true })
+hl.bind("F4", hl.dsp.exec_cmd("flock -n ${XDG_RUNTIME_DIR:-/tmp}/brightness.lock ddcutil --bus 8 --noverify setvcp 10 - 10"), { repeating = true })

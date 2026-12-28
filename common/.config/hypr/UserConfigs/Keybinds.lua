@@ -61,8 +61,8 @@ hl.bind(mainMod .. " + SHIFT + N", hl.dsp.exec_cmd([[hyprctl dispatch 'hl.dsp.la
 hl.bind(mainMod .. " + Q", hl.dsp.window.close())
 
 hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(menu))
-hl.bind(mainMod .. " + F", hl.dsp.exec_cmd("zen"))
-hl.bind("CTRL + SHIFT + F", hl.dsp.exec_cmd("zen --private-window"))
+hl.bind(mainMod .. " + F", hl.dsp.exec_cmd("zen-beta"))
+hl.bind("CTRL + SHIFT + F", hl.dsp.exec_cmd("zen-beta --private-window"))
 hl.bind(mainMod .. " + D", hl.dsp.exec_cmd("discord --disable-gpu"))
 hl.bind(mainMod .. " + W", hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + S", hl.dsp.exec_cmd("steam"))

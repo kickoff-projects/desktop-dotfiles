@@ -4,7 +4,7 @@
 -- tags - add apps under appropriate tag to use the same settings
 -- browser tags
 hl.window_rule({ match = { class = "([Ff]irefox|org.mozilla.firefox|[Ff]irefox-esr)$" }, tag = "+browser" })
-hl.window_rule({ match = { class = "^(zen-alpha|zen)$" }, tag = "+browser" })
+hl.window_rule({ match = { class = "^(zen-alpha|zen-beta|zen)$" }, tag = "+browser" })
 
 -- IM tags
 hl.window_rule({ match = { class = "^([Dd]iscord|[Ww]ebCord|[Vv]esktop)$" }, tag = "+im" })

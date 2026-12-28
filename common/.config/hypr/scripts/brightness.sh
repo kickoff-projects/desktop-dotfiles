@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# F5/F6 screen brightness. Shared by both hosts because the mechanism differs
+# Screen brightness steps. Shared by both hosts because the mechanism differs
 # per machine.
 #
 # The Laptop has a backlight class device, so brightnessctl drives its panel
@@ -8,9 +8,8 @@
 # rejects DDC writes while it is in HDR, so a step is dropped whenever
 # Hyprland has switched the output to HDR for fullscreen HDR content.
 #
-# flock keeps one DDC call in flight. A round trip takes about 0.3s and F5/F6
-# are held-repeat binds, so without the guard a held key queues calls faster
-# than the monitor answers them.
+# flock keeps one DDC call in flight. A round trip takes about 0.3s, so without
+# the guard repeated steps queue calls faster than the monitor answers them.
 #
 # The i2c bus is pinned to 8, where the VG34VQL1B answers. If the GPU
 # enumerates the monitor differently, run "ddcutil detect" and update the number.

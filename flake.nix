@@ -42,8 +42,9 @@
 
     # Zen browser
     zen-browser = {
-      url = "github:youwen5/zen-browser-flake";
+      url = "github:0xc000022070/zen-browser-flake";
       inputs.nixpkgs.follows = "nixpkgs";
+      inputs.home-manager.follows = "home-manager";
     };
   };
 
@@ -78,7 +79,7 @@
   	   config.allowUnfree = true;
 	};
 
-      # This helper builds "nansus@<host>" and "nansus-work@<host>". It
+      # This helper builds "nansus@<host>" and "server@server". It
       # joins common/home.nix, users/<user>/home.nix and the .config files
       # of that host. hosts/<host>/setup.nix takes the place of
       # common/home.nix when it exists. hosts/<host>/home.nix is added when
@@ -182,14 +183,12 @@
       };
 
       # Home configuration for desktop, laptop and server.
-      # nansus and nansus-work exist on the two leisure hosts. The server has
+      # nansus exists on the two leisure hosts. The server has
       # only the server account.
       homeConfigurations = {
         "nansus@desktop" = homeFor "nansus" "desktop";
-        "nansus-work@desktop" = homeFor "nansus-work" "desktop";
 
         "nansus@laptop" = homeFor "nansus" "laptop";
-        "nansus-work@laptop" = homeFor "nansus-work" "laptop";
 
         "server@server" = homeFor "server" "server";
       };

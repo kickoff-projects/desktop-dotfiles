@@ -1,28 +1,21 @@
-{ lib, pkgs, ... }:
+# home-manager module.
+# The starlit theme: waybar, rofi, btop, fastfetch, hyprland, wallpaper and
+# kakoune. No layer imports this module. To use the theme, import this file in
+# users/<user>/home.nix.
+{ lib, ... }:
 
-# The work account. It takes common/home.nix and the options below. It uses
-# the shared starlit-sky theme. ./.config holds the rofi, btop, fastfetch and
-# waybar files of this account, and one hypr script.
 let
-  palette = import ../../common/palettes/neon_rainbow/kak.nix;
-  renderKak = import ../../common/renders/render-kak-legacy.nix;
+  configFilesOf = import ../../config-files.nix { inherit lib; };
+  palette = import ../../palettes/neon_rainbow/kak.nix;
+  renderKak = import ../../renders/render-kak-legacy.nix;
 in
 {
-  # The modules of this account, on every host.
-  imports = [
-    ../../system/terminal/cli-tools.nix
-    ../../system/dev/rust.nix
-    ../../system/dev/uv.nix
-    ../../system/dev/python.nix
-    ../../system/dev/claude-code.nix
-    ../../system/security/openconnect.nix
-    ../../system/security/proton-vpn/home.nix
-  ];
-
-  # The neon kakoune theme. The lines after the template replace some of its
-  # faces, because the last set-face line wins in Kakoune.
-  xdg.configFile."kak/colors/account.kak".text =
-    lib.mkForce (renderKak { p = palette; } + ''
+  # mkForce makes each theme file win over the .config layers and the
+  # generated files.
+  xdg.configFile = lib.mapAttrs (_: lib.mkForce) (configFilesOf ./.config) // {
+    # The lines after the template replace some of its faces, because the last
+    # set-face line wins in Kakoune.
+    "kak/colors/account.kak".text = lib.mkForce (renderKak { p = palette; } + ''
       # A magenta cursor and a yellow selection.
       set-face global PrimaryCursor "%opt{base00},%opt{baseAD02}+b"
       set-face global PrimaryCursorEol "%opt{base00},%opt{baseAD02}"
@@ -44,4 +37,5 @@ in
       # modelinefmt uses this face for the count of 2 or more selections.
       set-face global cursors_count_multi "%opt{base08}"
     '');
+  };
 }

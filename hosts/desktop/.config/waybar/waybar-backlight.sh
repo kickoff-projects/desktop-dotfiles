@@ -6,7 +6,7 @@
 # seven icons are md-brightness_1 to md-brightness_7, one per seventh of the
 # range.
 #
-# flock is shared with hypr/scripts/brightness.sh, which the F5/F6 keys and
+# flock is shared with the F4/F5 keys and with hypr/scripts/brightness.sh, which
 # this module's scroll binds drive: one DDC call at a time, and this read waits
 # up to two seconds for a held key to finish rather than failing.
 #
