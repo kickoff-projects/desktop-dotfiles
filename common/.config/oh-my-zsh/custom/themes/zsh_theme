@@ -20,7 +20,7 @@ ZSH_THEME_GIT_PROMPT_CLEAN=""
 # label and git_group_open re-emits it colored, left of the wrench. Spelled as a
 # \u escape because it doubles as a match pattern, and an empty pattern would
 # mark every repo dirty.
-ZSH_GIT_DIRTY_GLYPH=$'\ue4d0'
+ZSH_GIT_DIRTY_GLYPH=$'󰇥'
 ZSH_THEME_GIT_PROMPT_DIRTY="$ZSH_GIT_DIRTY_GLYPH"
 
 # --- git_prompt_status symbols ---

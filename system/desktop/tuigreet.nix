@@ -1,7 +1,8 @@
 # NixOS module.
 # The tuigreet login screen on greetd, with colours from
 # common/palettes/rainbow/regreet.nix.
-# common/system.nix and hosts/server import this module.
+# common/system.nix and hosts/server import this module. hosts/server
+# replaces console.colors with a red list.
 { lib, pkgs, ... }:
 
 let

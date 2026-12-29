@@ -73,7 +73,7 @@
         "path": "/",
         "tooltip": true,
         "unit": "GB",
-        "tooltip-format":  "Available {free} of {total}"
+        "tooltip-format":  "<span color='#ff4d4d'>Available {free} of {total}</span>"
     },
 
     "tray": {
@@ -91,10 +91,10 @@
             "weeks-pos": "right",
             "on-scroll": 1,
             "format": {
-                "months": "<span color='#eee8d5'>{}</span>",
-                "weeks": "<span color='#93a1a1'>{}</span>",
-                "weekdays": "<span color='#268bd2'>{}</span>",
-                "today": "<span color='#d33682'><b>{}</b></span>"
+                "months": "<span color='#ffc8c8'>{}</span>",
+                "weeks": "<span color='#cc0000'>{}</span>",
+                "weekdays": "<span color='#ff7d7d'>{}</span>",
+                "today": "<span color='#ff2b2b'><b>{}</b></span>"
             },
         },
         "actions": {
@@ -129,7 +129,7 @@
 	// a blocked wlan card gives the disabled state, which has no format of
 	// its own here, so without this key the module draws the bare ifname
 	"format-disabled": "",
-	"tooltip-format": "{ifname} | 󰖩 {essid} ({signalStrength}%) ",
+	"tooltip-format": "<span color='#ffc8c8'>{ifname} | 󰖩 {essid} ({signalStrength}%) </span>",
         "interval": 1,
         "tooltip": true,
     },
@@ -142,7 +142,7 @@
 	// a blocked wlan card puts every instance in the disabled state, which
 	// this wired line has no reason to report
 	"rfkill": false,
-	"tooltip-format": "{ifname} ",
+	"tooltip-format": "<span color='#ffc8c8'>{ifname} </span>",
         "interval": 1,
         "tooltip": true,
     },
@@ -178,7 +178,7 @@
 
     "memory": {
         "format": "󰘚 {percentage}%  {swapPercentage}%",
-        "tooltip-format": "{used:0.1f}GB / {total:0.1f}GB  {swapUsed}GB / {swapTotal}GB",
+        "tooltip-format": "<span color='#cc0000'>{used:0.1f}GB / {total:0.1f}GB  {swapUsed}GB / {swapTotal}GB</span>",
         "interval": 1
     },
 

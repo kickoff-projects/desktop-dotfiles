@@ -26,7 +26,8 @@ same path from `common/.config/foo`. `common/config-files.nix` does the merging;
 account.
 
 **Color schemes are per account, not per machine.** `nansus` is rainbow on every host it logs
-into — desktop, laptop, and the server. `nansus-work` is rainbow too, except its kakoune, which
+into — desktop and laptop. The `server` account is red, except its shell prompt, zen and
+claude-code. `nansus-work` is rainbow too, except its kakoune, which
 is a black/neon variant (`common/palettes/neon_rainbow/kak.nix`) — that is the one surface the
 work account overrides.
 
@@ -70,10 +71,12 @@ and theme picks made from the CLI persist across later rebuilds. Editing
 live file is deleted.
 
 **The server runs sway, not hyprland** — see `hosts/server/.config/sway/`. Everything
-hyprland-specific (blur, shadows, animations, `hyprctl`) simply doesn't exist there. Its window
-borders are red, set directly in `hosts/server/.config/sway/colors` rather than through
-`common/palettes/` — the one host-specific color override left in the repo; every other theme
-surface on the server takes the common rainbow.
+hyprland-specific (blur, shadows, animations, `hyprctl`) simply doesn't exist there. The server
+is red. Its sway, waybar, rofi, btop and swayimg colors are plain files in `hosts/server/.config/`.
+Its foot, kakoune and dolphin colors come from `common/palettes/red/`, and
+`users/server/home.nix` sets them, together with the lsd colors. Its text consoles and login screen
+use the same red foot palette, through `hosts/server/configuration.nix`. The live USB uses the red
+foot and kakoune palettes too.
 
 ## Rebuilding
 

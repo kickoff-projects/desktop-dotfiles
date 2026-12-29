@@ -1,0 +1,77 @@
+# The red btop theme of the server. It replaces
+# common/.config/btop/themes/account.theme.
+# The CPU and temperature graphs go from green to yellow to red, because they
+# are signals. All other colors are shades of red.
+
+# Painted behind every box, because btop.conf sets theme_background = true.
+theme[main_bg]="#000000"
+
+# Main text color
+theme[main_fg]="#ffc8c8"
+
+# Title color for boxes
+theme[title]="#ffe0e0"
+
+# Highlight color for keyboard shortcuts
+theme[hi_fg]="#ff3b14"
+
+# Background color of selected item in processes box
+theme[selected_bg]="#5a0f0f"
+
+# Foreground color of selected item in processes box
+theme[selected_fg]="#ffe0e0"
+
+# Color of inactive/disabled text
+theme[inactive_fg]="#a05a5a"
+
+# Misc colors for processes box including mini cpu graphs, details memory graph and details status text
+theme[proc_misc]="#ff7d7d"
+
+# Box outlines. The gpu box follows cpu_box.
+theme[cpu_box]="#ff2b2b"
+theme[mem_box]="#ff6666"
+theme[net_box]="#ff3b14"
+theme[proc_box]="#cc0000"
+
+# Box divider line and small boxes line color
+theme[div_line]="#3d0a0a"
+
+# Temperature graph colors
+theme[temp_start]="#4caf50"
+theme[temp_mid]="#ffeb3b"
+theme[temp_end]="#ff2b2b"
+
+# CPU graph colors
+theme[cpu_start]="#4caf50"
+theme[cpu_mid]="#ffeb3b"
+theme[cpu_end]="#ff2b2b"
+
+# Mem/Disk free meter
+theme[free_start]="#8f1111"
+theme[free_mid]="#cc0000"
+theme[free_end]="#ff6666"
+
+# Mem/Disk cached meter
+theme[cached_start]="#8f1111"
+theme[cached_mid]="#d04a2a"
+theme[cached_end]="#ff7e46"
+
+# Mem/Disk available meter
+theme[available_start]="#a05a5a"
+theme[available_mid]="#ff7d7d"
+theme[available_end]="#ffb0b0"
+
+# Mem/Disk used meter
+theme[used_start]="#ffb0b0"
+theme[used_mid]="#ff6666"
+theme[used_end]="#ff2b2b"
+
+# Download graph colors
+theme[download_start]="#8f1111"
+theme[download_mid]="#ff2b2b"
+theme[download_end]="#ff7d7d"
+
+# Upload graph colors
+theme[upload_start]="#8f1111"
+theme[upload_mid]="#ff3b14"
+theme[upload_end]="#ffa07a"

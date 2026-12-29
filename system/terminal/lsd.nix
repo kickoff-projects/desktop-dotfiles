@@ -1,7 +1,8 @@
 # home-manager module.
 # The lsd colours for user and group names, the permission column, and file and
 # folder sizes.
-# users/nansus/home.nix imports this module.
+# users/nansus/home.nix and users/server/home.nix import this module. The
+# server account replaces the colours with red shades.
 { ... }:
 
 {

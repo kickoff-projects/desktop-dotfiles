@@ -137,6 +137,11 @@
 	# "ls" gives a tip for each lsd command.
 	YSU_IGNORED_ALIASES=("g" "ls")
 
+	# fzf takes the 16 terminal colours, so it follows foot on each host.
+	# bg+ is the bar of the current line: slot 0. hl and hl+ are the
+	# matching letters: the two magenta slots, 5 and 13.
+	export FZF_DEFAULT_OPTS="--color=base16,bg+:0,hl:5,hl+:13"
+
 	# NixOS aliases. These are functions, and not aliases, because the
 	# target must go inside "--flake <path>#<target>". It cannot go after
 	# that argument.

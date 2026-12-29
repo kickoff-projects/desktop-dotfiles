@@ -64,4 +64,9 @@
   # Define hostname
   networking.hostName = "NixOS-Server";
 
+  # The red colours of the text consoles and of the tuigreet login screen.
+  # mkForce replaces the list of system/desktop/tuigreet.nix. Without it, Nix
+  # joins both lists.
+  console.colors = lib.mkForce (import ../../common/palettes/red/foot.nix).console;
+
 }

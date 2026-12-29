@@ -1,7 +1,12 @@
-# This makes the kakoune colorscheme account.kak from
-# common/palettes/rainbow/kak.nix. system/terminal/kakoune/home.nix calls it.
+# This makes the kakoune colorscheme account.kak from a palette in
+# common/palettes/. system/terminal/kakoune/home.nix calls it with the rainbow
+# palette. users/server/home.nix and system/live-usb/live-usb-dotfiles.nix call
+# it with the red palette.
 # Every surface stays black. Error is the only face with a background that
 # is not black.
+# Two palette values are optional. warning is the colour of diagnostic
+# warnings, and function is its default. rainbow is a list of 7 colours that
+# replaces the rainbow1 to rainbow7 faces of kakrc.
 { p }:
 ''
 # ${p.title}
@@ -65,7 +70,7 @@ set-face global MenuInfo "rgb:${p.frame}"
 set-face global Information "rgb:${p.type}"
 set-face global Error "rgb:${p.errorText},rgb:${p.error}"
 set-face global DiagnosticError "rgb:${p.error}"
-set-face global DiagnosticWarning "rgb:${p.function}"
+set-face global DiagnosticWarning "rgb:${p.warning or p.function}"
 set-face global StatusLine "rgb:${p.cursor}"
 set-face global StatusLineMode "rgb:${p.string}+i"
 set-face global StatusLineInfo "rgb:${p.cursor}"
@@ -85,3 +90,10 @@ set-face global row_color "rgb:${p.cursor}"
 # The count of 2 or more selections.
 set-face global cursors_count_multi "rgb:${p.error}"
 ''
++ (if p ? rainbow then ''
+
+  # The characters of ''${NAME}. These lines replace the faces of kakrc.
+  ${builtins.concatStringsSep "\n" (builtins.genList
+    (i: "set-face global rainbow${toString (i + 1)} rgb:${builtins.elemAt p.rainbow i}")
+    (builtins.length p.rainbow))}
+'' else "")

@@ -1,5 +1,5 @@
-# This makes the dolphin-rainbow.colors color scheme of dolphin from
-# common/palettes/rainbow/dolphin.nix.
+# This makes the dolphin-rainbow.colors color scheme of dolphin from the
+# dolphin.nix of a palette in common/palettes/.
 #
 # KColorSchemeManager in dolphin reads UiSettings/ColorScheme from dolphinrc
 # at startup. It finds color-schemes/dolphin-rainbow.colors in XDG_DATA_DIRS
@@ -13,7 +13,7 @@
 { p }:
 ''
 # Color scheme of dolphin. common/renders/render-dolphin.nix makes this file
-# from common/palettes/rainbow/dolphin.nix.
+# from the dolphin.nix of a palette in common/palettes/.
 #
 # Colors:Selection/BackgroundNormal below is the one key that paints every
 # selection in dolphin. KColorScheme::createApplicationPalette copies it to

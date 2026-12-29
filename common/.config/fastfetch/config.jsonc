@@ -42,17 +42,25 @@
 "display": {
 	
     "bar": {
+      /*󱌧 is the mouse and  is the cheese. Each icon is wider than one cell, so a space follows it.*/
+      /*Each filled step moves the mouse to the next cheese. \b steps back one cell and the spaces erase the last mouse.*/
       "char": {
-	"elapsed": "?",
-	"total": "~"
+	"elapsed": "\b  󱌧",
+	"total": " "
       },
-      /*The "?" part takes its color from the percent colors. 1;34 is bold blue, as the SYSTEM icons.*/
+      "border": {
+        /*The mouse at its start position, in the green of percent.color.*/
+        "left": "{\u001b[38;2;0;230;118m󱌧",
+        "right": " }\u001b[0m"
+      },
+      /*The mouse takes its color from the percent colors. Percent type 19 uses the color of the exact value. 38;2;255;200;46 is the cheese yellow. 1;34 is bold blue, as the SYSTEM icons.*/
       "color": {
         "elapsed": "auto",
-        "total": "1;34",
+        "total": "38;2;255;200;46",
         "border": "1;34"
       },
-      "width": 8
+      /*The number of cheeses. With more, the disk line can cross the right frame.*/
+      "width": 5
     },
 
     "percent": {
@@ -240,7 +248,7 @@
     {
     "type": "memory",
     "percent": {
-	"type": 3,
+	"type": 19,
 	"green": 50,
 	"yellow": 80,
 	"red": 93
@@ -252,7 +260,7 @@
     {
     "type": "swap",
     "percent": {
-	"type": 3,
+	"type": 19,
 	"green": 50,
 	"yellow": 80,
 	"red": 93
@@ -264,7 +272,7 @@
     {
     "type": "disk",
     "percent": {
-	"type": 3,
+	"type": 19,
 	"green": 70,
 	"yellow": 85
     },

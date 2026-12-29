@@ -71,7 +71,7 @@
         "path": "/",
         "tooltip": true,
         "unit": "GB",
-        "tooltip-format":  "Available {free} of {total}"
+        "tooltip-format":  "<span color='#00f5ff'>Available {free} of {total}</span>"
     },
 
     "tray": {
@@ -96,10 +96,10 @@
             "weeks-pos": "right",
             "on-scroll": 1,
             "format": {
-                "months": "<span color='#eee8d5'>{}</span>",
-                "weeks": "<span color='#93a1a1'>{}</span>",
-                "weekdays": "<span color='#268bd2'>{}</span>",
-                "today": "<span color='#d33682'><b>{}</b></span>"
+                "months": "<span color='#f2f2f7'>{}</span>",
+                "weeks": "<span color='#7a7a90'>{}</span>",
+                "weekdays": "<span color='#2196f3'>{}</span>",
+                "today": "<span color='#e040fb'><b>{}</b></span>"
             },
         },
         "actions": {
@@ -133,7 +133,7 @@
 	],
 	"format-linked": "󰤫  {ifname} 󰁝 {bandwidthUpBytes} 󰁅 {bandwidthDownBytes} ",
 	"format-disconnected": "",
-	"tooltip-format": "{ifname} | 󰖩 {essid} ({signalStrength}%)   ",
+	"tooltip-format": "<span color='#b84dff'>{ifname} | 󰖩 {essid} ({signalStrength}%)   </span>",
         "interval": 1,
         "tooltip": true,
     },
@@ -143,7 +143,7 @@
 	"format-ethernet": "󰁝 {bandwidthUpBytes} 󰁅 {bandwidthDownBytes} 󰈀  ",
 	"format-linked": "󰌚 {ifname} 󰁝 {bandwidthUpBytes} 󰁅 {bandwidthDownBytes} ",
 	"format-disconnected": "",
-	"tooltip-format": "{ifname} ",
+	"tooltip-format": "<span color='#b84dff'>{ifname} </span>",
         "interval": 1,
         "tooltip": true,
     },
@@ -194,7 +194,7 @@
 
     "memory": {
         "format": "󰘚 {percentage:>2}%  {swapPercentage}%",
-        "tooltip-format": "{used:0.1f}GB / {total:0.1f}GB  {swapUsed}GB / {swapTotal}GB",
+        "tooltip-format": "<span color='#0a9dff'>{used:0.1f}GB / {total:0.1f}GB  {swapUsed}GB / {swapTotal}GB</span>",
         "interval": 1
     },
 
@@ -233,7 +233,7 @@
       "on-scroll-down": "brightnessctl s 1%-",
       "on-scroll-up": "brightnessctl s +1%",
       "tooltip": true,
-      "tooltip-format": "Brightness: {percent}% ",
+      "tooltip-format": "<span color='#00ff9c'>Brightness: {percent}% </span>",
       "smooth-scrolling-threshold": 1
   },
 
@@ -265,7 +265,7 @@
 	"format": "{format_source}",
 	"format-source": "",
 	"format-source-muted": "",
-	"tooltip-format": "Microphone | {source_volume}%",
+	"tooltip-format": "<span color='#ff2447'>Microphone | {source_volume}%</span>",
 	// click mutes the mic, scroll changes its volume. Native scroll moves
 	// the sink volume, so these two keys are what reach the source.
 	"on-click": "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle",
@@ -290,12 +290,12 @@
         // on the charger but does not charge.
         "format-icons": {
             "default": ["󰂎", "󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"],
-            "charging": ["󰢟", "󰢜", "󰂆", "󰂇", "󰂈", "󰢝", "󰂉", "󰢞", "󰂊", "󰂋", "󰂅"],
+            "charging": [" 󰢟", " 󰢜", " 󰂆", " 󰂇", " 󰂈", " 󰢝", " 󰂉", " 󰢞", " 󰂊", " 󰂋", " 󰂅"],
             "plugged": " 󰚥"
         },
         // The time is only in the tooltip of custom/battery-min. The time of
         // this module always counts to 100%, not to the charge limit.
-        "tooltip-format": "Health {health}%  Cycles {cycles}  {power:.1f} W",
+        "tooltip-format": "<span color='#f6ff00'>Health {health}%  Cycles {cycles}  {power:.1f} W</span>",
         // custom/battery-min below has no interval. It updates only on
         // SIGRTMIN+9, and this line sends that signal on every update of
         // this module. The pair therefore needs no second timer.

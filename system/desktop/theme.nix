@@ -1,9 +1,12 @@
 # home-manager module.
-# A dark GTK theme and Qt theme. common/home.nix and hosts/server/setup.nix
-# import this module.
+# A dark GTK theme and Qt theme, and the colours of the blueman device list.
+# common/home.nix and hosts/server/setup.nix import this module.
 { lib, pkgs, ... }:
 
 let
+  # The colours of the blueman device list.
+  p = import ../../common/palettes/rainbow/foot.nix;
+
   # Nix writes this text to both qt5ct.conf and qt6ct.conf below. Qt5
   # applications and Qt6 applications therefore always get the same style.
   qtctConf = ''
@@ -38,6 +41,19 @@ in
     # this setting too.
     gtk3.extraConfig.gtk-application-prefer-dark-theme = 1;
     gtk4.extraConfig.gtk-application-prefer-dark-theme = 1;
+    # Every GTK3 application loads this CSS, also waybar. The rules therefore
+    # name only the device list of blueman.
+    gtk3.extraCss = lib.mkDefault ''
+      #ManagerDeviceList {
+        background-color: #${p.background};
+        color: #${p.bright7};
+      }
+
+      #ManagerDeviceList:selected {
+        background-color: #${p.regular4};
+        color: #${p.background};
+      }
+    '';
     # GTK4 applications and libadwaita applications ignore a theme name.
     # They read the dark preference from the setting above and from the
     # portal, which is dconf below. There is therefore no theme for

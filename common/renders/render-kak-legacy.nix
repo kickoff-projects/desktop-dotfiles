@@ -1,13 +1,12 @@
 # This is a frozen copy of common/renders/render-kak.nix at commit 58aac84.
-# Two themes need this set-face body: common/palettes/red/kak.nix for
-# hosts/live-usb and common/palettes/neon_rainbow/kak.nix for
-# users/nansus-work.
-# The live render-kak.nix holds different kakoune UI faces, and it needs the
-# values baseAD06 to baseAD15. Neither of those two palettes declares them.
+# common/themes/starlit/home.nix needs this set-face body for
+# common/palettes/neon_rainbow/kak.nix.
+# The live render-kak.nix holds different kakoune UI faces, and it needs named
+# palette values, such as text and keyword. That palette declares none of them.
 #
 # Do not sync this file with render-kak.nix. This file must keep its body,
-# or the output of red and neon_rainbow changes. A theme that needs the new
-# faces moves to render-kak.nix and adds the 10 missing baseADxx values.
+# or the output of neon_rainbow changes. A theme that needs the new faces moves
+# to render-kak.nix and declares its named values.
 { p }:
 ''
 # ${p.title}

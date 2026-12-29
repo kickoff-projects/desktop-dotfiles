@@ -81,43 +81,43 @@
     {
     "type": "wm",
     "key": " DE/WM ",
-    "keyColor": "light_yellow"
+    "keyColor": "light_red"
     },
     {
     "type": "wmtheme",
     "key": "/│/ ╠ ",
-    "keyColor": "light_yellow"
+    "keyColor": "light_red"
     },
     {
     "type": "icons",
     "key": "/│/ ╠ ",
-    "keyColor": "light_yellow"
+    "keyColor": "light_red"
     },
     {
         "type": "cursor",
         "key": "/│/ ╠ ",
-        "keyColor": "light_yellow",
+        "keyColor": "light_red",
     },
     {
         "type": "terminalfont",
         "key": "/│/ ╠ ",
-        "keyColor": "light_yellow",
+        "keyColor": "light_red",
     },
     {
     "type": "terminal",
     "key": "/│/ ╠ ",
-    "keyColor": "light_yellow"
+    "keyColor": "light_red"
     },
     {
     "type": "Board",
     "key": "󰌢 SYSTEM ",
-    "keyColor": "blue",
+    "keyColor": "31",
     "format": "{1} {2}"
     },
     {
     "type": "cpu",
     "key": "/│/ ╠ ",
-    "keyColor": "blue",
+    "keyColor": "31",
     "format": "{1}:"
     },
     {
@@ -125,7 +125,7 @@
     "showCoreCount": true,
     "temp": true,
     "key": "/│/ ╠    ╚ ",
-    "keyColor": "blue",
+    "keyColor": "31",
     "format": "{3} Cores | {4} Logical Cores | {8}"
     },
     {
@@ -133,7 +133,7 @@
     "showCoreCount": true,
     "temp": true,
     "key": "/│/ ╠    ╚ ",
-    "keyColor": "blue",
+    "keyColor": "31",
     "format": "Max: {7} | Base: {6}"
     },
     {
@@ -145,25 +145,25 @@
 	"red": 94
     },
     "key": "/│/ ╠    ╚ ",
-    "keyColor": "blue",
+    "keyColor": "31",
     "format": "Max: {2} | Avg: {1}"
     },
     {
     "type": "gpu",
     "key": "/│/ ╠ ",
     "format": "{1} {2}:",
-    "keyColor": "blue"
+    "keyColor": "31"
     },
     {
     "type": "gpu",
     "key": "/│/ ╠    ╚ ",
     "format": "{3}",
-    "keyColor": "blue"
+    "keyColor": "31"
     },
     {
     "type": "display",
     "key": "/│/ ╠ ",
-    "keyColor": "blue",
+    "keyColor": "31",
     /*"compactType": "original-with-refresh-rate"*/
     "format": "{1} x {2} @ {3}Hz | {6}"
     },
@@ -176,7 +176,7 @@
 	"red": 93
     },
     "key": "/│/ ╠ ",
-    "keyColor": "blue",
+    "keyColor": "31",
     "format": "{1}/{2}  {4}   "
     },
     {
@@ -188,18 +188,18 @@
 	"red": 93
     },
     "key": "/│/ ╠ ",
-    "keyColor": "blue",
+    "keyColor": "31",
     "format": "{1}/{2}       {4}   "
     },
     {
     "type": "uptime",
     "key": "/│/ ╠ ",
-    "keyColor": "blue"
+    "keyColor": "31"
     },
     {
     "type": "TPM",
     "key": "/│/ ╠ ",
-    "keyColor": "blue",
+    "keyColor": "31",
     "format": "{2}"
     },
     /*{
@@ -227,7 +227,7 @@
     "type": "sound",
     "key": " AUDIO ",
     "format": "{2:22} {5}",
-    "keyColor": "light_green",
+    "keyColor": "light_red",
     "percent": {
 	"type": 3,
 	"green": "100",
@@ -236,12 +236,12 @@
     {
     "type": "player",
     "key": "/│/ ╠ ",
-    "keyColor": "light_green"
+    "keyColor": "light_red"
     },
     {
     "type": "media",
     "key": "/│/ ╠ ",
-    "keyColor": "light_green"
+    "keyColor": "light_red"
     },
     /*{*/
     /*"type": "weather",*/
